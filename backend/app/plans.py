@@ -1,7 +1,8 @@
 """From a pathway, an analysis type and options to an R service plan (decision 0018; defaults in decision 0019).
 
-Scope (#148): the 12 interventional, two-group, arm-level, binary pathways. The map decides which pathways exist and
-which are runnable; this module only knows how to build a plan for those 12, and says so for any other.
+Scope: the interventional, two-group, arm-level pathways with a binary outcome (#148; 12 pathways) or a continuous
+one (#198; 12 pathways, decision 0022). The map decides which pathways exist and which are runnable; this module only
+knows how to build a plan for these, and says so for any other.
 
 The R code shown with a result is rendered from the same plan the service runs, so it can't differ from what ran.
 It is only shown: nothing here or in the service evaluates it.
@@ -14,7 +15,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from .data_spec import TWO_GROUP_BINARY, DataSpec, check_data
+from .data_spec import TWO_GROUP_BINARY, TWO_GROUP_CONTINUOUS, TWO_GROUP_CONTINUOUS_POSITIVE, DataSpec, check_data
 from .errors import ApiError, FieldError
 from .funnel import Funnel, funnel
 from .interpretation import Interpretation, Labels, sentence
@@ -29,19 +30,35 @@ Interval = Literal["z", "knha"]
 FRAMEWORK = "1. Interventional (effect of an intervention)"
 GROUP = "Two groups (pairwise)"
 DATATYPE = "Arm-level summary data"
-OUTCOME = "Binary"
+BINARY = "Binary"
+CONTINUOUS = "Continuous"
 COMMON = "Common effect"
 RANDOM = "Random effects"
 
-# (model, method) -> the metrics that have a plan; the map's own list is checked against this in the tests
-SUPPORTED: dict[tuple[str, str], tuple[str, ...]] = {
-    (COMMON, "IV"): ("OR", "RR", "RD", "AS"),
-    (RANDOM, "IV"): ("OR", "RR", "RD", "AS"),
-    (COMMON, "MH"): ("OR", "RR", "RD"),
-    (COMMON, "PETO"): ("PETO",),
+# The escalc arguments for each continuous metric, as the map's exact calls write them (decision 0022: metafor's
+# default sampling variances, and its default bias corrections, so Cohen's d is the only one that turns one off)
+CONTINUOUS_MEASURES: dict[str, dict[str, Any]] = {
+    "MD": {"measure": "MD"},
+    "SMD_G": {"measure": "SMD"},
+    "SMD_D": {"measure": "SMD", "correct": False},
+    "SMDH": {"measure": "SMDH"},
+    "SMD1": {"measure": "SMD1"},
+    "ROM": {"measure": "ROM"},
+}
+# (outcome, model, method) -> the metrics that have a plan; the map's own list is checked against this in the tests
+SUPPORTED: dict[tuple[str, str, str], tuple[str, ...]] = {
+    (BINARY, COMMON, "IV"): ("OR", "RR", "RD", "AS"),
+    (BINARY, RANDOM, "IV"): ("OR", "RR", "RD", "AS"),
+    (BINARY, COMMON, "MH"): ("OR", "RR", "RD"),
+    (BINARY, COMMON, "PETO"): ("PETO",),
+    (CONTINUOUS, COMMON, "IV"): tuple(CONTINUOUS_MEASURES),
+    (CONTINUOUS, RANDOM, "IV"): tuple(CONTINUOUS_MEASURES),
 }
 # metrics on the ratio scale: the estimate is a log ratio, and the result also gives it back-transformed
-RATIOS = ("OR", "RR", "PETO")
+RATIOS = ("OR", "RR", "PETO", "ROM")
+# metrics whose estimates are correlated with their standard errors (Cochrane Handbook Table 13.3.b), for the funnel
+ODDS = ("OR", "PETO")
+STANDARDIZED = ("SMD_G", "SMD_D", "SMDH", "SMD1")
 DEFAULT_LEVEL = 95.0
 
 POST_STEPS: dict[str, str] = {"cumulative": "cumul", "leave-one-out": "leave1out"}
@@ -100,7 +117,9 @@ class RunRequest(BaseModel):
     pathway: PathwayRef
     analysis_type: AnalysisType = "standard"
     options: Options = Field(default_factory=lambda: Options(estimator=None, interval=None, level=DEFAULT_LEVEL))
-    data: list[dict[str, Any]] = Field(description="One object per study: study, ai, n1i, ci, n2i.")
+    data: list[dict[str, Any]] = Field(
+        description="One object per study, with the columns of the pathway's spec (GET /api/v1/meta-analysis/spec)."
+    )
     labels: Labels | None = Field(None, description="Optional words for the interpretation sentence.")
 
 
@@ -147,13 +166,8 @@ def _col(name: str) -> dict[str, str]:
 
 def check_pathway(pathway: PathwayRef) -> None:
     """The pathway must be one this builder knows. (Whether it is in the map and runnable is the endpoint's check.)"""
-    shared = (pathway.framework, pathway.group, pathway.datatype, pathway.outcome) == (
-        FRAMEWORK,
-        GROUP,
-        DATATYPE,
-        OUTCOME,
-    )
-    if not shared or pathway.metric not in SUPPORTED.get((pathway.model, pathway.method), ()):
+    shared = (pathway.framework, pathway.group, pathway.datatype) == (FRAMEWORK, GROUP, DATATYPE)
+    if not shared or pathway.metric not in SUPPORTED.get((pathway.outcome, pathway.model, pathway.method), ()):
         raise ApiError(
             501,
             "pathway_not_implemented",
@@ -185,18 +199,26 @@ def check_options(pathway: PathwayRef, analysis_type: str, options: Options, all
 
 
 def data_spec(pathway: PathwayRef) -> DataSpec:
-    """The study table a supported pathway reads (#158). All 12 read the same counts."""
+    """The study table a supported pathway reads (#158): counts for a binary outcome; means, SDs and sizes for a
+    continuous one, whose means must be above 0 for a ratio of means (#198)."""
     check_pathway(pathway)
-    return TWO_GROUP_BINARY
+    if pathway.outcome == BINARY:
+        return TWO_GROUP_BINARY
+    return TWO_GROUP_CONTINUOUS_POSITIVE if pathway.metric == "ROM" else TWO_GROUP_CONTINUOUS
 
 
 def build_plan(pathway: PathwayRef, analysis_type: AnalysisType, options: Options) -> dict[str, Any]:
     """The R service plan for a supported pathway (README of r_service/ for the format)."""
-    counts = {c.name: _col(c.name) for c in TWO_GROUP_BINARY.columns if c.kind == "count"}
+    spec = data_spec(pathway)
+    counts = {c.name: _col(c.name) for c in spec.columns if c.kind != "label"}
     study = _col("study")
     plan: dict[str, Any] = {}
     if pathway.method == "IV":
-        effect_args: dict[str, Any] = {"measure": pathway.metric, **counts, "slab": study}
+        effect_args: dict[str, Any]
+        if pathway.outcome == CONTINUOUS:
+            effect_args = {**CONTINUOUS_MEASURES[pathway.metric], **counts, "slab": study}
+        else:
+            effect_args = {"measure": pathway.metric, **counts, "slab": study}
         if pathway.metric in ("OR", "RR"):
             # studies with no events in either arm say nothing about a ratio (decision 0019)
             effect_args["drop00"] = True
@@ -349,7 +371,8 @@ def build_response(
         plot = funnel(
             centre=centre,
             ratio=request.pathway.metric in RATIOS,
-            odds=request.pathway.metric in ("OR", "PETO"),
+            odds=request.pathway.metric in ODDS,
+            standardized=request.pathway.metric in STANDARDIZED,
             studies=[(s.study, s.yi, s.vi, s.used) for s in studies],
         )
     return RunResponse(

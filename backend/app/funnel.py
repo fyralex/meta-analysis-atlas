@@ -8,7 +8,8 @@ Sources (Cochrane Handbook ch. 13, current version, read 2026-11-20):
   meta-analysis (13.3.4.2), so it is centred on the common-effect estimate (decision 0020).
 - Asymmetry is not diagnostic of non-reporting bias: heterogeneity, bias in smaller studies, artefact and chance can
   all cause it (13.3.4.3, Table 13.3.b; 13.3.4.5).
-- Odds ratios are correlated with their standard errors, which can make a funnel asymmetric by itself (13.3.4.3).
+- Odds ratios and standardized mean differences are correlated with their standard errors, which can make a funnel
+  asymmetric by itself (13.3.4.3, Table 13.3.b).
 - Tests for asymmetry need at least 10 studies (13.3.4.4). None is run here.
 """
 
@@ -41,7 +42,12 @@ class Funnel(BaseModel):
 
 
 def funnel(
-    *, centre: float, ratio: bool, odds: bool, studies: list[tuple[str, float | None, float | None, bool]]
+    *,
+    centre: float,
+    ratio: bool,
+    odds: bool,
+    studies: list[tuple[str, float | None, float | None, bool]],
+    standardized: bool = False,
 ) -> Funnel:
     """`studies` holds (label, yi, vi, used) for every study; only the used ones with an estimate become points."""
     points = [
@@ -65,6 +71,11 @@ def funnel(
         text.append(
             "For odds ratios, the estimate and its standard error are related, which can make a funnel look"
             " asymmetric by itself."
+        )
+    if standardized:
+        text.append(
+            "For standardized mean differences, the estimate and its standard error are related, which can make a"
+            " funnel look asymmetric by itself."
         )
     if len(points) < FEW:
         text.append(f"With fewer than {FEW} studies, tests for asymmetry are not recommended; none is run here.")

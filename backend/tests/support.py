@@ -17,12 +17,29 @@ def is_supported(p: dict[str, Any]) -> bool:
         p["framework"] == plans.FRAMEWORK
         and p["group"] == plans.GROUP
         and p["datatype"] == plans.DATATYPE
-        and p["outcome"] == plans.OUTCOME
-        and p["metric"] in plans.SUPPORTED.get((p["model"], p["method"]), ())
+        and p["metric"] in plans.SUPPORTED.get((p["outcome"], p["model"], p["method"]), ())
     )
 
 
 SUPPORTED_PATHWAYS = [p for p in LOCK if is_supported(p)]
+BINARY_PATHWAYS = [p for p in SUPPORTED_PATHWAYS if p["outcome"] == plans.BINARY]
+CONTINUOUS_PATHWAYS = [p for p in SUPPORTED_PATHWAYS if p["outcome"] == plans.CONTINUOUS]
+
+# Small study tables for tests that don't reach R: counts for a binary outcome, means for a continuous one
+BINARY_DATA: list[dict[str, Any]] = [
+    {"study": "A", "ai": 4, "n1i": 123, "ci": 11, "n2i": 139},
+    {"study": "B", "ai": 6, "n1i": 306, "ci": 29, "n2i": 303},
+    {"study": "C", "ai": 0, "n1i": 50, "ci": 0, "n2i": 50},
+]
+CONTINUOUS_DATA: list[dict[str, Any]] = [
+    {"study": "A", "m1i": 55, "sd1i": 47, "n1i": 155, "m2i": 75, "sd2i": 64, "n2i": 156},
+    {"study": "B", "m1i": 27.5, "sd1i": 7, "n1i": 31, "m2i": 29, "sd2i": 4.2, "n2i": 32},
+    {"study": "C", "m1i": 64, "sd1i": 17, "n1i": 75, "m2i": 119, "sd2i": 29, "n2i": 71},
+]
+
+
+def sample_data(p: dict[str, Any]) -> list[dict[str, Any]]:
+    return BINARY_DATA if p["outcome"] == plans.BINARY else CONTINUOUS_DATA
 
 
 def ref(p: dict[str, Any]) -> dict[str, str]:

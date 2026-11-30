@@ -18,6 +18,9 @@ reference pages use):
    plan builder would show in both. Here each pathway is compared with a metafor call written out in this file, on
    dat.bcg's own columns (ai = tpos, bi = tneg, ci = cpos, di = cneg; /run gets the totals n1i and n2i instead), with
    decision 0019's choices written explicitly. It uses neither the plan builder nor the R code renderer. 1e-10.
+
+The two-group continuous pathways (#198; decision 0022) are checked the same way by 1 and 3, on metadat's
+dat.normand1999, in their own section below.
 """
 
 import json
@@ -36,7 +39,7 @@ from app.main import create_app
 from app.map_data import MapData
 
 from . import proof
-from .support import SUPPORTED_PATHWAYS, pathway, ref
+from .support import BINARY_PATHWAYS, CONTINUOUS_PATHWAYS, pathway, ref
 
 pytestmark = pytest.mark.integration
 
@@ -151,7 +154,7 @@ def pid(p: dict[str, Any]) -> str:
     return f"{p['model']}-{p['method']}-{p['metric']}"
 
 
-@pytest.mark.parametrize("p", SUPPORTED_PATHWAYS, ids=pid)
+@pytest.mark.parametrize("p", BINARY_PATHWAYS, ids=pid)
 def test_every_pathway_equals_metafor_called_directly(
     client: TestClient, bcg: list[dict[str, Any]], p: dict[str, Any], tmp_path: Path
 ) -> None:
@@ -394,11 +397,11 @@ cat(jsonlite::toJSON(out, digits = NA, auto_unbox = TRUE, na = "null"))
 
 
 def test_the_hand_written_calls_cover_exactly_the_supported_pathways() -> None:
-    assert set(BY_HAND) == {pid(p) for p in SUPPORTED_PATHWAYS}
+    assert set(BY_HAND) == {pid(p) for p in BINARY_PATHWAYS}
 
 
 @pytest.mark.parametrize("dataset", DATASETS)
-@pytest.mark.parametrize("p", SUPPORTED_PATHWAYS, ids=pid)
+@pytest.mark.parametrize("p", BINARY_PATHWAYS, ids=pid)
 def test_every_pathway_equals_metafor_called_by_hand(
     client: TestClient,
     bcg: list[dict[str, Any]],
@@ -441,6 +444,139 @@ def test_the_bcg_sentence_states_the_published_risk_ratio(client: TestClient, bc
         " in the unvaccinated groups (95% CI 0.34 to 0.70). This is the average of effects that may differ between"
         " studies, not one shared effect."
     )
+
+
+# ---- two groups, a continuous outcome (#198; decision 0022) ---------------------------------------------------------
+#
+# The 9 stroke-care trials of metadat's dat.normand1999 (length of hospital stay, days), which metafor's own pages use
+# for MD and SMD. Every mean is above 0, so the ratio of means runs on them too. Published values for these pathways
+# come with their Casebook example (#198, next PR); here every pathway is checked against metafor run directly (the R
+# code the response shows) and against a metafor call written by hand, both to 1e-10.
+
+
+@pytest.fixture(scope="module")
+def normand(tmp_path_factory: pytest.TempPathFactory) -> list[dict[str, Any]]:
+    """The 9 trials as study rows, labelled by their `source` (each is different)."""
+    code = (
+        "d <- metadat::dat.normand1999\n"
+        "rows <- data.frame(study = d$source, m1i = d$m1i, sd1i = d$sd1i, n1i = d$n1i, m2i = d$m2i, sd2i = d$sd2i,"
+        " n2i = d$n2i)\n"
+        "cat(jsonlite::toJSON(rows, dataframe = 'rows', auto_unbox = TRUE, digits = NA))\n"
+    )
+    rows: list[dict[str, Any]] = rscript(code, tmp_path_factory.mktemp("normand"))
+    assert len(rows) == 9
+    return rows
+
+
+@pytest.mark.parametrize("p", CONTINUOUS_PATHWAYS, ids=pid)
+def test_every_continuous_pathway_equals_metafor_called_directly(
+    client: TestClient, normand: list[dict[str, Any]], p: dict[str, Any], tmp_path: Path
+) -> None:
+    out = run(client, ref(p), normand)
+    assert out["summary"]["k"] == 9
+    assert out["left_out"] == []
+    assert (out["ratio_scale"] is not None) == (p["metric"] == "ROM")
+    assert_matches_r(out, tmp_path)
+
+
+# Each pathway as a metafor user would write it on dat.normand1999's own columns, with decision 0022 written out:
+# escalc's default variances and corrections, so only Cohen's d says correct = FALSE.
+MEANS = "m1i = m1i, sd1i = sd1i, n1i = n1i, m2i = m2i, sd2i = sd2i, n2i = n2i, data = d"
+MEASURES = {
+    "MD": '"MD"',
+    "SMD_G": '"SMD"',
+    "SMD_D": '"SMD", correct = FALSE',
+    "SMDH": '"SMDH"',
+    "SMD1": '"SMD1"',
+    "ROM": '"ROM"',
+}
+BY_HAND_CONTINUOUS: dict[str, str] = {}
+for _metric, _measure in MEASURES.items():
+    BY_HAND_CONTINUOUS[f"Common effect-IV-{_metric}"] = f'rma(measure = {_measure}, {MEANS}, method = "EE")'
+    BY_HAND_CONTINUOUS[f"Random effects-IV-{_metric}"] = (
+        f'rma(measure = {_measure}, {MEANS}, method = "REML", test = "z")'
+    )
+
+
+@pytest.fixture(scope="module")
+def by_hand_continuous(tmp_path_factory: pytest.TempPathFactory) -> dict[str, dict[str, float | None]]:
+    """Every call in BY_HAND_CONTINUOUS on dat.normand1999, in one Rscript run: {pathway id: summary}."""
+    calls = ",\n".join(f"  {json.dumps(name)} = function(d) {call}" for name, call in BY_HAND_CONTINUOUS.items())
+    code = f"""
+suppressPackageStartupMessages(library(metafor))
+d <- metadat::dat.normand1999
+fits <- list(
+{calls}
+)
+n <- function(x) if (is.null(x)) NA else unname(x[[1]])
+out <- lapply(fits, function(f) {{
+  fit <- f(d)
+  list(estimate = n(fit$b), se = n(fit$se), ci_lower = n(fit$ci.lb), ci_upper = n(fit$ci.ub), zval = n(fit$zval),
+       tau2 = n(fit$tau2), i2 = n(fit$I2), q = n(fit$QE), k = n(fit$k))
+}})
+cat(jsonlite::toJSON(out, digits = NA, auto_unbox = TRUE, na = "null"))
+"""
+    result: dict[str, dict[str, float | None]] = rscript(code, tmp_path_factory.mktemp("by_hand_continuous"))
+    return result
+
+
+def test_the_hand_written_continuous_calls_cover_exactly_the_continuous_pathways() -> None:
+    assert set(BY_HAND_CONTINUOUS) == {pid(p) for p in CONTINUOUS_PATHWAYS}
+
+
+@pytest.mark.parametrize("dataset", ["normand"])
+@pytest.mark.parametrize("p", CONTINUOUS_PATHWAYS, ids=pid)
+def test_every_continuous_pathway_equals_metafor_called_by_hand(
+    client: TestClient,
+    normand: list[dict[str, Any]],
+    by_hand_continuous: dict[str, dict[str, float | None]],
+    p: dict[str, Any],
+    dataset: str,
+) -> None:
+    summary = run(client, ref(p), normand)["summary"]
+    want = by_hand_continuous[pid(p)]
+    for key in HAND_KEYS:
+        close(summary[key], want[key], key)
+
+
+@pytest.mark.parametrize("analysis", ["cumulative", "leave-one-out"])
+@pytest.mark.parametrize(("model", "metric"), [(plans.RANDOM, "SMD_G"), (plans.COMMON, "MD"), (plans.RANDOM, "ROM")])
+def test_continuous_cumulative_and_leave_one_out_equal_metafor(
+    client: TestClient, normand: list[dict[str, Any]], tmp_path: Path, model: str, metric: str, analysis: str
+) -> None:
+    out = run(client, pathway(model, "IV", metric), normand, analysis_type=analysis)
+    assert len(out["steps"]) == 9
+    assert_matches_r(out, tmp_path)
+
+
+@pytest.mark.parametrize("estimator", ["DL", "PM", "SJ"])
+@pytest.mark.parametrize("interval", ["z", "knha"])
+def test_continuous_estimators_and_intervals_equal_metafor(
+    client: TestClient, normand: list[dict[str, Any]], tmp_path: Path, estimator: str, interval: str
+) -> None:
+    options = {"estimator": estimator, "interval": interval, "level": 90}
+    out = run(client, pathway(plans.RANDOM, "IV", "SMD_G"), normand, options=options)
+    assert out["options"] == options
+    assert_matches_r(out, tmp_path)
+
+
+@pytest.mark.parametrize("metric", list(MEASURES))
+def test_a_random_effects_continuous_funnel_is_centred_on_metafors_common_effect_estimate(
+    client: TestClient,
+    normand: list[dict[str, Any]],
+    by_hand_continuous: dict[str, dict[str, float | None]],
+    metric: str,
+) -> None:
+    out = run(client, pathway(plans.RANDOM, "IV", metric), normand)
+    close(out["funnel"]["centre"], by_hand_continuous[f"Common effect-IV-{metric}"]["estimate"], "centre")
+    assert len(out["funnel"]["points"]) == 9
+
+
+def test_the_normand_sentence_states_hedges_g(client: TestClient, normand: list[dict[str, Any]]) -> None:
+    out = run(client, pathway(plans.RANDOM, "IV", "SMD_G"), normand)
+    g = out["summary"]
+    assert (round(g["estimate"], 2), round(g["ci_lower"], 2), round(g["ci_upper"], 2)) == (-0.54, -1.14, 0.07)
+    assert "was −0.54 (95% CI −1.14 to 0.07)" in out["interpretation"]["text"]
 
 
 # ---- failures --------------------------------------------------------------------------------------------------------

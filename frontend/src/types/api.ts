@@ -22,6 +22,10 @@ export interface DataSpec {
   columns: Array<SpecColumn>;
   /** Pairs where the events can't exceed the total. */
   events_totals: Array<EventsTotal>;
+  /** The smallest value a count column may hold. */
+  min_count?: number;
+  /** Mean columns that must be above 0 (a ratio of means). */
+  positive?: Array<string>;
   min_studies: number;
   max_studies: number;
   /** The checks, in plain words. */
@@ -130,7 +134,7 @@ export interface Interpretation {
 
 /** Optional words for the sentence, as a person would say them: "tuberculosis", "vaccinated", "unvaccinated". */
 export interface Labels {
-  /** The event, e.g. death. */
+  /** The event or measure, e.g. death, length of stay. */
   outcome?: string | null;
   /** Group 1, e.g. vaccinated. */
   treatment?: string | null;
@@ -207,7 +211,7 @@ export interface RunRequest {
   pathway: PathwayRef;
   analysis_type?: "standard" | "cumulative" | "leave-one-out";
   options?: Options;
-  /** One object per study: study, ai, n1i, ci, n2i. */
+  /** One object per study, with the columns of the pathway's spec (GET /api/v1/meta-analysis/spec). */
   data: Array<Record<string, unknown>>;
   /** Optional words for the interpretation sentence. */
   labels?: Labels | null;
@@ -246,9 +250,10 @@ export interface SpecColumn {
   label: string;
   /** What the column holds, in plain words. */
   description: string;
-  /** A real value, from the first BCG vaccine trial (metadat's dat.bcg). */
+  /** A real value, from the first study of the table's Casebook example. */
   example: string;
-  kind: "label" | "count";
+  /** label: text; count: a whole number; mean: any number; sd: a number above 0. */
+  kind: "label" | "count" | "mean" | "sd";
 }
 
 export interface StudyRow {

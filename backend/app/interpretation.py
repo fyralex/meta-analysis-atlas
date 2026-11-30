@@ -11,6 +11,17 @@ response. Sources (Cochrane Handbook, current version, read 2026-11-20; metafor'
 - Risk difference: a difference in risks (6.4.1.4); shown here in percentage points (the proportion times 100).
 - Arcsine difference: asin(sqrt(p1)) - asin(sqrt(p2)); twice it is Cohen's h; positive means the event is more
   common in group 1 (metafor escalc(), measure "AS").
+- Mean difference: how much the intervention changes the outcome on average, in the outcome's own units; for studies
+  that all measure on the same scale (6.5.1.1).
+- Standardized mean difference: the difference in means relative to the spread between participants, so in standard
+  deviation units, for studies that measure on different scales; Cochrane's is Hedges' (adjusted) g, and Glass's
+  delta uses the comparator group's SD alone (6.5.1.2). escalc(): measure "SMD" corrects Cohen's d for its positive
+  small-sample bias, giving Hedges' g, unless correct=FALSE; "SMDH" divides by the square root of the average of the
+  two variances, so the variances need not be equal; "SMD1" divides by the second group's SD, with the analogous
+  correction. No rule of thumb for "small" or "large" is given (Handbook 15.5.3.1 presents them as debated, and is not
+  yet a source in the map).
+- Ratio of means: one group's mean as a multiple of the other's, for outcomes that can only be positive (6.5.1.3);
+  escalc() measure "ROM" works on its log, with a small-sample bias correction (decision 0022).
 - Common effect: assumes every study estimates one shared effect (10.3.1). Random effects: assumes the studies'
   effects differ but are related (10.3.2), and its summary is their average (10.10.4.1).
 
@@ -19,6 +30,7 @@ only) and make no causal claim. Labels a person
 types are plain text: whitespace is collapsed and they are placed in the sentence as given, never interpreted.
 """
 
+import math
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -27,13 +39,35 @@ COMMON = "Common effect"
 RANDOM = "Random effects"
 MINUS = "−"
 
+# What sets each standardized mean difference apart (Handbook 6.5.1.2; escalc(), "Outcome Measures for Two-Group
+# Comparisons"). {control} is the control group's words.
+SMD_WORDS: dict[str, str] = {
+    "SMD_G": "This is Hedges' g: the pooled standard deviation of the two groups, with a correction for the bias"
+    " that makes small studies overstate the size of the difference.",
+    "SMD_D": "This is Cohen's d: the pooled standard deviation of the two groups, without a correction, so small"
+    " studies tend to overstate the difference; Hedges' g corrects this.",
+    "SMDH": "The standard deviation is the square root of the average of the two groups' variances, so the groups'"
+    " variances need not be equal, with a correction for the bias that makes small studies overstate the size of"
+    " the difference.",
+    "SMD1": "The standard deviation is that of the {control} groups alone, as in Glass's delta, with a correction"
+    " for the bias that makes small studies overstate the size of the difference.",
+}
+SMD_SECTIONS: dict[str, str] = {
+    "SMD_G": 'measure "SMD"',
+    "SMD_D": 'measure "SMD", correct=FALSE',
+    "SMDH": 'measure "SMDH"',
+    "SMD1": 'measure "SMD1"',
+}
+
 
 class Labels(BaseModel):
     """Optional words for the sentence, as a person would say them: "tuberculosis", "vaccinated", "unvaccinated"."""
 
     model_config = ConfigDict(extra="forbid")
 
-    outcome: str | None = Field(None, max_length=60, pattern=r"^[^\r\n\t]*$", description="The event, e.g. death.")
+    outcome: str | None = Field(
+        None, max_length=60, pattern=r"^[^\r\n\t]*$", description="The event or measure, e.g. death, length of stay."
+    )
     treatment: str | None = Field(None, max_length=40, pattern=r"^[^\r\n\t]*$", description="Group 1, e.g. vaccinated.")
     control: str | None = Field(None, max_length=40, pattern=r"^[^\r\n\t]*$", description="Group 2, e.g. placebo.")
 
@@ -67,6 +101,14 @@ def _interval(level: float, lower: float, upper: float, places: int, unit: str =
     return f"{shown}% CI {_num(lower, places)}{unit} to {_num(upper, places)}{unit}"
 
 
+def _places(*values: float) -> int:
+    """Decimals for a mean difference, whose units are the outcome's: enough for 3 significant digits, at least 2."""
+    largest = max(abs(v) for v in values)
+    if largest == 0 or not math.isfinite(largest):
+        return 2
+    return min(6, max(2, 2 - math.floor(math.log10(largest))))
+
+
 def _opening(model: str, k: int) -> tuple[str, list[SourceRef]]:
     studies = f"{k} studies"
     if k == 1:
@@ -91,7 +133,7 @@ def sentence(
     labels: Labels | None = None,
 ) -> Interpretation:
     """The sentence for a pooled result. `estimate`, `lower` and `upper` are on the scale the metric is read on:
-    the ratio itself for OR, RR and PETO (not its log), the difference for RD and AS."""
+    the ratio itself for OR, RR, PETO and ROM (not its log), the difference for the others."""
     words = labels or Labels(outcome=None, treatment=None, control=None)
     outcome = _clean(words.outcome, "")
     of = f" of {outcome}" if outcome else ""
@@ -144,6 +186,30 @@ def sentence(
             f" in the {treatment} groups, and twice it is Cohen's h. It has no direct reading as a risk."
         )
         sources = [SourceRef(key="MF-escalc", section='measure "AS"')]
+    elif metric == "MD":
+        places = _places(estimate, lower, upper)
+        body = (
+            f" the mean difference{of} between the {treatment} and {control} groups was {_num(estimate, places)}"
+            f" ({_interval(level, lower, upper, places)}), in the outcome's own units."
+            f" Positive means a higher mean in the {treatment} groups."
+        )
+        sources = [SourceRef(key="CH-6", section="6.5.1.1")]
+    elif metric in SMD_WORDS:
+        body = (
+            f" the standardized mean difference{of} between the {treatment} and {control} groups was"
+            f" {_num(estimate, 2)} ({_interval(level, lower, upper, 2)})."
+            f" It is the difference in means divided by a standard deviation, so it is in standard deviations, not in"
+            f" the outcome's own units. Positive means a higher mean in the {treatment} groups. "
+            + SMD_WORDS[metric].format(control=control)
+        )
+        sources = [SourceRef(key="CH-6", section="6.5.1.2"), SourceRef(key="MF-escalc", section=SMD_SECTIONS[metric])]
+    elif metric == "ROM":
+        body = (
+            f" the mean{of} in the {treatment} groups was {_num(estimate, 2)} times the mean in the {control} groups"
+            f" ({_interval(level, lower, upper, 2)})."
+            " A ratio of means suits outcomes that can only be positive."
+        )
+        sources = [SourceRef(key="CH-6", section="6.5.1.3"), SourceRef(key="MF-escalc", section='measure "ROM"')]
     else:
         raise ValueError(f"no sentence for metric {metric!r}")
     return Interpretation(text=opening + body + tail, sources=[*sources, *model_source])

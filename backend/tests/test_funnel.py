@@ -2,6 +2,7 @@
 
 import json
 import math
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -14,7 +15,7 @@ from app.funnel import funnel
 from app.main import create_app, get_r_service
 from app.r_service import RService
 
-from .support import SUPPORTED_PATHWAYS, pathway, ref
+from .support import SUPPORTED_PATHWAYS, pathway, ref, sample_data
 
 SOURCES: dict[str, Any] = json.loads((DEFAULT_SPEC_DIR / "map.json").read_text(encoding="utf-8"))["sources"]
 DATA = [
@@ -52,19 +53,21 @@ class TwoAnswers:
         return httpx.Response(200, json={"success": True, "results": {"summary": summary, "studies": studies}})
 
 
-def run(path: dict[str, str]) -> tuple[dict[str, Any], TwoAnswers]:
+def run(
+    path: dict[str, str], spec: Path = DEFAULT_SPEC_DIR, data: list[dict[str, Any]] = DATA
+) -> tuple[dict[str, Any], TwoAnswers]:
     answers = TwoAnswers()
-    app = create_app(Settings(spec_dir=DEFAULT_SPEC_DIR, r_service_url="http://r"))
+    app = create_app(Settings(spec_dir=spec, r_service_url="http://r"))
     app.dependency_overrides[get_r_service] = lambda: RService("http://r", transport=httpx.MockTransport(answers))
-    response = TestClient(app).post("/api/v1/meta-analysis/run", json={"pathway": path, "data": DATA})
+    response = TestClient(app).post("/api/v1/meta-analysis/run", json={"pathway": path, "data": data})
     assert response.status_code == 200, response.text
     out: dict[str, Any] = response.json()
     return out, answers
 
 
 @pytest.mark.parametrize("p", SUPPORTED_PATHWAYS, ids=pid)
-def test_the_centre_is_the_common_effect_estimate(p: dict[str, Any]) -> None:
-    out, answers = run(ref(p))
+def test_the_centre_is_the_common_effect_estimate(runnable_spec: Path, p: dict[str, Any]) -> None:
+    out, answers = run(ref(p), runnable_spec, sample_data(p))
     shape = out["funnel"]
     if p["model"] == plans.RANDOM:
         # a second fit, the same data and effect step, with a common effect and nothing else
@@ -82,7 +85,10 @@ def test_the_centre_is_the_common_effect_estimate(p: dict[str, Any]) -> None:
         assert "funnel(fit, level = 95)" in out["r_code"] and "ce <-" not in out["r_code"]
     assert shape["centre_model"] == "Common effect"
     assert shape["level"] == 95 and shape["z"] == pytest.approx(1.959963984540054)
-    assert shape["log_scale"] == (p["metric"] in ("OR", "RR", "PETO"))
+    assert shape["log_scale"] == (p["metric"] in ("OR", "RR", "PETO", "ROM"))
+    # Cochrane Handbook Table 13.3.b: odds ratios and SMDs are correlated with their standard errors
+    assert ("For odds ratios" in shape["caption"]) == (p["metric"] in ("OR", "PETO"))
+    assert ("For standardized mean differences" in shape["caption"]) == p["metric"].startswith("SMD")
 
 
 def test_the_points_are_the_studies_used_with_their_standard_errors() -> None:
