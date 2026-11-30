@@ -216,3 +216,25 @@ def test_writes_the_file(tmp_path: pathlib.Path, monkeypatch: pytest.MonkeyPatch
     data = json.loads(out.read_text())
     assert data["tiers"] == list(mh.TIERS)
     assert [r["tag"] for r in data["releases"]] == ["v0.1.0"]
+
+
+def test_this_repository_s_history_matches_its_lock_files() -> None:
+    """
+    The page's counts (#192), on this repository's own history: the newest section ends at the lock file in HEAD,
+    each release starts where the one before it ended, and each net change accounts for the count. Skipped in a
+    clone without the release tags (a shallow checkout).
+    """
+    if not mh.git(mh.ROOT, "tag", "--list", "v*", "--merged", "HEAD").split():
+        pytest.skip("no release tags in this clone")
+    releases = mh.history(mh.ROOT, lambda pr: [])
+    assert releases[0]["counts_after"] == mh.counts(mh.lock_at(mh.ROOT, "HEAD"))
+    for newer, older in zip(releases, releases[1:], strict=False):
+        assert newer["counts_before"] == older["counts_after"]
+    for r in releases:
+        after = r["counts_after"]
+        assert sum(after[s] for s in mh.STATUSES) == after["all"]
+        if r["tag"] is not None:
+            assert after == mh.counts(mh.lock_at(mh.ROOT, r["tag"]))
+        before, net = r["counts_before"], r["net"]
+        if before is not None and net is not None:
+            assert before["all"] - len(net["removed"]) + len(net["added"]) == after["all"]

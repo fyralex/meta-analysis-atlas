@@ -1,0 +1,3689 @@
+{
+ "commit": "285d8f634ad37ddc3d0104e0f40ac00a11ca185d",
+ "tiers": [
+  "framework",
+  "group",
+  "datatype",
+  "outcome",
+  "model",
+  "method",
+  "metric"
+ ],
+ "statuses": [
+  "runnable",
+  "planned",
+  "specified",
+  "to_check"
+ ],
+ "releases": [
+  {
+   "tag": null,
+   "date": null,
+   "summary": null,
+   "counts_before": {
+    "runnable": 0,
+    "planned": 444,
+    "specified": 86,
+    "to_check": 10,
+    "all": 540,
+    "new": 3
+   },
+   "counts_after": {
+    "runnable": 12,
+    "planned": 432,
+    "specified": 86,
+    "to_check": 10,
+    "all": 540,
+    "new": 3
+   },
+   "net": {
+    "removed": [],
+    "added": [],
+    "renamed": [],
+    "moved": [
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Two groups (pairwise)",
+       "Arm-level summary data",
+       "Binary",
+       "Common effect",
+       "IV",
+       "AS"
+      ],
+      "before": "planned",
+      "after": "runnable"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Two groups (pairwise)",
+       "Arm-level summary data",
+       "Binary",
+       "Common effect",
+       "IV",
+       "OR"
+      ],
+      "before": "planned",
+      "after": "runnable"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Two groups (pairwise)",
+       "Arm-level summary data",
+       "Binary",
+       "Common effect",
+       "IV",
+       "RD"
+      ],
+      "before": "planned",
+      "after": "runnable"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Two groups (pairwise)",
+       "Arm-level summary data",
+       "Binary",
+       "Common effect",
+       "IV",
+       "RR"
+      ],
+      "before": "planned",
+      "after": "runnable"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Two groups (pairwise)",
+       "Arm-level summary data",
+       "Binary",
+       "Common effect",
+       "MH",
+       "OR"
+      ],
+      "before": "planned",
+      "after": "runnable"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Two groups (pairwise)",
+       "Arm-level summary data",
+       "Binary",
+       "Common effect",
+       "MH",
+       "RD"
+      ],
+      "before": "planned",
+      "after": "runnable"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Two groups (pairwise)",
+       "Arm-level summary data",
+       "Binary",
+       "Common effect",
+       "MH",
+       "RR"
+      ],
+      "before": "planned",
+      "after": "runnable"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Two groups (pairwise)",
+       "Arm-level summary data",
+       "Binary",
+       "Common effect",
+       "PETO",
+       "PETO"
+      ],
+      "before": "planned",
+      "after": "runnable"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Two groups (pairwise)",
+       "Arm-level summary data",
+       "Binary",
+       "Random effects",
+       "IV",
+       "AS"
+      ],
+      "before": "planned",
+      "after": "runnable"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Two groups (pairwise)",
+       "Arm-level summary data",
+       "Binary",
+       "Random effects",
+       "IV",
+       "OR"
+      ],
+      "before": "planned",
+      "after": "runnable"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Two groups (pairwise)",
+       "Arm-level summary data",
+       "Binary",
+       "Random effects",
+       "IV",
+       "RD"
+      ],
+      "before": "planned",
+      "after": "runnable"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Two groups (pairwise)",
+       "Arm-level summary data",
+       "Binary",
+       "Random effects",
+       "IV",
+       "RR"
+      ],
+      "before": "planned",
+      "after": "runnable"
+     }
+    ],
+    "badge_on": 0,
+    "badge_off": 0
+   },
+   "changes": [
+    {
+     "pr": 190,
+     "commit": "3440e5599cfabea38a7eafbef6543232dfc08060",
+     "kind": "fix",
+     "date": "2026-11-30",
+     "title": "the IV note and card say GENQ and GENQM need study weights",
+     "issues": [
+      154
+     ],
+     "diff": null
+    },
+    {
+     "pr": 188,
+     "commit": "81c327bdfcaac7b70b18ca6e399104292d1fd222",
+     "kind": "feat",
+     "date": "2026-11-30",
+     "title": "Proof lists the Yusuf and Rothman published-value checks",
+     "issues": [
+      185
+     ],
+     "diff": null
+    },
+    {
+     "pr": 155,
+     "commit": "d46e722ca0d274dd88eaa3a4eac31809a6107072",
+     "kind": "feat",
+     "date": "2026-11-20",
+     "title": "the 12 two-group binary pathways become runnable",
+     "issues": [
+      149
+     ],
+     "diff": {
+      "removed": [],
+      "added": [],
+      "renamed": [],
+      "moved": [
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Two groups (pairwise)",
+         "Arm-level summary data",
+         "Binary",
+         "Common effect",
+         "IV",
+         "AS"
+        ],
+        "before": "planned",
+        "after": "runnable"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Two groups (pairwise)",
+         "Arm-level summary data",
+         "Binary",
+         "Common effect",
+         "IV",
+         "OR"
+        ],
+        "before": "planned",
+        "after": "runnable"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Two groups (pairwise)",
+         "Arm-level summary data",
+         "Binary",
+         "Common effect",
+         "IV",
+         "RD"
+        ],
+        "before": "planned",
+        "after": "runnable"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Two groups (pairwise)",
+         "Arm-level summary data",
+         "Binary",
+         "Common effect",
+         "IV",
+         "RR"
+        ],
+        "before": "planned",
+        "after": "runnable"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Two groups (pairwise)",
+         "Arm-level summary data",
+         "Binary",
+         "Common effect",
+         "MH",
+         "OR"
+        ],
+        "before": "planned",
+        "after": "runnable"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Two groups (pairwise)",
+         "Arm-level summary data",
+         "Binary",
+         "Common effect",
+         "MH",
+         "RD"
+        ],
+        "before": "planned",
+        "after": "runnable"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Two groups (pairwise)",
+         "Arm-level summary data",
+         "Binary",
+         "Common effect",
+         "MH",
+         "RR"
+        ],
+        "before": "planned",
+        "after": "runnable"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Two groups (pairwise)",
+         "Arm-level summary data",
+         "Binary",
+         "Common effect",
+         "PETO",
+         "PETO"
+        ],
+        "before": "planned",
+        "after": "runnable"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Two groups (pairwise)",
+         "Arm-level summary data",
+         "Binary",
+         "Random effects",
+         "IV",
+         "AS"
+        ],
+        "before": "planned",
+        "after": "runnable"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Two groups (pairwise)",
+         "Arm-level summary data",
+         "Binary",
+         "Random effects",
+         "IV",
+         "OR"
+        ],
+        "before": "planned",
+        "after": "runnable"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Two groups (pairwise)",
+         "Arm-level summary data",
+         "Binary",
+         "Random effects",
+         "IV",
+         "RD"
+        ],
+        "before": "planned",
+        "after": "runnable"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Two groups (pairwise)",
+         "Arm-level summary data",
+         "Binary",
+         "Random effects",
+         "IV",
+         "RR"
+        ],
+        "before": "planned",
+        "after": "runnable"
+       }
+      ],
+      "badge_on": 0,
+      "badge_off": 0
+     }
+    }
+   ]
+  },
+  {
+   "tag": "v0.1.2",
+   "date": "2026-11-19",
+   "summary": "The map's review: every open methodology issue is decided, and every source it needs has been read.",
+   "counts_before": {
+    "runnable": 0,
+    "planned": 404,
+    "specified": 61,
+    "to_check": 99,
+    "all": 564,
+    "new": 350
+   },
+   "counts_after": {
+    "runnable": 0,
+    "planned": 444,
+    "specified": 86,
+    "to_check": 10,
+    "all": 540,
+    "new": 3
+   },
+   "net": {
+    "removed": [
+     [
+      "1. Interventional (effect of an intervention)",
+      "Multiple groups (network)",
+      "Arm-level summary data",
+      "Binary",
+      "Common effect",
+      "NM_BAYES",
+      "N_ASD"
+     ],
+     [
+      "1. Interventional (effect of an intervention)",
+      "Multiple groups (network)",
+      "Arm-level summary data",
+      "Binary",
+      "Common effect",
+      "NM_BAYES",
+      "N_RD"
+     ],
+     [
+      "1. Interventional (effect of an intervention)",
+      "Multiple groups (network)",
+      "Arm-level summary data",
+      "Binary",
+      "Random effects",
+      "NM_BAYES",
+      "N_ASD"
+     ],
+     [
+      "1. Interventional (effect of an intervention)",
+      "Multiple groups (network)",
+      "Arm-level summary data",
+      "Binary",
+      "Random effects",
+      "NM_BAYES",
+      "N_RD"
+     ],
+     [
+      "1. Interventional (effect of an intervention)",
+      "Multiple groups (network)",
+      "Arm-level summary data",
+      "Continuous",
+      "Common effect",
+      "NM_BAYES",
+      "N_ROM"
+     ],
+     [
+      "1. Interventional (effect of an intervention)",
+      "Multiple groups (network)",
+      "Arm-level summary data",
+      "Continuous",
+      "Random effects",
+      "NM_BAYES",
+      "N_ROM"
+     ],
+     [
+      "1. Interventional (effect of an intervention)",
+      "Multiple groups (network)",
+      "Arm-level summary data",
+      "Count / person-time",
+      "Common effect",
+      "NM_BAYES",
+      "N_IRD"
+     ],
+     [
+      "1. Interventional (effect of an intervention)",
+      "Multiple groups (network)",
+      "Arm-level summary data",
+      "Count / person-time",
+      "Random effects",
+      "NM_BAYES",
+      "N_IRD"
+     ],
+     [
+      "1. Interventional (effect of an intervention)",
+      "Multiple groups (network)",
+      "Contrast-level estimates",
+      "Binary",
+      "Common effect",
+      "NM_BAYES",
+      "N_ASD"
+     ],
+     [
+      "1. Interventional (effect of an intervention)",
+      "Multiple groups (network)",
+      "Contrast-level estimates",
+      "Binary",
+      "Common effect",
+      "NM_BAYES",
+      "N_RD"
+     ],
+     [
+      "1. Interventional (effect of an intervention)",
+      "Multiple groups (network)",
+      "Contrast-level estimates",
+      "Binary",
+      "Random effects",
+      "NM_BAYES",
+      "N_ASD"
+     ],
+     [
+      "1. Interventional (effect of an intervention)",
+      "Multiple groups (network)",
+      "Contrast-level estimates",
+      "Binary",
+      "Random effects",
+      "NM_BAYES",
+      "N_RD"
+     ],
+     [
+      "1. Interventional (effect of an intervention)",
+      "Multiple groups (network)",
+      "Contrast-level estimates",
+      "Continuous",
+      "Common effect",
+      "NM_BAYES",
+      "N_ROM"
+     ],
+     [
+      "1. Interventional (effect of an intervention)",
+      "Multiple groups (network)",
+      "Contrast-level estimates",
+      "Continuous",
+      "Random effects",
+      "NM_BAYES",
+      "N_ROM"
+     ],
+     [
+      "1. Interventional (effect of an intervention)",
+      "Multiple groups (network)",
+      "Contrast-level estimates",
+      "Count / person-time",
+      "Common effect",
+      "NM_BAYES",
+      "N_IRD"
+     ],
+     [
+      "1. Interventional (effect of an intervention)",
+      "Multiple groups (network)",
+      "Contrast-level estimates",
+      "Count / person-time",
+      "Random effects",
+      "NM_BAYES",
+      "N_IRD"
+     ],
+     [
+      "2. Diagnostic test accuracy",
+      "One index test against a reference standard",
+      "2x2 table per study",
+      "Binary classification",
+      "Common effect",
+      "DTA_UNI",
+      "DOR"
+     ],
+     [
+      "2. Diagnostic test accuracy",
+      "One index test against a reference standard",
+      "2x2 table per study",
+      "Binary classification",
+      "Common effect",
+      "DTA_UNI",
+      "LRN"
+     ],
+     [
+      "2. Diagnostic test accuracy",
+      "One index test against a reference standard",
+      "2x2 table per study",
+      "Binary classification",
+      "Common effect",
+      "DTA_UNI",
+      "LRP"
+     ],
+     [
+      "2. Diagnostic test accuracy",
+      "One index test against a reference standard",
+      "2x2 table per study",
+      "Binary classification",
+      "Random effects",
+      "DTA_UNI",
+      "DOR"
+     ],
+     [
+      "2. Diagnostic test accuracy",
+      "One index test against a reference standard",
+      "2x2 table per study",
+      "Binary classification",
+      "Random effects",
+      "DTA_UNI",
+      "LRN"
+     ],
+     [
+      "2. Diagnostic test accuracy",
+      "One index test against a reference standard",
+      "2x2 table per study",
+      "Binary classification",
+      "Random effects",
+      "DTA_UNI",
+      "LRP"
+     ],
+     [
+      "3. Prognosis",
+      "Prognostic factor (does the factor predict the outcome?)",
+      "Precomputed estimate",
+      "Any outcome",
+      "Common effect",
+      "IV",
+      "PF_HR"
+     ],
+     [
+      "3. Prognosis",
+      "Prognostic factor (does the factor predict the outcome?)",
+      "Precomputed estimate",
+      "Any outcome",
+      "Common effect",
+      "IV",
+      "PF_MD"
+     ],
+     [
+      "3. Prognosis",
+      "Prognostic factor (does the factor predict the outcome?)",
+      "Precomputed estimate",
+      "Any outcome",
+      "Common effect",
+      "IV",
+      "PF_OR"
+     ],
+     [
+      "3. Prognosis",
+      "Prognostic factor (does the factor predict the outcome?)",
+      "Precomputed estimate",
+      "Any outcome",
+      "Common effect",
+      "IV",
+      "PF_RR"
+     ],
+     [
+      "3. Prognosis",
+      "Prognostic factor (does the factor predict the outcome?)",
+      "Precomputed estimate",
+      "Any outcome",
+      "Common effect",
+      "MV",
+      "PF_HR"
+     ],
+     [
+      "3. Prognosis",
+      "Prognostic factor (does the factor predict the outcome?)",
+      "Precomputed estimate",
+      "Any outcome",
+      "Common effect",
+      "MV",
+      "PF_MD"
+     ],
+     [
+      "3. Prognosis",
+      "Prognostic factor (does the factor predict the outcome?)",
+      "Precomputed estimate",
+      "Any outcome",
+      "Common effect",
+      "MV",
+      "PF_OR"
+     ],
+     [
+      "3. Prognosis",
+      "Prognostic factor (does the factor predict the outcome?)",
+      "Precomputed estimate",
+      "Any outcome",
+      "Common effect",
+      "MV",
+      "PF_RR"
+     ]
+    ],
+    "added": [
+     [
+      "1. Interventional (effect of an intervention)",
+      "Multiple groups (network)",
+      "Individual participant data",
+      "Binary",
+      "Common effect",
+      "NM_IPD",
+      "N_OR"
+     ],
+     [
+      "1. Interventional (effect of an intervention)",
+      "Multiple groups (network)",
+      "Individual participant data",
+      "Continuous",
+      "Common effect",
+      "NM_IPD",
+      "N_MD"
+     ],
+     [
+      "1. Interventional (effect of an intervention)",
+      "Multiple groups (network)",
+      "Individual participant data",
+      "Time-to-event",
+      "Common effect",
+      "NM_IPD",
+      "N_HR"
+     ],
+     [
+      "2. Diagnostic test accuracy",
+      "One index test against a reference standard",
+      "2x2 table per study",
+      "Binary classification",
+      "Random effects",
+      "BIV",
+      "DOR"
+     ],
+     [
+      "2. Diagnostic test accuracy",
+      "One index test against a reference standard",
+      "2x2 table per study",
+      "Binary classification",
+      "Random effects",
+      "BIV",
+      "LRN"
+     ],
+     [
+      "2. Diagnostic test accuracy",
+      "One index test against a reference standard",
+      "2x2 table per study",
+      "Binary classification",
+      "Random effects",
+      "BIV",
+      "LRP"
+     ]
+    ],
+    "renamed": [
+     {
+      "before": [
+       "5. Measurement reliability",
+       "One group",
+       "Arm-level summary data",
+       "Internal consistency",
+       "Common effect",
+       "IV",
+       "ABT"
+      ],
+      "after": [
+       "5. Measurement reliability",
+       "One group (one instrument)",
+       "Arm-level summary data",
+       "Internal consistency",
+       "Common effect",
+       "IV",
+       "ABT"
+      ]
+     },
+     {
+      "before": [
+       "5. Measurement reliability",
+       "One group",
+       "Arm-level summary data",
+       "Internal consistency",
+       "Common effect",
+       "IV",
+       "AHW"
+      ],
+      "after": [
+       "5. Measurement reliability",
+       "One group (one instrument)",
+       "Arm-level summary data",
+       "Internal consistency",
+       "Common effect",
+       "IV",
+       "AHW"
+      ]
+     },
+     {
+      "before": [
+       "5. Measurement reliability",
+       "One group",
+       "Arm-level summary data",
+       "Internal consistency",
+       "Common effect",
+       "IV",
+       "ARAW"
+      ],
+      "after": [
+       "5. Measurement reliability",
+       "One group (one instrument)",
+       "Arm-level summary data",
+       "Internal consistency",
+       "Common effect",
+       "IV",
+       "ARAW"
+      ]
+     },
+     {
+      "before": [
+       "5. Measurement reliability",
+       "One group",
+       "Arm-level summary data",
+       "Internal consistency",
+       "Common effect",
+       "MV",
+       "ABT"
+      ],
+      "after": [
+       "5. Measurement reliability",
+       "One group (one instrument)",
+       "Arm-level summary data",
+       "Internal consistency",
+       "Common effect",
+       "MV",
+       "ABT"
+      ]
+     },
+     {
+      "before": [
+       "5. Measurement reliability",
+       "One group",
+       "Arm-level summary data",
+       "Internal consistency",
+       "Common effect",
+       "MV",
+       "AHW"
+      ],
+      "after": [
+       "5. Measurement reliability",
+       "One group (one instrument)",
+       "Arm-level summary data",
+       "Internal consistency",
+       "Common effect",
+       "MV",
+       "AHW"
+      ]
+     },
+     {
+      "before": [
+       "5. Measurement reliability",
+       "One group",
+       "Arm-level summary data",
+       "Internal consistency",
+       "Common effect",
+       "MV",
+       "ARAW"
+      ],
+      "after": [
+       "5. Measurement reliability",
+       "One group (one instrument)",
+       "Arm-level summary data",
+       "Internal consistency",
+       "Common effect",
+       "MV",
+       "ARAW"
+      ]
+     },
+     {
+      "before": [
+       "5. Measurement reliability",
+       "One group",
+       "Arm-level summary data",
+       "Internal consistency",
+       "Random effects",
+       "BAYES",
+       "ABT"
+      ],
+      "after": [
+       "5. Measurement reliability",
+       "One group (one instrument)",
+       "Arm-level summary data",
+       "Internal consistency",
+       "Random effects",
+       "BAYES",
+       "ABT"
+      ]
+     },
+     {
+      "before": [
+       "5. Measurement reliability",
+       "One group",
+       "Arm-level summary data",
+       "Internal consistency",
+       "Random effects",
+       "BAYES",
+       "AHW"
+      ],
+      "after": [
+       "5. Measurement reliability",
+       "One group (one instrument)",
+       "Arm-level summary data",
+       "Internal consistency",
+       "Random effects",
+       "BAYES",
+       "AHW"
+      ]
+     },
+     {
+      "before": [
+       "5. Measurement reliability",
+       "One group",
+       "Arm-level summary data",
+       "Internal consistency",
+       "Random effects",
+       "BAYES",
+       "ARAW"
+      ],
+      "after": [
+       "5. Measurement reliability",
+       "One group (one instrument)",
+       "Arm-level summary data",
+       "Internal consistency",
+       "Random effects",
+       "BAYES",
+       "ARAW"
+      ]
+     },
+     {
+      "before": [
+       "5. Measurement reliability",
+       "One group",
+       "Arm-level summary data",
+       "Internal consistency",
+       "Random effects",
+       "IV",
+       "ABT"
+      ],
+      "after": [
+       "5. Measurement reliability",
+       "One group (one instrument)",
+       "Arm-level summary data",
+       "Internal consistency",
+       "Random effects",
+       "IV",
+       "ABT"
+      ]
+     },
+     {
+      "before": [
+       "5. Measurement reliability",
+       "One group",
+       "Arm-level summary data",
+       "Internal consistency",
+       "Random effects",
+       "IV",
+       "AHW"
+      ],
+      "after": [
+       "5. Measurement reliability",
+       "One group (one instrument)",
+       "Arm-level summary data",
+       "Internal consistency",
+       "Random effects",
+       "IV",
+       "AHW"
+      ]
+     },
+     {
+      "before": [
+       "5. Measurement reliability",
+       "One group",
+       "Arm-level summary data",
+       "Internal consistency",
+       "Random effects",
+       "IV",
+       "ARAW"
+      ],
+      "after": [
+       "5. Measurement reliability",
+       "One group (one instrument)",
+       "Arm-level summary data",
+       "Internal consistency",
+       "Random effects",
+       "IV",
+       "ARAW"
+      ]
+     },
+     {
+      "before": [
+       "5. Measurement reliability",
+       "One group",
+       "Arm-level summary data",
+       "Internal consistency",
+       "Random effects",
+       "MV",
+       "ABT"
+      ],
+      "after": [
+       "5. Measurement reliability",
+       "One group (one instrument)",
+       "Arm-level summary data",
+       "Internal consistency",
+       "Random effects",
+       "MV",
+       "ABT"
+      ]
+     },
+     {
+      "before": [
+       "5. Measurement reliability",
+       "One group",
+       "Arm-level summary data",
+       "Internal consistency",
+       "Random effects",
+       "MV",
+       "AHW"
+      ],
+      "after": [
+       "5. Measurement reliability",
+       "One group (one instrument)",
+       "Arm-level summary data",
+       "Internal consistency",
+       "Random effects",
+       "MV",
+       "AHW"
+      ]
+     },
+     {
+      "before": [
+       "5. Measurement reliability",
+       "One group",
+       "Arm-level summary data",
+       "Internal consistency",
+       "Random effects",
+       "MV",
+       "ARAW"
+      ],
+      "after": [
+       "5. Measurement reliability",
+       "One group (one instrument)",
+       "Arm-level summary data",
+       "Internal consistency",
+       "Random effects",
+       "MV",
+       "ARAW"
+      ]
+     }
+    ],
+    "moved": [
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Multiple groups (network)",
+       "Arm-level summary data",
+       "Binary",
+       "Common effect",
+       "NM_BAYES",
+       "N_OR"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Multiple groups (network)",
+       "Arm-level summary data",
+       "Binary",
+       "Common effect",
+       "NM_BAYES",
+       "N_RR"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Multiple groups (network)",
+       "Arm-level summary data",
+       "Binary",
+       "Random effects",
+       "NM_BAYES",
+       "N_OR"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Multiple groups (network)",
+       "Arm-level summary data",
+       "Binary",
+       "Random effects",
+       "NM_BAYES",
+       "N_RR"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Multiple groups (network)",
+       "Arm-level summary data",
+       "Continuous",
+       "Common effect",
+       "NM_BAYES",
+       "N_MD"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Multiple groups (network)",
+       "Arm-level summary data",
+       "Continuous",
+       "Common effect",
+       "NM_BAYES",
+       "N_SMD"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Multiple groups (network)",
+       "Arm-level summary data",
+       "Continuous",
+       "Random effects",
+       "NM_BAYES",
+       "N_MD"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Multiple groups (network)",
+       "Arm-level summary data",
+       "Continuous",
+       "Random effects",
+       "NM_BAYES",
+       "N_SMD"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Multiple groups (network)",
+       "Arm-level summary data",
+       "Count / person-time",
+       "Common effect",
+       "NM_BAYES",
+       "N_IRR"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Multiple groups (network)",
+       "Arm-level summary data",
+       "Count / person-time",
+       "Random effects",
+       "NM_BAYES",
+       "N_IRR"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Multiple groups (network)",
+       "Contrast-level estimates",
+       "Binary",
+       "Common effect",
+       "NM_BAYES",
+       "N_OR"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Multiple groups (network)",
+       "Contrast-level estimates",
+       "Binary",
+       "Common effect",
+       "NM_BAYES",
+       "N_RR"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Multiple groups (network)",
+       "Contrast-level estimates",
+       "Binary",
+       "Random effects",
+       "NM_BAYES",
+       "N_OR"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Multiple groups (network)",
+       "Contrast-level estimates",
+       "Binary",
+       "Random effects",
+       "NM_BAYES",
+       "N_RR"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Multiple groups (network)",
+       "Contrast-level estimates",
+       "Continuous",
+       "Common effect",
+       "NM_BAYES",
+       "N_MD"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Multiple groups (network)",
+       "Contrast-level estimates",
+       "Continuous",
+       "Common effect",
+       "NM_BAYES",
+       "N_SMD"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Multiple groups (network)",
+       "Contrast-level estimates",
+       "Continuous",
+       "Random effects",
+       "NM_BAYES",
+       "N_MD"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Multiple groups (network)",
+       "Contrast-level estimates",
+       "Continuous",
+       "Random effects",
+       "NM_BAYES",
+       "N_SMD"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Multiple groups (network)",
+       "Contrast-level estimates",
+       "Count / person-time",
+       "Common effect",
+       "NM_BAYES",
+       "N_IRR"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Multiple groups (network)",
+       "Contrast-level estimates",
+       "Count / person-time",
+       "Random effects",
+       "NM_BAYES",
+       "N_IRR"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Multiple groups (network)",
+       "Contrast-level estimates",
+       "Time-to-event",
+       "Common effect",
+       "NM_BAYES",
+       "N_HR"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Multiple groups (network)",
+       "Contrast-level estimates",
+       "Time-to-event",
+       "Random effects",
+       "NM_BAYES",
+       "N_HR"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Multiple groups (network)",
+       "Individual participant data",
+       "Binary",
+       "Random effects",
+       "NM_IPD",
+       "N_OR"
+      ],
+      "before": "to_check",
+      "after": "specified"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Multiple groups (network)",
+       "Individual participant data",
+       "Continuous",
+       "Random effects",
+       "NM_IPD",
+       "N_MD"
+      ],
+      "before": "to_check",
+      "after": "specified"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Two groups (pairwise)",
+       "Arm-level summary data",
+       "Binary",
+       "Common effect",
+       "LRP",
+       "OR"
+      ],
+      "before": "to_check",
+      "after": "specified"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Two groups (pairwise)",
+       "Arm-level summary data",
+       "Binary",
+       "Random effects",
+       "LRP",
+       "OR"
+      ],
+      "before": "to_check",
+      "after": "specified"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Two groups (pairwise)",
+       "Individual participant data",
+       "Binary",
+       "Random effects",
+       "IPD1",
+       "I_OR"
+      ],
+      "before": "to_check",
+      "after": "specified"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Two groups (pairwise)",
+       "Individual participant data",
+       "Continuous",
+       "Random effects",
+       "IPD1",
+       "I_MD"
+      ],
+      "before": "to_check",
+      "after": "specified"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Two groups (pairwise)",
+       "Individual participant data",
+       "Count / person-time",
+       "Random effects",
+       "IPD1",
+       "I_IRR"
+      ],
+      "before": "to_check",
+      "after": "specified"
+     },
+     {
+      "pathway": [
+       "1. Interventional (effect of an intervention)",
+       "Two groups (pairwise)",
+       "Observed minus expected and variance",
+       "Time-to-event",
+       "Common effect",
+       "OEV",
+       "HR"
+      ],
+      "before": "to_check",
+      "after": "specified"
+     },
+     {
+      "pathway": [
+       "2. Diagnostic test accuracy",
+       "One index test against a reference standard",
+       "2x2 table per study",
+       "Binary classification",
+       "Random effects",
+       "HSROC",
+       "SROC"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "2. Diagnostic test accuracy",
+       "Two or more index tests compared",
+       "2x2 table per study and test",
+       "Binary classification",
+       "Random effects",
+       "BIV",
+       "SESP"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "2. Diagnostic test accuracy",
+       "Two or more index tests compared",
+       "2x2 table per study and test",
+       "Binary classification",
+       "Random effects",
+       "HSROC",
+       "SROC"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "3. Prognosis",
+       "Prognostic factor (does the factor predict the outcome?)",
+       "Precomputed estimate",
+       "Any outcome",
+       "Random effects",
+       "BAYES",
+       "PF_HR"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "3. Prognosis",
+       "Prognostic factor (does the factor predict the outcome?)",
+       "Precomputed estimate",
+       "Any outcome",
+       "Random effects",
+       "BAYES",
+       "PF_MD"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "3. Prognosis",
+       "Prognostic factor (does the factor predict the outcome?)",
+       "Precomputed estimate",
+       "Any outcome",
+       "Random effects",
+       "BAYES",
+       "PF_OR"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "3. Prognosis",
+       "Prognostic factor (does the factor predict the outcome?)",
+       "Precomputed estimate",
+       "Any outcome",
+       "Random effects",
+       "BAYES",
+       "PF_RR"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "3. Prognosis",
+       "Prognostic factor (does the factor predict the outcome?)",
+       "Precomputed estimate",
+       "Any outcome",
+       "Random effects",
+       "IV",
+       "PF_HR"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "3. Prognosis",
+       "Prognostic factor (does the factor predict the outcome?)",
+       "Precomputed estimate",
+       "Any outcome",
+       "Random effects",
+       "IV",
+       "PF_MD"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "3. Prognosis",
+       "Prognostic factor (does the factor predict the outcome?)",
+       "Precomputed estimate",
+       "Any outcome",
+       "Random effects",
+       "IV",
+       "PF_OR"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "3. Prognosis",
+       "Prognostic factor (does the factor predict the outcome?)",
+       "Precomputed estimate",
+       "Any outcome",
+       "Random effects",
+       "IV",
+       "PF_RR"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "3. Prognosis",
+       "Prognostic factor (does the factor predict the outcome?)",
+       "Precomputed estimate",
+       "Any outcome",
+       "Random effects",
+       "MV",
+       "PF_HR"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "3. Prognosis",
+       "Prognostic factor (does the factor predict the outcome?)",
+       "Precomputed estimate",
+       "Any outcome",
+       "Random effects",
+       "MV",
+       "PF_MD"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "3. Prognosis",
+       "Prognostic factor (does the factor predict the outcome?)",
+       "Precomputed estimate",
+       "Any outcome",
+       "Random effects",
+       "MV",
+       "PF_OR"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "3. Prognosis",
+       "Prognostic factor (does the factor predict the outcome?)",
+       "Precomputed estimate",
+       "Any outcome",
+       "Random effects",
+       "MV",
+       "PF_RR"
+      ],
+      "before": "to_check",
+      "after": "planned"
+     },
+     {
+      "pathway": [
+       "4. Association",
+       "Exposure and outcome (observational studies)",
+       "Precomputed estimate",
+       "Any outcome",
+       "Common effect",
+       "IV",
+       "EX_HR"
+      ],
+      "before": "to_check",
+      "after": "specified"
+     },
+     {
+      "pathway": [
+       "4. Association",
+       "Exposure and outcome (observational studies)",
+       "Precomputed estimate",
+       "Any outcome",
+       "Common effect",
+       "IV",
+       "EX_OR"
+      ],
+      "before": "to_check",
+      "after": "specified"
+     },
+     {
+      "pathway": [
+       "4. Association",
+       "Exposure and outcome (observational studies)",
+       "Precomputed estimate",
+       "Any outcome",
+       "Common effect",
+       "IV",
+       "EX_RR"
+      ],
+      "before": "to_check",
+      "after": "specified"
+     },
+     {
+      "pathway": [
+       "4. Association",
+       "Exposure and outcome (observational studies)",
+       "Precomputed estimate",
+       "Any outcome",
+       "Common effect",
+       "MV",
+       "EX_HR"
+      ],
+      "before": "to_check",
+      "after": "specified"
+     },
+     {
+      "pathway": [
+       "4. Association",
+       "Exposure and outcome (observational studies)",
+       "Precomputed estimate",
+       "Any outcome",
+       "Common effect",
+       "MV",
+       "EX_OR"
+      ],
+      "before": "to_check",
+      "after": "specified"
+     },
+     {
+      "pathway": [
+       "4. Association",
+       "Exposure and outcome (observational studies)",
+       "Precomputed estimate",
+       "Any outcome",
+       "Common effect",
+       "MV",
+       "EX_RR"
+      ],
+      "before": "to_check",
+      "after": "specified"
+     },
+     {
+      "pathway": [
+       "4. Association",
+       "Exposure and outcome (observational studies)",
+       "Precomputed estimate",
+       "Any outcome",
+       "Random effects",
+       "BAYES",
+       "EX_HR"
+      ],
+      "before": "to_check",
+      "after": "specified"
+     },
+     {
+      "pathway": [
+       "4. Association",
+       "Exposure and outcome (observational studies)",
+       "Precomputed estimate",
+       "Any outcome",
+       "Random effects",
+       "BAYES",
+       "EX_OR"
+      ],
+      "before": "to_check",
+      "after": "specified"
+     },
+     {
+      "pathway": [
+       "4. Association",
+       "Exposure and outcome (observational studies)",
+       "Precomputed estimate",
+       "Any outcome",
+       "Random effects",
+       "BAYES",
+       "EX_RR"
+      ],
+      "before": "to_check",
+      "after": "specified"
+     },
+     {
+      "pathway": [
+       "4. Association",
+       "Exposure and outcome (observational studies)",
+       "Precomputed estimate",
+       "Any outcome",
+       "Random effects",
+       "IV",
+       "EX_HR"
+      ],
+      "before": "to_check",
+      "after": "specified"
+     },
+     {
+      "pathway": [
+       "4. Association",
+       "Exposure and outcome (observational studies)",
+       "Precomputed estimate",
+       "Any outcome",
+       "Random effects",
+       "IV",
+       "EX_OR"
+      ],
+      "before": "to_check",
+      "after": "specified"
+     },
+     {
+      "pathway": [
+       "4. Association",
+       "Exposure and outcome (observational studies)",
+       "Precomputed estimate",
+       "Any outcome",
+       "Random effects",
+       "IV",
+       "EX_RR"
+      ],
+      "before": "to_check",
+      "after": "specified"
+     },
+     {
+      "pathway": [
+       "4. Association",
+       "Exposure and outcome (observational studies)",
+       "Precomputed estimate",
+       "Any outcome",
+       "Random effects",
+       "MV",
+       "EX_HR"
+      ],
+      "before": "to_check",
+      "after": "specified"
+     },
+     {
+      "pathway": [
+       "4. Association",
+       "Exposure and outcome (observational studies)",
+       "Precomputed estimate",
+       "Any outcome",
+       "Random effects",
+       "MV",
+       "EX_OR"
+      ],
+      "before": "to_check",
+      "after": "specified"
+     },
+     {
+      "pathway": [
+       "4. Association",
+       "Exposure and outcome (observational studies)",
+       "Precomputed estimate",
+       "Any outcome",
+       "Random effects",
+       "MV",
+       "EX_RR"
+      ],
+      "before": "to_check",
+      "after": "specified"
+     }
+    ],
+    "badge_on": 0,
+    "badge_off": 326
+   },
+   "changes": [
+    {
+     "pr": 132,
+     "commit": "fc1b3f1e30f1b1e789567f528b6bb700cc4f1c4e",
+     "kind": "feat",
+     "date": "2026-11-19",
+     "title": "confirm gemtc's contrast-level data and its SMD from its source code",
+     "issues": [
+      25
+     ],
+     "diff": {
+      "removed": [],
+      "added": [],
+      "renamed": [],
+      "moved": [
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Multiple groups (network)",
+         "Arm-level summary data",
+         "Continuous",
+         "Common effect",
+         "NM_BAYES",
+         "N_SMD"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Multiple groups (network)",
+         "Arm-level summary data",
+         "Continuous",
+         "Random effects",
+         "NM_BAYES",
+         "N_SMD"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Multiple groups (network)",
+         "Contrast-level estimates",
+         "Binary",
+         "Common effect",
+         "NM_BAYES",
+         "N_OR"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Multiple groups (network)",
+         "Contrast-level estimates",
+         "Binary",
+         "Common effect",
+         "NM_BAYES",
+         "N_RR"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Multiple groups (network)",
+         "Contrast-level estimates",
+         "Binary",
+         "Random effects",
+         "NM_BAYES",
+         "N_OR"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Multiple groups (network)",
+         "Contrast-level estimates",
+         "Binary",
+         "Random effects",
+         "NM_BAYES",
+         "N_RR"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Multiple groups (network)",
+         "Contrast-level estimates",
+         "Continuous",
+         "Common effect",
+         "NM_BAYES",
+         "N_MD"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Multiple groups (network)",
+         "Contrast-level estimates",
+         "Continuous",
+         "Common effect",
+         "NM_BAYES",
+         "N_SMD"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Multiple groups (network)",
+         "Contrast-level estimates",
+         "Continuous",
+         "Random effects",
+         "NM_BAYES",
+         "N_MD"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Multiple groups (network)",
+         "Contrast-level estimates",
+         "Continuous",
+         "Random effects",
+         "NM_BAYES",
+         "N_SMD"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Multiple groups (network)",
+         "Contrast-level estimates",
+         "Count / person-time",
+         "Common effect",
+         "NM_BAYES",
+         "N_IRR"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Multiple groups (network)",
+         "Contrast-level estimates",
+         "Count / person-time",
+         "Random effects",
+         "NM_BAYES",
+         "N_IRR"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Multiple groups (network)",
+         "Contrast-level estimates",
+         "Time-to-event",
+         "Common effect",
+         "NM_BAYES",
+         "N_HR"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Multiple groups (network)",
+         "Contrast-level estimates",
+         "Time-to-event",
+         "Random effects",
+         "NM_BAYES",
+         "N_HR"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       }
+      ],
+      "badge_on": 0,
+      "badge_off": 0
+     }
+    },
+    {
+     "pr": 131,
+     "commit": "acd23490d4ad8290f8dd56a5669b810ef4abeb52",
+     "kind": "feat",
+     "date": "2026-11-19",
+     "title": "one-stage IPD analysis for two groups uses multinma; confirm the two-group and network IPD branches",
+     "issues": [
+      25
+     ],
+     "diff": {
+      "removed": [],
+      "added": [],
+      "renamed": [],
+      "moved": [
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Multiple groups (network)",
+         "Individual participant data",
+         "Binary",
+         "Common effect",
+         "NM_IPD",
+         "N_OR"
+        ],
+        "before": "to_check",
+        "after": "specified"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Multiple groups (network)",
+         "Individual participant data",
+         "Binary",
+         "Random effects",
+         "NM_IPD",
+         "N_OR"
+        ],
+        "before": "to_check",
+        "after": "specified"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Multiple groups (network)",
+         "Individual participant data",
+         "Continuous",
+         "Common effect",
+         "NM_IPD",
+         "N_MD"
+        ],
+        "before": "to_check",
+        "after": "specified"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Multiple groups (network)",
+         "Individual participant data",
+         "Continuous",
+         "Random effects",
+         "NM_IPD",
+         "N_MD"
+        ],
+        "before": "to_check",
+        "after": "specified"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Two groups (pairwise)",
+         "Individual participant data",
+         "Binary",
+         "Random effects",
+         "IPD1",
+         "I_OR"
+        ],
+        "before": "to_check",
+        "after": "specified"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Two groups (pairwise)",
+         "Individual participant data",
+         "Continuous",
+         "Random effects",
+         "IPD1",
+         "I_MD"
+        ],
+        "before": "to_check",
+        "after": "specified"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Two groups (pairwise)",
+         "Individual participant data",
+         "Count / person-time",
+         "Random effects",
+         "IPD1",
+         "I_IRR"
+        ],
+        "before": "to_check",
+        "after": "specified"
+       }
+      ],
+      "badge_on": 0,
+      "badge_off": 0
+     }
+    },
+    {
+     "pr": 130,
+     "commit": "a21637be5d1c3bad9f03333ea51356015f3376e5",
+     "kind": "feat",
+     "date": "2026-11-19",
+     "title": "confirm the diagnostic accuracy framework from the Cochrane DTA Handbook",
+     "issues": [
+      21,
+      25
+     ],
+     "diff": {
+      "removed": [
+       [
+        "2. Diagnostic test accuracy",
+        "One index test against a reference standard",
+        "2x2 table per study",
+        "Binary classification",
+        "Common effect",
+        "DTA_UNI",
+        "DOR"
+       ],
+       [
+        "2. Diagnostic test accuracy",
+        "One index test against a reference standard",
+        "2x2 table per study",
+        "Binary classification",
+        "Common effect",
+        "DTA_UNI",
+        "LRN"
+       ],
+       [
+        "2. Diagnostic test accuracy",
+        "One index test against a reference standard",
+        "2x2 table per study",
+        "Binary classification",
+        "Common effect",
+        "DTA_UNI",
+        "LRP"
+       ],
+       [
+        "2. Diagnostic test accuracy",
+        "One index test against a reference standard",
+        "2x2 table per study",
+        "Binary classification",
+        "Random effects",
+        "DTA_UNI",
+        "DOR"
+       ],
+       [
+        "2. Diagnostic test accuracy",
+        "One index test against a reference standard",
+        "2x2 table per study",
+        "Binary classification",
+        "Random effects",
+        "DTA_UNI",
+        "LRN"
+       ],
+       [
+        "2. Diagnostic test accuracy",
+        "One index test against a reference standard",
+        "2x2 table per study",
+        "Binary classification",
+        "Random effects",
+        "DTA_UNI",
+        "LRP"
+       ]
+      ],
+      "added": [
+       [
+        "2. Diagnostic test accuracy",
+        "One index test against a reference standard",
+        "2x2 table per study",
+        "Binary classification",
+        "Random effects",
+        "BIV",
+        "DOR"
+       ],
+       [
+        "2. Diagnostic test accuracy",
+        "One index test against a reference standard",
+        "2x2 table per study",
+        "Binary classification",
+        "Random effects",
+        "BIV",
+        "LRN"
+       ],
+       [
+        "2. Diagnostic test accuracy",
+        "One index test against a reference standard",
+        "2x2 table per study",
+        "Binary classification",
+        "Random effects",
+        "BIV",
+        "LRP"
+       ]
+      ],
+      "renamed": [],
+      "moved": [
+       {
+        "pathway": [
+         "2. Diagnostic test accuracy",
+         "One index test against a reference standard",
+         "2x2 table per study",
+         "Binary classification",
+         "Random effects",
+         "HSROC",
+         "SROC"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "2. Diagnostic test accuracy",
+         "Two or more index tests compared",
+         "2x2 table per study and test",
+         "Binary classification",
+         "Random effects",
+         "BIV",
+         "SESP"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "2. Diagnostic test accuracy",
+         "Two or more index tests compared",
+         "2x2 table per study and test",
+         "Binary classification",
+         "Random effects",
+         "HSROC",
+         "SROC"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       }
+      ],
+      "badge_on": 0,
+      "badge_off": 0
+     }
+    },
+    {
+     "pr": 129,
+     "commit": "5c25ae91ba3ad78655d37dbd827f6c5e3ebb4122",
+     "kind": "feat",
+     "date": "2026-11-19",
+     "title": "confirm the prognosis framework from Riley 2019 and Debray 2017",
+     "issues": [
+      22,
+      25
+     ],
+     "diff": {
+      "removed": [
+       [
+        "3. Prognosis",
+        "Prognostic factor (does the factor predict the outcome?)",
+        "Precomputed estimate",
+        "Any outcome",
+        "Common effect",
+        "IV",
+        "PF_HR"
+       ],
+       [
+        "3. Prognosis",
+        "Prognostic factor (does the factor predict the outcome?)",
+        "Precomputed estimate",
+        "Any outcome",
+        "Common effect",
+        "IV",
+        "PF_MD"
+       ],
+       [
+        "3. Prognosis",
+        "Prognostic factor (does the factor predict the outcome?)",
+        "Precomputed estimate",
+        "Any outcome",
+        "Common effect",
+        "IV",
+        "PF_OR"
+       ],
+       [
+        "3. Prognosis",
+        "Prognostic factor (does the factor predict the outcome?)",
+        "Precomputed estimate",
+        "Any outcome",
+        "Common effect",
+        "IV",
+        "PF_RR"
+       ],
+       [
+        "3. Prognosis",
+        "Prognostic factor (does the factor predict the outcome?)",
+        "Precomputed estimate",
+        "Any outcome",
+        "Common effect",
+        "MV",
+        "PF_HR"
+       ],
+       [
+        "3. Prognosis",
+        "Prognostic factor (does the factor predict the outcome?)",
+        "Precomputed estimate",
+        "Any outcome",
+        "Common effect",
+        "MV",
+        "PF_MD"
+       ],
+       [
+        "3. Prognosis",
+        "Prognostic factor (does the factor predict the outcome?)",
+        "Precomputed estimate",
+        "Any outcome",
+        "Common effect",
+        "MV",
+        "PF_OR"
+       ],
+       [
+        "3. Prognosis",
+        "Prognostic factor (does the factor predict the outcome?)",
+        "Precomputed estimate",
+        "Any outcome",
+        "Common effect",
+        "MV",
+        "PF_RR"
+       ]
+      ],
+      "added": [],
+      "renamed": [],
+      "moved": [
+       {
+        "pathway": [
+         "3. Prognosis",
+         "Prognostic factor (does the factor predict the outcome?)",
+         "Precomputed estimate",
+         "Any outcome",
+         "Random effects",
+         "BAYES",
+         "PF_HR"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "3. Prognosis",
+         "Prognostic factor (does the factor predict the outcome?)",
+         "Precomputed estimate",
+         "Any outcome",
+         "Random effects",
+         "BAYES",
+         "PF_MD"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "3. Prognosis",
+         "Prognostic factor (does the factor predict the outcome?)",
+         "Precomputed estimate",
+         "Any outcome",
+         "Random effects",
+         "BAYES",
+         "PF_OR"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "3. Prognosis",
+         "Prognostic factor (does the factor predict the outcome?)",
+         "Precomputed estimate",
+         "Any outcome",
+         "Random effects",
+         "BAYES",
+         "PF_RR"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "3. Prognosis",
+         "Prognostic factor (does the factor predict the outcome?)",
+         "Precomputed estimate",
+         "Any outcome",
+         "Random effects",
+         "IV",
+         "PF_HR"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "3. Prognosis",
+         "Prognostic factor (does the factor predict the outcome?)",
+         "Precomputed estimate",
+         "Any outcome",
+         "Random effects",
+         "IV",
+         "PF_MD"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "3. Prognosis",
+         "Prognostic factor (does the factor predict the outcome?)",
+         "Precomputed estimate",
+         "Any outcome",
+         "Random effects",
+         "IV",
+         "PF_OR"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "3. Prognosis",
+         "Prognostic factor (does the factor predict the outcome?)",
+         "Precomputed estimate",
+         "Any outcome",
+         "Random effects",
+         "IV",
+         "PF_RR"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "3. Prognosis",
+         "Prognostic factor (does the factor predict the outcome?)",
+         "Precomputed estimate",
+         "Any outcome",
+         "Random effects",
+         "MV",
+         "PF_HR"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "3. Prognosis",
+         "Prognostic factor (does the factor predict the outcome?)",
+         "Precomputed estimate",
+         "Any outcome",
+         "Random effects",
+         "MV",
+         "PF_MD"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "3. Prognosis",
+         "Prognostic factor (does the factor predict the outcome?)",
+         "Precomputed estimate",
+         "Any outcome",
+         "Random effects",
+         "MV",
+         "PF_OR"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "3. Prognosis",
+         "Prognostic factor (does the factor predict the outcome?)",
+         "Precomputed estimate",
+         "Any outcome",
+         "Random effects",
+         "MV",
+         "PF_RR"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       }
+      ],
+      "badge_on": 0,
+      "badge_off": 0
+     }
+    },
+    {
+     "pr": 128,
+     "commit": "0d5dc82edbbe5ad0c079e366c22deb7bdfc923b3",
+     "kind": "feat",
+     "date": "2026-11-19",
+     "title": "accept the diagnostic accuracy, prognosis, association and reliability frameworks",
+     "issues": [
+      21,
+      22,
+      23,
+      24
+     ],
+     "diff": {
+      "removed": [],
+      "added": [],
+      "renamed": [],
+      "moved": [],
+      "badge_on": 0,
+      "badge_off": 110
+     }
+    },
+    {
+     "pr": 127,
+     "commit": "edc4235bbf8586406106764d136703230c52bad2",
+     "kind": "feat",
+     "date": "2026-11-19",
+     "title": "confirm the exposure-outcome branch from Cochrane Ch. 24, by analogy",
+     "issues": [
+      23
+     ],
+     "diff": {
+      "removed": [],
+      "added": [],
+      "renamed": [],
+      "moved": [
+       {
+        "pathway": [
+         "4. Association",
+         "Exposure and outcome (observational studies)",
+         "Precomputed estimate",
+         "Any outcome",
+         "Common effect",
+         "IV",
+         "EX_HR"
+        ],
+        "before": "to_check",
+        "after": "specified"
+       },
+       {
+        "pathway": [
+         "4. Association",
+         "Exposure and outcome (observational studies)",
+         "Precomputed estimate",
+         "Any outcome",
+         "Common effect",
+         "IV",
+         "EX_OR"
+        ],
+        "before": "to_check",
+        "after": "specified"
+       },
+       {
+        "pathway": [
+         "4. Association",
+         "Exposure and outcome (observational studies)",
+         "Precomputed estimate",
+         "Any outcome",
+         "Common effect",
+         "IV",
+         "EX_RR"
+        ],
+        "before": "to_check",
+        "after": "specified"
+       },
+       {
+        "pathway": [
+         "4. Association",
+         "Exposure and outcome (observational studies)",
+         "Precomputed estimate",
+         "Any outcome",
+         "Common effect",
+         "MV",
+         "EX_HR"
+        ],
+        "before": "to_check",
+        "after": "specified"
+       },
+       {
+        "pathway": [
+         "4. Association",
+         "Exposure and outcome (observational studies)",
+         "Precomputed estimate",
+         "Any outcome",
+         "Common effect",
+         "MV",
+         "EX_OR"
+        ],
+        "before": "to_check",
+        "after": "specified"
+       },
+       {
+        "pathway": [
+         "4. Association",
+         "Exposure and outcome (observational studies)",
+         "Precomputed estimate",
+         "Any outcome",
+         "Common effect",
+         "MV",
+         "EX_RR"
+        ],
+        "before": "to_check",
+        "after": "specified"
+       },
+       {
+        "pathway": [
+         "4. Association",
+         "Exposure and outcome (observational studies)",
+         "Precomputed estimate",
+         "Any outcome",
+         "Random effects",
+         "BAYES",
+         "EX_HR"
+        ],
+        "before": "to_check",
+        "after": "specified"
+       },
+       {
+        "pathway": [
+         "4. Association",
+         "Exposure and outcome (observational studies)",
+         "Precomputed estimate",
+         "Any outcome",
+         "Random effects",
+         "BAYES",
+         "EX_OR"
+        ],
+        "before": "to_check",
+        "after": "specified"
+       },
+       {
+        "pathway": [
+         "4. Association",
+         "Exposure and outcome (observational studies)",
+         "Precomputed estimate",
+         "Any outcome",
+         "Random effects",
+         "BAYES",
+         "EX_RR"
+        ],
+        "before": "to_check",
+        "after": "specified"
+       },
+       {
+        "pathway": [
+         "4. Association",
+         "Exposure and outcome (observational studies)",
+         "Precomputed estimate",
+         "Any outcome",
+         "Random effects",
+         "IV",
+         "EX_HR"
+        ],
+        "before": "to_check",
+        "after": "specified"
+       },
+       {
+        "pathway": [
+         "4. Association",
+         "Exposure and outcome (observational studies)",
+         "Precomputed estimate",
+         "Any outcome",
+         "Random effects",
+         "IV",
+         "EX_OR"
+        ],
+        "before": "to_check",
+        "after": "specified"
+       },
+       {
+        "pathway": [
+         "4. Association",
+         "Exposure and outcome (observational studies)",
+         "Precomputed estimate",
+         "Any outcome",
+         "Random effects",
+         "IV",
+         "EX_RR"
+        ],
+        "before": "to_check",
+        "after": "specified"
+       },
+       {
+        "pathway": [
+         "4. Association",
+         "Exposure and outcome (observational studies)",
+         "Precomputed estimate",
+         "Any outcome",
+         "Random effects",
+         "MV",
+         "EX_HR"
+        ],
+        "before": "to_check",
+        "after": "specified"
+       },
+       {
+        "pathway": [
+         "4. Association",
+         "Exposure and outcome (observational studies)",
+         "Precomputed estimate",
+         "Any outcome",
+         "Random effects",
+         "MV",
+         "EX_OR"
+        ],
+        "before": "to_check",
+        "after": "specified"
+       },
+       {
+        "pathway": [
+         "4. Association",
+         "Exposure and outcome (observational studies)",
+         "Precomputed estimate",
+         "Any outcome",
+         "Random effects",
+         "MV",
+         "EX_RR"
+        ],
+        "before": "to_check",
+        "after": "specified"
+       }
+      ],
+      "badge_on": 0,
+      "badge_off": 0
+     }
+    },
+    {
+     "pr": 126,
+     "commit": "22f793a0c26509aeff49efba061a0a67bb9350f9",
+     "kind": "feat",
+     "date": "2026-11-19",
+     "title": "name the R implementations for the HSROC model and for O − E and V data",
+     "issues": [
+      25
+     ],
+     "diff": {
+      "removed": [],
+      "added": [],
+      "renamed": [],
+      "moved": [
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Two groups (pairwise)",
+         "Observed minus expected and variance",
+         "Time-to-event",
+         "Common effect",
+         "OEV",
+         "HR"
+        ],
+        "before": "to_check",
+        "after": "specified"
+       }
+      ],
+      "badge_on": 0,
+      "badge_off": 0
+     }
+    },
+    {
+     "pr": 125,
+     "commit": "4ac439fdc2347f92499e06fad9de66abe7ed5149",
+     "kind": "docs",
+     "date": "2026-11-19",
+     "title": "settle three open checks (#25): Cochrane chapter dates, the bayesmeta manual, refit loops",
+     "issues": [
+      25
+     ],
+     "diff": null
+    },
+    {
+     "pr": 124,
+     "commit": "b8a41036f69f109a5b267124195081dee609bb2d",
+     "kind": "docs",
+     "date": "2026-11-19",
+     "title": "network metric cards name gemtc's and multinma's likelihood and link",
+     "issues": [
+      123
+     ],
+     "diff": null
+    },
+    {
+     "pr": 122,
+     "commit": "79c408440879f41ea7b3e6838770cee7223eb490",
+     "kind": "fix",
+     "date": "2026-11-19",
+     "title": "one-stage IPD network meta-analysis is sourced to multinma, with a common-effect model",
+     "issues": [
+      59
+     ],
+     "diff": {
+      "removed": [],
+      "added": [
+       [
+        "1. Interventional (effect of an intervention)",
+        "Multiple groups (network)",
+        "Individual participant data",
+        "Binary",
+        "Common effect",
+        "NM_IPD",
+        "N_OR"
+       ],
+       [
+        "1. Interventional (effect of an intervention)",
+        "Multiple groups (network)",
+        "Individual participant data",
+        "Continuous",
+        "Common effect",
+        "NM_IPD",
+        "N_MD"
+       ],
+       [
+        "1. Interventional (effect of an intervention)",
+        "Multiple groups (network)",
+        "Individual participant data",
+        "Time-to-event",
+        "Common effect",
+        "NM_IPD",
+        "N_HR"
+       ]
+      ],
+      "renamed": [],
+      "moved": [],
+      "badge_on": 0,
+      "badge_off": 0
+     }
+    },
+    {
+     "pr": 119,
+     "commit": "91d25d4aebcd39156a729771bcd91caae6874200",
+     "kind": "feat",
+     "date": "2026-11-19",
+     "title": "each metric has a family, for grouping the Atlas's metric tier",
+     "issues": [
+      78
+     ],
+     "diff": null
+    },
+    {
+     "pr": 118,
+     "commit": "70315820cce6da5c0cced823cfaf2e95d88ff727",
+     "kind": "fix",
+     "date": "2026-11-19",
+     "title": "gemtc networks take only the measures its likelihoods give",
+     "issues": [
+      40
+     ],
+     "diff": {
+      "removed": [
+       [
+        "1. Interventional (effect of an intervention)",
+        "Multiple groups (network)",
+        "Arm-level summary data",
+        "Binary",
+        "Common effect",
+        "NM_BAYES",
+        "N_ASD"
+       ],
+       [
+        "1. Interventional (effect of an intervention)",
+        "Multiple groups (network)",
+        "Arm-level summary data",
+        "Binary",
+        "Common effect",
+        "NM_BAYES",
+        "N_RD"
+       ],
+       [
+        "1. Interventional (effect of an intervention)",
+        "Multiple groups (network)",
+        "Arm-level summary data",
+        "Binary",
+        "Random effects",
+        "NM_BAYES",
+        "N_ASD"
+       ],
+       [
+        "1. Interventional (effect of an intervention)",
+        "Multiple groups (network)",
+        "Arm-level summary data",
+        "Binary",
+        "Random effects",
+        "NM_BAYES",
+        "N_RD"
+       ],
+       [
+        "1. Interventional (effect of an intervention)",
+        "Multiple groups (network)",
+        "Arm-level summary data",
+        "Continuous",
+        "Common effect",
+        "NM_BAYES",
+        "N_ROM"
+       ],
+       [
+        "1. Interventional (effect of an intervention)",
+        "Multiple groups (network)",
+        "Arm-level summary data",
+        "Continuous",
+        "Random effects",
+        "NM_BAYES",
+        "N_ROM"
+       ],
+       [
+        "1. Interventional (effect of an intervention)",
+        "Multiple groups (network)",
+        "Arm-level summary data",
+        "Count / person-time",
+        "Common effect",
+        "NM_BAYES",
+        "N_IRD"
+       ],
+       [
+        "1. Interventional (effect of an intervention)",
+        "Multiple groups (network)",
+        "Arm-level summary data",
+        "Count / person-time",
+        "Random effects",
+        "NM_BAYES",
+        "N_IRD"
+       ],
+       [
+        "1. Interventional (effect of an intervention)",
+        "Multiple groups (network)",
+        "Contrast-level estimates",
+        "Binary",
+        "Common effect",
+        "NM_BAYES",
+        "N_ASD"
+       ],
+       [
+        "1. Interventional (effect of an intervention)",
+        "Multiple groups (network)",
+        "Contrast-level estimates",
+        "Binary",
+        "Common effect",
+        "NM_BAYES",
+        "N_RD"
+       ],
+       [
+        "1. Interventional (effect of an intervention)",
+        "Multiple groups (network)",
+        "Contrast-level estimates",
+        "Binary",
+        "Random effects",
+        "NM_BAYES",
+        "N_ASD"
+       ],
+       [
+        "1. Interventional (effect of an intervention)",
+        "Multiple groups (network)",
+        "Contrast-level estimates",
+        "Binary",
+        "Random effects",
+        "NM_BAYES",
+        "N_RD"
+       ],
+       [
+        "1. Interventional (effect of an intervention)",
+        "Multiple groups (network)",
+        "Contrast-level estimates",
+        "Continuous",
+        "Common effect",
+        "NM_BAYES",
+        "N_ROM"
+       ],
+       [
+        "1. Interventional (effect of an intervention)",
+        "Multiple groups (network)",
+        "Contrast-level estimates",
+        "Continuous",
+        "Random effects",
+        "NM_BAYES",
+        "N_ROM"
+       ],
+       [
+        "1. Interventional (effect of an intervention)",
+        "Multiple groups (network)",
+        "Contrast-level estimates",
+        "Count / person-time",
+        "Common effect",
+        "NM_BAYES",
+        "N_IRD"
+       ],
+       [
+        "1. Interventional (effect of an intervention)",
+        "Multiple groups (network)",
+        "Contrast-level estimates",
+        "Count / person-time",
+        "Random effects",
+        "NM_BAYES",
+        "N_IRD"
+       ]
+      ],
+      "added": [],
+      "renamed": [],
+      "moved": [
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Multiple groups (network)",
+         "Arm-level summary data",
+         "Binary",
+         "Common effect",
+         "NM_BAYES",
+         "N_OR"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Multiple groups (network)",
+         "Arm-level summary data",
+         "Binary",
+         "Common effect",
+         "NM_BAYES",
+         "N_RR"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Multiple groups (network)",
+         "Arm-level summary data",
+         "Binary",
+         "Random effects",
+         "NM_BAYES",
+         "N_OR"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Multiple groups (network)",
+         "Arm-level summary data",
+         "Binary",
+         "Random effects",
+         "NM_BAYES",
+         "N_RR"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Multiple groups (network)",
+         "Arm-level summary data",
+         "Continuous",
+         "Common effect",
+         "NM_BAYES",
+         "N_MD"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Multiple groups (network)",
+         "Arm-level summary data",
+         "Continuous",
+         "Random effects",
+         "NM_BAYES",
+         "N_MD"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Multiple groups (network)",
+         "Arm-level summary data",
+         "Count / person-time",
+         "Common effect",
+         "NM_BAYES",
+         "N_IRR"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Multiple groups (network)",
+         "Arm-level summary data",
+         "Count / person-time",
+         "Random effects",
+         "NM_BAYES",
+         "N_IRR"
+        ],
+        "before": "to_check",
+        "after": "planned"
+       }
+      ],
+      "badge_on": 0,
+      "badge_off": 0
+     }
+    },
+    {
+     "pr": 117,
+     "commit": "cd0b96c8194ccd94d77ff459fd21c6dbd6875ca3",
+     "kind": "docs",
+     "date": "2026-11-19",
+     "title": "network metric cards name the escalc measure for rma.mv",
+     "issues": [
+      113
+     ],
+     "diff": null
+    },
+    {
+     "pr": 116,
+     "commit": "113198dface10dba47bdafa40569ea52ea68cfd7",
+     "kind": "feat",
+     "date": "2026-11-19",
+     "title": "the reliability framework's group is \"One group (one instrument)\"",
+     "issues": [
+      79
+     ],
+     "diff": {
+      "removed": [],
+      "added": [],
+      "renamed": [
+       {
+        "before": [
+         "5. Measurement reliability",
+         "One group",
+         "Arm-level summary data",
+         "Internal consistency",
+         "Common effect",
+         "IV",
+         "ABT"
+        ],
+        "after": [
+         "5. Measurement reliability",
+         "One group (one instrument)",
+         "Arm-level summary data",
+         "Internal consistency",
+         "Common effect",
+         "IV",
+         "ABT"
+        ]
+       },
+       {
+        "before": [
+         "5. Measurement reliability",
+         "One group",
+         "Arm-level summary data",
+         "Internal consistency",
+         "Common effect",
+         "IV",
+         "AHW"
+        ],
+        "after": [
+         "5. Measurement reliability",
+         "One group (one instrument)",
+         "Arm-level summary data",
+         "Internal consistency",
+         "Common effect",
+         "IV",
+         "AHW"
+        ]
+       },
+       {
+        "before": [
+         "5. Measurement reliability",
+         "One group",
+         "Arm-level summary data",
+         "Internal consistency",
+         "Common effect",
+         "IV",
+         "ARAW"
+        ],
+        "after": [
+         "5. Measurement reliability",
+         "One group (one instrument)",
+         "Arm-level summary data",
+         "Internal consistency",
+         "Common effect",
+         "IV",
+         "ARAW"
+        ]
+       },
+       {
+        "before": [
+         "5. Measurement reliability",
+         "One group",
+         "Arm-level summary data",
+         "Internal consistency",
+         "Common effect",
+         "MV",
+         "ABT"
+        ],
+        "after": [
+         "5. Measurement reliability",
+         "One group (one instrument)",
+         "Arm-level summary data",
+         "Internal consistency",
+         "Common effect",
+         "MV",
+         "ABT"
+        ]
+       },
+       {
+        "before": [
+         "5. Measurement reliability",
+         "One group",
+         "Arm-level summary data",
+         "Internal consistency",
+         "Common effect",
+         "MV",
+         "AHW"
+        ],
+        "after": [
+         "5. Measurement reliability",
+         "One group (one instrument)",
+         "Arm-level summary data",
+         "Internal consistency",
+         "Common effect",
+         "MV",
+         "AHW"
+        ]
+       },
+       {
+        "before": [
+         "5. Measurement reliability",
+         "One group",
+         "Arm-level summary data",
+         "Internal consistency",
+         "Common effect",
+         "MV",
+         "ARAW"
+        ],
+        "after": [
+         "5. Measurement reliability",
+         "One group (one instrument)",
+         "Arm-level summary data",
+         "Internal consistency",
+         "Common effect",
+         "MV",
+         "ARAW"
+        ]
+       },
+       {
+        "before": [
+         "5. Measurement reliability",
+         "One group",
+         "Arm-level summary data",
+         "Internal consistency",
+         "Random effects",
+         "BAYES",
+         "ABT"
+        ],
+        "after": [
+         "5. Measurement reliability",
+         "One group (one instrument)",
+         "Arm-level summary data",
+         "Internal consistency",
+         "Random effects",
+         "BAYES",
+         "ABT"
+        ]
+       },
+       {
+        "before": [
+         "5. Measurement reliability",
+         "One group",
+         "Arm-level summary data",
+         "Internal consistency",
+         "Random effects",
+         "BAYES",
+         "AHW"
+        ],
+        "after": [
+         "5. Measurement reliability",
+         "One group (one instrument)",
+         "Arm-level summary data",
+         "Internal consistency",
+         "Random effects",
+         "BAYES",
+         "AHW"
+        ]
+       },
+       {
+        "before": [
+         "5. Measurement reliability",
+         "One group",
+         "Arm-level summary data",
+         "Internal consistency",
+         "Random effects",
+         "BAYES",
+         "ARAW"
+        ],
+        "after": [
+         "5. Measurement reliability",
+         "One group (one instrument)",
+         "Arm-level summary data",
+         "Internal consistency",
+         "Random effects",
+         "BAYES",
+         "ARAW"
+        ]
+       },
+       {
+        "before": [
+         "5. Measurement reliability",
+         "One group",
+         "Arm-level summary data",
+         "Internal consistency",
+         "Random effects",
+         "IV",
+         "ABT"
+        ],
+        "after": [
+         "5. Measurement reliability",
+         "One group (one instrument)",
+         "Arm-level summary data",
+         "Internal consistency",
+         "Random effects",
+         "IV",
+         "ABT"
+        ]
+       },
+       {
+        "before": [
+         "5. Measurement reliability",
+         "One group",
+         "Arm-level summary data",
+         "Internal consistency",
+         "Random effects",
+         "IV",
+         "AHW"
+        ],
+        "after": [
+         "5. Measurement reliability",
+         "One group (one instrument)",
+         "Arm-level summary data",
+         "Internal consistency",
+         "Random effects",
+         "IV",
+         "AHW"
+        ]
+       },
+       {
+        "before": [
+         "5. Measurement reliability",
+         "One group",
+         "Arm-level summary data",
+         "Internal consistency",
+         "Random effects",
+         "IV",
+         "ARAW"
+        ],
+        "after": [
+         "5. Measurement reliability",
+         "One group (one instrument)",
+         "Arm-level summary data",
+         "Internal consistency",
+         "Random effects",
+         "IV",
+         "ARAW"
+        ]
+       },
+       {
+        "before": [
+         "5. Measurement reliability",
+         "One group",
+         "Arm-level summary data",
+         "Internal consistency",
+         "Random effects",
+         "MV",
+         "ABT"
+        ],
+        "after": [
+         "5. Measurement reliability",
+         "One group (one instrument)",
+         "Arm-level summary data",
+         "Internal consistency",
+         "Random effects",
+         "MV",
+         "ABT"
+        ]
+       },
+       {
+        "before": [
+         "5. Measurement reliability",
+         "One group",
+         "Arm-level summary data",
+         "Internal consistency",
+         "Random effects",
+         "MV",
+         "AHW"
+        ],
+        "after": [
+         "5. Measurement reliability",
+         "One group (one instrument)",
+         "Arm-level summary data",
+         "Internal consistency",
+         "Random effects",
+         "MV",
+         "AHW"
+        ]
+       },
+       {
+        "before": [
+         "5. Measurement reliability",
+         "One group",
+         "Arm-level summary data",
+         "Internal consistency",
+         "Random effects",
+         "MV",
+         "ARAW"
+        ],
+        "after": [
+         "5. Measurement reliability",
+         "One group (one instrument)",
+         "Arm-level summary data",
+         "Internal consistency",
+         "Random effects",
+         "MV",
+         "ARAW"
+        ]
+       }
+      ],
+      "moved": [],
+      "badge_on": 0,
+      "badge_off": 0
+     }
+    },
+    {
+     "pr": 115,
+     "commit": "36fe20a6f60931681990f3b055a241211e88b808",
+     "kind": "docs",
+     "date": "2026-11-19",
+     "title": "the inverse-variance card explains the estimators and the Hartung-Knapp interval",
+     "issues": [
+      80
+     ],
+     "diff": null
+    },
+    {
+     "pr": 114,
+     "commit": "0664c124b0face68d85d325b1c414123711f5b38",
+     "kind": "docs",
+     "date": "2026-11-19",
+     "title": "the rma.mv card says it matches the usual random-effects model with one estimate per study",
+     "issues": [
+      81
+     ],
+     "diff": null
+    },
+    {
+     "pr": 112,
+     "commit": "bf871d3bc6c51e325ea05b8a813c48e5b61a4490",
+     "kind": "feat",
+     "date": "2026-11-19",
+     "title": "accept the arcsine difference for network meta-analysis",
+     "issues": [
+      111
+     ],
+     "diff": {
+      "removed": [],
+      "added": [],
+      "renamed": [],
+      "moved": [],
+      "badge_on": 0,
+      "badge_off": 12
+     }
+    },
+    {
+     "pr": 110,
+     "commit": "46f7d4936c3da2244287b4e3d7a466c3c112d40a",
+     "kind": "fix",
+     "date": "2026-11-19",
+     "title": "penalised logistic regression fits both models; the bayesmeta note says what its manual says",
+     "issues": [
+      20,
+      58
+     ],
+     "diff": {
+      "removed": [],
+      "added": [],
+      "renamed": [],
+      "moved": [
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Two groups (pairwise)",
+         "Arm-level summary data",
+         "Binary",
+         "Common effect",
+         "LRP",
+         "OR"
+        ],
+        "before": "to_check",
+        "after": "specified"
+       },
+       {
+        "pathway": [
+         "1. Interventional (effect of an intervention)",
+         "Two groups (pairwise)",
+         "Arm-level summary data",
+         "Binary",
+         "Random effects",
+         "LRP",
+         "OR"
+        ],
+        "before": "to_check",
+        "after": "specified"
+       }
+      ],
+      "badge_on": 0,
+      "badge_off": 2
+     }
+    },
+    {
+     "pr": 109,
+     "commit": "aa43f68ec8a62e24b7da44ce4135fe49e025ff5c",
+     "kind": "feat",
+     "date": "2026-11-19",
+     "title": "record the accepted new entries and drop their \"new\" badge",
+     "issues": [
+      16,
+      17,
+      18,
+      19,
+      108
+     ],
+     "diff": {
+      "removed": [],
+      "added": [],
+      "renamed": [],
+      "moved": [],
+      "badge_on": 0,
+      "badge_off": 226
+     }
+    }
+   ]
+  },
+  {
+   "tag": "v0.1.1",
+   "date": "2026-11-18",
+   "summary": "A redesign for first-time visitors (#92), and four corrections to the map's teaching text.",
+   "counts_before": {
+    "runnable": 0,
+    "planned": 404,
+    "specified": 61,
+    "to_check": 99,
+    "all": 564,
+    "new": 350
+   },
+   "counts_after": {
+    "runnable": 0,
+    "planned": 404,
+    "specified": 61,
+    "to_check": 99,
+    "all": 564,
+    "new": 350
+   },
+   "net": {
+    "removed": [],
+    "added": [],
+    "renamed": [],
+    "moved": [],
+    "badge_on": 0,
+    "badge_off": 0
+   },
+   "changes": [
+    {
+     "pr": 106,
+     "commit": "bfb8e490f6fdc4c7d192ed773fc16044a7898ca1",
+     "kind": "fix",
+     "date": "2026-11-18",
+     "title": "R24 and R25 say what their Handbook sections say",
+     "issues": [
+      100
+     ],
+     "diff": null
+    },
+    {
+     "pr": 105,
+     "commit": "516aca289e4d9977856b60ed8c236b3bbc56d7ca",
+     "kind": "fix",
+     "date": "2026-11-18",
+     "title": "\"Why not?\" for Mantel-Haenszel with random effects also cites R4",
+     "issues": [
+      82
+     ],
+     "diff": null
+    },
+    {
+     "pr": 99,
+     "commit": "d42532ab68c69dfac3a55222a22171320e3441fd",
+     "kind": "feat",
+     "date": "2026-11-18",
+     "title": "each rule in plain words, with the rule's own sources",
+     "issues": [
+      92
+     ],
+     "diff": null
+    },
+    {
+     "pr": 96,
+     "commit": "a899e34ca2013793cb52e4d42110f63db9aef48c",
+     "kind": "feat",
+     "date": "2026-11-18",
+     "title": "plain-language option names in Pathfinder, with a technical-names switch",
+     "issues": [
+      92
+     ],
+     "diff": null
+    }
+   ]
+  },
+  {
+   "tag": "v0.1.0",
+   "date": "2026-11-17",
+   "summary": "The first release: the map of analysis pathways, and three apps to explore it.",
+   "counts_before": null,
+   "counts_after": {
+    "runnable": 0,
+    "planned": 404,
+    "specified": 61,
+    "to_check": 99,
+    "all": 564,
+    "new": 350
+   },
+   "net": null,
+   "changes": []
+  }
+ ]
+}
