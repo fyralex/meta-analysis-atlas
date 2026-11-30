@@ -5,7 +5,7 @@ Reads the project's git history and writes frontend/public/map-history.json (git
 - one entry per release tag (v*), newest first, with the pathway counts by status before and after it and its
   net change from the release before;
 - before them, the changes merged since the last tag, if any change the map;
-- in each, one entry per pull request that changed spec/: what it did to the pathways (removed, added, renamed,
+- in each, one entry per pull request that changed spec/build_map.py or spec/pathways.lock.json: what it did to the pathways (removed, added, renamed,
   status moved, "new" badge on or off), or nothing, for a change to wording and cards only.
 
 Each pull request is a squash-merge commit on main's first-parent line whose subject ends "(#<PR>)". Its effect
@@ -193,15 +193,19 @@ def parse_subject(subject: str) -> tuple[int | None, str, str, list[int]]:
 
 
 def gh_closing_issues(pr: int) -> list[int]:
-    """The issues GitHub records the pull request as closing."""
-    out = subprocess.run(
+    """The issues GitHub records the pull request as closing. Stops the run with a plain message if `gh` fails."""
+    run = subprocess.run(
         ["gh", "pr", "view", str(pr), "--json", "closingIssuesReferences", "-q", ".closingIssuesReferences[].number"],
         cwd=ROOT,
-        check=True,
         capture_output=True,
         text=True,
-    ).stdout
-    return [int(n) for n in out.split()]
+    )
+    if run.returncode != 0:
+        raise SystemExit(
+            f"map_history: `gh pr view {pr}` failed: {run.stderr.strip() or 'no message'}\n"
+            "The script needs the GitHub CLI, logged in (gh auth login), or GH_TOKEN set."
+        )
+    return [int(n) for n in run.stdout.split()]
 
 
 def changes(repo: pathlib.Path, since: str | None, until: str, closing: Callable[[int], list[int]]) -> list[Change]:
