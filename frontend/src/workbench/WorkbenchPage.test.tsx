@@ -196,6 +196,21 @@ describe("the Workbench", PAGE, () => {
     expect(document.querySelector(".problems")).toBeNull();
   });
 
+  it("loads the example Casebook names in the address, without a click (#166)", async () => {
+    serve(healthy());
+    renderAt(`${workbenchHref(RR_RANDOM)}&example=bcg`);
+    expect(await screen.findByRole("heading", { name: "2 studies ready to run" })).toBeInTheDocument();
+    expect(screen.getByText("BCG vaccine trials · 2 studies")).toBeInTheDocument();
+  });
+
+  it("says so, and loads nothing, when the address names an example that doesn't fit the analysis (#166)", async () => {
+    const fetcher = serve(healthy());
+    renderAt(`${workbenchHref(RR_RANDOM)}&example=not-there`);
+    expect(await screen.findByRole("alert")).toHaveTextContent("The example in this address doesn't fit this analysis.");
+    expect(screen.queryByRole("heading", { name: /ready to run/ })).toBeNull();
+    expect(fetcher.mock.calls.some(([url]) => url.startsWith("/api/v1/examples/"))).toBe(false);
+  });
+
   it("lists an upload's problems by row, study and column, marks the cells, and keeps Run disabled", async () => {
     const fetcher = serve(
       healthy({

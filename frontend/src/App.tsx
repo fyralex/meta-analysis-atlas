@@ -6,6 +6,7 @@ import { PathfinderPage } from "./pathfinder/PathfinderPage";
 import { HomePage } from "./pages/HomePage";
 import { NotBuiltPage } from "./pages/NotBuiltPage";
 import { ThemeSwitch } from "./ThemeSwitch";
+import { CasebookPage } from "./workbench/CasebookPage";
 import { NotYet, RunPage, WorkbenchLayout } from "./workbench/WorkbenchPage";
 
 export function App() {
@@ -43,10 +44,7 @@ export function App() {
           <Route path="/pathfinder" element={<PathfinderPage />} />
           <Route path="/workbench" element={<WorkbenchLayout />}>
             <Route index element={<RunPage />} />
-            <Route
-              path="casebook"
-              element={<NotYet what="Published example datasets, each loadable into the Workbench in one click." issue={166} />}
-            />
+            <Route path="casebook" element={<CasebookPage />} />
             <Route
               path="proof"
               element={<NotYet what="Every runnable analysis with its validation test, the published value and ours." issue={167} />}
