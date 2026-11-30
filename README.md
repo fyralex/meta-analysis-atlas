@@ -111,6 +111,17 @@ confidence level. It reads the results file the validation run
 writes (`proof.json`); each release carries its own, and the page says so
 when there is none.
 
+**How the map changed**, a tab under the Atlas, is the map's history: today's
+pathway counts by status beside the first release's, then every release,
+newest first (and the changes merged since the last one), with its net change
+in pathways. Under each, one row per pull request that changed the map: its
+title, links to the PR and its issues, and what it did to the pathways
+(removed, added, renamed, status moved, "new" badge on or off), with the
+pathways themselves behind a fold. Changes to wording and cards alone are
+folded into one line per release. It is worked out from git history by
+`scripts/map_history.py`, which writes `map-history.json`; the Pages build
+runs it, and the page says so when the file isn't there.
+
 ## How the map is built
 
 The map is the specification. All of its data is in one file,

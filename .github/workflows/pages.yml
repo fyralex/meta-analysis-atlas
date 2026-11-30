@@ -30,7 +30,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # the whole history and its tags: the Map history page is worked out from them (#192)
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -53,6 +59,13 @@ jobs:
           else
             echo "::warning::No release with a proof.json yet: the Proof page will say there is no results file."
           fi
+      # The Map history page's data, from git history (#192). gh gives each pull request's closing issues. Built
+      # at a tag, the page shows the releases up to it, with nothing "not yet released".
+      - name: The Map history data
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 scripts/map_history.py
       - run: npm --prefix frontend run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
