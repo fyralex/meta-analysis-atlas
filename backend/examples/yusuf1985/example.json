@@ -1,0 +1,37 @@
+{
+  "id": "yusuf1985",
+  "title": "Beta blockers after myocardial infarction",
+  "summary": "21 short-term trials of oral beta blockers · two groups · yes-or-no outcome",
+  "description": "Each trial counts the deaths in a group given an oral beta blocker and in a control group, over the short term after a heart attack. Most trials are small and some have no deaths at all, which makes this the example Yusuf, Peto and colleagues used for Peto's one-step odds ratio. The three trials with no deaths in either group add nothing to Peto's method and are left out of it.",
+  "table": "two_group_binary",
+  "labels": {"outcome": "death", "treatment": "beta blocker", "control": "control"},
+  "source": {
+    "citation": "Yusuf S, Peto R, Lewis J, Collins R, Sleight P. Beta blockade during and after myocardial infarction: an overview of the randomized trials. Progress in Cardiovascular Diseases 1985;27(5):335-371. Table 6.",
+    "url": "https://doi.org/10.1016/s0033-0620(85)80003-7"
+  },
+  "data_from": {
+    "citation": "metadat, dat.yusuf1985: the rows of table 6 with counts (Snow 1 has none), labelled by trial id and name, as the article numbers them.",
+    "url": "https://wviechtb.github.io/metadat/reference/dat.yusuf1985.html"
+  },
+  "published": [
+    {
+      "pathway": {"model": "Common effect", "method": "PETO", "metric": "PETO"},
+      "where": "metafor project, Yusuf et al. (1985) analysis page: rma.peto() on table 6, which the page says matches the values under Table 6 (p. 343)",
+      "url": "https://www.metafor-project.org/doku.php/analyses:yusuf1985",
+      "values": [
+        {"quantity": "summary.estimate", "value": -0.0692, "places": 4},
+        {"quantity": "summary.se", "value": 0.1194, "places": 4},
+        {"quantity": "summary.zval", "value": -0.5794, "places": 4},
+        {"quantity": "summary.pval", "value": 0.5623, "places": 4},
+        {"quantity": "summary.ci_lower", "value": -0.3031, "places": 4},
+        {"quantity": "summary.ci_upper", "value": 0.1648, "places": 4},
+        {"quantity": "summary.q", "value": 10.8275, "places": 4},
+        {"quantity": "summary.q_pval", "value": 0.8654, "places": 4},
+        {"quantity": "summary.i2", "value": 0.00, "places": 2},
+        {"quantity": "ratio_scale.estimate", "value": 0.9332, "places": 4},
+        {"quantity": "ratio_scale.ci_lower", "value": 0.7385, "places": 4},
+        {"quantity": "ratio_scale.ci_upper", "value": 1.1792, "places": 4}
+      ]
+    }
+  ]
+}

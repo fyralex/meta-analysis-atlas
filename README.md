@@ -90,8 +90,11 @@ the R code that gives the same numbers, with a copy button.
 one's description, source, where its published values are printed, and the
 runnable analyses it fits. Choose one of those analyses and "Open in
 Workbench" loads the example into it, ready to run. The data sit behind a
-fold, with a CSV download. For now there is one example, the BCG vaccine
-trials. The Workbench and Casebook need the backend and the R service:
+fold, with a CSV download. There are three examples: the BCG vaccine trials
+(Colditz et al. 1994), the beta-blocker trials of Yusuf et al. (1985, Table 6;
+Peto's method) and the tolbutamide trial by age group from Rothman et al.
+(2008, Table 15-1; Mantel-Haenszel, at the book's 90% level). The Workbench
+and Casebook need the backend and the R service:
 without them they say so and link here.
 
 **Proof**, also under the Workbench, shows how each runnable analysis is
