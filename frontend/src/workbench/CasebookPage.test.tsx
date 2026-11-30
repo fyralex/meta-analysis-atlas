@@ -5,7 +5,7 @@ import { App } from "../App";
 import type { Example, ExampleList } from "../types/api";
 import bcg from "./fixtures/example-bcg.json";
 import listed from "./fixtures/examples.json";
-import { pathwayTitle, readPathway, RUNNABLE } from "./pathway";
+import { openHref, pathwayTitle, readPathway, RUNNABLE } from "./pathway";
 
 // Casebook (#166), with the API answered here by the backend's own answers for GET /api/v1/examples and
 // GET /api/v1/examples/bcg (the BCG trials, backend/examples/bcg).
@@ -95,8 +95,24 @@ describe("Casebook", PAGE, () => {
     const address = new URL(open.getAttribute("href") ?? "", "http://x");
     expect(address.pathname).toBe("/workbench");
     expect(address.searchParams.get("example")).toBe("bcg");
+    // its published values state no level, so it opens at the Workbench's 95% (#187)
+    expect(address.searchParams.has("level")).toBe(false);
     expect(readPathway(address.searchParams)).toEqual(EXAMPLE.runs_with[peto]);
     expect(screen.getByRole("link", { name: "See its checks in Proof" })).toHaveAttribute("href", "/workbench/proof");
+  });
+
+  it("opens an analysis at the level of its published values, and only that analysis (#187)", () => {
+    const [published] = EXAMPLE.published;
+    if (!published) throw new Error("the fixture has published values");
+    const at90: Example = { ...EXAMPLE, published: [{ ...published, level: 90 }] };
+    const runs = (p: (typeof EXAMPLE.runs_with)[number]) =>
+      p.model === published.pathway.model && p.method === published.pathway.method && p.metric === published.pathway.metric;
+    const withValues = EXAMPLE.runs_with.find(runs);
+    const without = EXAMPLE.runs_with.find((p) => !runs(p));
+    if (!withValues || !without) throw new Error("the fixture runs with both kinds");
+    const level = (p: typeof withValues) => new URL(openHref(at90, p), "http://x").searchParams.get("level");
+    expect(level(withValues)).toBe("90");
+    expect(level(without)).toBeNull();
   });
 
   it("keeps the data behind a fold, with every row and a CSV download", async () => {

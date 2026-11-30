@@ -89,7 +89,9 @@ the R code that gives the same numbers, with a copy button.
 **Casebook**, under the Workbench, lists the published example datasets: each
 one's description, source, where its published values are printed, and the
 runnable analyses it fits. Choose one of those analyses and "Open in
-Workbench" loads the example into it, ready to run. The data sit behind a
+Workbench" loads the example into it, ready to run, at the confidence level of
+its published values when they state one (90% for Rothman's); the level can
+still be changed in the settings. The data sit behind a
 fold, with a CSV download. There are three examples: the BCG vaccine trials
 (Colditz et al. 1994), the beta-blocker trials of Yusuf et al. (1985, Table 6;
 Peto's method) and the tolbutamide trial by age group from Rothman et al.

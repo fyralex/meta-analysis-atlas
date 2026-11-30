@@ -51,6 +51,8 @@ export function RunPage() {
   const ref = readPathway(params);
   // Casebook's "Open in Workbench" names the example to load (#166)
   const example = params.get("example") ?? undefined;
+  // ...and the level its published values use, when not 95% (#187); the reader can still change it
+  const level = readLevel(params);
   const found = ref ? findPathway(ref) : undefined;
   return (
     <>
@@ -64,13 +66,22 @@ export function RunPage() {
       {/* a new pathway starts a new analysis: its spec, data and settings are its own */}
       {found?.status === "runnable" && (
         <Analysis
-          key={[...TIERS.map((t) => found[t]), example ?? ""].join("|")}
+          key={[...TIERS.map((t) => found[t]), example ?? "", String(level ?? "")].join("|")}
           pathway={refOf(found)}
           exampleId={example}
+          level={level}
         />
       )}
     </>
   );
+}
+
+/** The starting level from the address, if it names one /run accepts; otherwise the default. */
+function readLevel(params: URLSearchParams): number | undefined {
+  const text = params.get("level");
+  if (text === null || text.trim() === "") return undefined;
+  const level = Number(text);
+  return validLevel(level) ? level : undefined;
 }
 
 function RunnableList() {
@@ -136,7 +147,7 @@ export function NeedsServer() {
   );
 }
 
-function Analysis(props: { pathway: PathwayRef; exampleId?: string | undefined }) {
+function Analysis(props: { pathway: PathwayRef; exampleId?: string | undefined; level?: number | undefined }) {
   // the parent keys this component by its pathway, so the first one is the only one it sees
   const [pathway] = useState(props.pathway);
   const [exampleId] = useState(props.exampleId);
@@ -147,7 +158,9 @@ function Analysis(props: { pathway: PathwayRef; exampleId?: string | undefined }
   const [failed, setFailed] = useState<string | null>(null);
   const [table, setTableOnly] = useState<StudyTable | null>(null);
   const [busy, setBusy] = useState(false);
-  const [settings, setSettingsOnly] = useState<Settings>(DEFAULTS);
+  const [settings, setSettingsOnly] = useState<Settings>(() =>
+    props.level === undefined ? DEFAULTS : { ...DEFAULTS, level: props.level },
+  );
   const [labels, setLabelsOnly] = useState<Labels>({});
   const [result, setResult] = useState<RunResult | null>(null);
   const [running, setRunning] = useState(false);
