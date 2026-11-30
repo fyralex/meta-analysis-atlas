@@ -252,12 +252,14 @@ def test_hedges_g_reads_in_standard_deviations() -> None:
     [
         ("SMD_D", "This is Cohen's d"),
         ("SMDH", "the square root of the average of the two groups' variances"),
-        ("SMD1", "The standard deviation is the control groups' alone, as in Glass's delta"),
+        ("SMD1", "The standard deviation is that of the control groups alone, as in Glass's delta"),
     ],
 )
 def test_each_standardized_difference_says_what_sets_it_apart(metric: str, words: str) -> None:
     out = say(metric)
     assert words in out.text
+    # every one but Cohen's d is corrected for small-sample bias by escalc's default (decision 0022)
+    assert ("with a correction for the bias" in out.text) == (metric != "SMD_D")
     assert ("MF-escalc", plans_section(metric)) in [(s.key, s.section) for s in out.sources]
 
 

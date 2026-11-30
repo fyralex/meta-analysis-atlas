@@ -47,9 +47,10 @@ SMD_WORDS: dict[str, str] = {
     "SMD_D": "This is Cohen's d: the pooled standard deviation of the two groups, without a correction, so small"
     " studies tend to overstate the difference; Hedges' g corrects this.",
     "SMDH": "The standard deviation is the square root of the average of the two groups' variances, so the groups'"
-    " variances need not be equal.",
-    "SMD1": "The standard deviation is the {control} groups' alone, as in Glass's delta, with a correction for"
-    " the bias that makes small studies overstate the size of the difference.",
+    " variances need not be equal, with a correction for the bias that makes small studies overstate the size of"
+    " the difference.",
+    "SMD1": "The standard deviation is that of the {control} groups alone, as in Glass's delta, with a correction"
+    " for the bias that makes small studies overstate the size of the difference.",
 }
 SMD_SECTIONS: dict[str, str] = {
     "SMD_G": 'measure "SMD"',
