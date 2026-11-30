@@ -100,7 +100,10 @@ jobs:
     uses: ./.github/workflows/pages.yml
     with:
       tag: ${{ github.ref_name }}
+    # a called workflow gets no more than this; pages.yml's Map history step reads pull requests and issues (#192)
     permissions:
       contents: read
+      pull-requests: read
+      issues: read
       pages: write
       id-token: write
