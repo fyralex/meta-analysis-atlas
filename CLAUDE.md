@@ -449,6 +449,7 @@ then calls `pages.yml`, which deploys the frontend to GitHub Pages with that
 ```bash
 python3 spec/build_map.py                     # regenerate the map files
 python3 spec/build_map.py --lock              # also rewrite spec/pathways.lock.json after a map change
+python3 scripts/map_history.py                # the Map history page's data, from git history (needs gh)
 npm --prefix frontend run dev                 # the apps, at http://localhost:5173
 scripts/check.sh                              # every local check for a PR
 npm --prefix frontend run e2e                 # the browser tests (Playwright; run at releases)
