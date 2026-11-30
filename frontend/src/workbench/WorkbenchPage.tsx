@@ -708,7 +708,7 @@ function Check({
                 <tr>
                   <th scope="col">{fromFile ? "Row" : "#"}</th>
                   {columns.map((c) => (
-                    <th key={c.name} scope="col" className={c.kind === "count" ? "num" : undefined}>
+                    <th key={c.name} scope="col" className={c.kind !== "label" ? "num" : undefined}>
                       {c.name}
                       <span className="th-label">{c.label}</span>
                     </th>
@@ -725,7 +725,7 @@ function Check({
                       {columns.map((c) => {
                         const bad = cols !== undefined && (cols.size === 0 || cols.has(c.name));
                         return (
-                          <td key={c.name} className={`${c.kind === "count" ? "num" : ""}${bad ? " cell-problem" : ""}`}>
+                          <td key={c.name} className={`${c.kind !== "label" ? "num" : ""}${bad ? " cell-problem" : ""}`}>
                             {r.cells[c.name] ?? ""}
                           </td>
                         );

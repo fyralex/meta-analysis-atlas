@@ -21,6 +21,8 @@ LABELS = Labels(outcome="tuberculosis", treatment="vaccinated", control="unvacci
 # a value on the scale each metric is read on: the ratio itself, or the difference
 VALUES = {"OR": (0.48, 0.33, 0.68), "RR": (0.49, 0.34, 0.70), "PETO": (0.62, 0.57, 0.67)}
 VALUES |= {"RD": (-0.0252, -0.0464, -0.0039), "AS": (-0.058, -0.0936, -0.0224)}
+VALUES |= {"MD": (-15.106, -34.8, 4.59), "ROM": (1.23, 1.22, 1.25)}
+VALUES |= {m: (-0.54, -1.14, 0.07) for m in ("SMD_G", "SMD_D", "SMDH", "SMD1")}
 
 
 def pid(p: dict[str, Any]) -> str:

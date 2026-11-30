@@ -17,7 +17,7 @@ from typing import Any
 from pydantic import BaseModel, ConfigDict, Field
 
 from . import csv_import, plans
-from .data_spec import SPECS, DataSpec
+from .data_spec import SPECS, DataSpec, check_data
 from .errors import ApiError
 from .interpretation import Labels
 from .map_data import TIERS, MapData
@@ -127,7 +127,7 @@ class Examples:
             for p in self.data.pathways
             if p.status == "runnable"
         ]
-        runs_with = [p for p in runnable if _table_of(p) == spec]
+        runs_with = [p for p in runnable if _fits(_table_of(p), spec, studies)]
         choices = [PathwayChoice(model=p.model, method=p.method, metric=p.metric) for p in runs_with]
         for entry in meta.published:
             if entry.pathway not in choices:
@@ -156,6 +156,18 @@ class Examples:
         if example_id not in self.by_id:
             raise ApiError(404, "unknown_example", f"There is no example {example_id!r}.")
         return self.by_id[example_id]
+
+
+def _fits(table: DataSpec | None, spec: DataSpec, studies: list[dict[str, Any]]) -> bool:
+    """Whether a pathway can run on the example: it reads the same columns, and the studies pass its checks too
+    (a ratio of means also needs every mean above 0, #198)."""
+    if table is None or [c.name for c in table.columns] != [c.name for c in spec.columns]:
+        return False
+    try:
+        check_data(studies, table)
+    except ApiError:
+        return False
+    return True
 
 
 def _table_of(pathway: plans.PathwayRef) -> DataSpec | None:

@@ -1,6 +1,6 @@
 """POST /api/v1/meta-analysis/run and the plan builder (#148), without R: the R service is a recording stand-in.
 
-Most tests use a temporary copy of the spec with the 12 supported pathways marked runnable, so they don't depend on
+Most tests use a temporary copy of the spec with the supported pathways marked runnable, so they don't depend on
 the real map's statuses; the last test checks the real map against the builder (#149). The numbers are tested in
 test_validation.py, against R.
 """
@@ -18,13 +18,19 @@ from app.config import DEFAULT_SPEC_DIR, Settings
 from app.main import create_app, get_r_service
 from app.r_service import RService
 
-from .support import LOCK, SUPPORTED_PATHWAYS, is_supported, make_spec, pathway, ref
+from .support import (
+    BINARY_DATA,
+    CONTINUOUS_PATHWAYS,
+    LOCK,
+    SUPPORTED_PATHWAYS,
+    is_supported,
+    make_spec,
+    pathway,
+    ref,
+    sample_data,
+)
 
-STUDIES: list[dict[str, Any]] = [
-    {"study": "A", "ai": 4, "n1i": 123, "ci": 11, "n2i": 139},
-    {"study": "B", "ai": 6, "n1i": 306, "ci": 29, "n2i": 303},
-    {"study": "C", "ai": 0, "n1i": 50, "ci": 0, "n2i": 50},
-]
+STUDIES = BINARY_DATA
 
 
 class Recorder:
@@ -63,27 +69,41 @@ def body(path: dict[str, str], **extra: Any) -> dict[str, Any]:
     return {"pathway": path, "data": STUDIES, **extra}
 
 
-def test_the_builder_covers_exactly_the_twelve_pathways_the_map_lists() -> None:
-    # the map's two-group binary IV, MH and Peto pathways, counted from the lock on its own
-    expected = [
-        p
-        for p in LOCK
-        if p["framework"] == plans.FRAMEWORK
-        and p["group"] == plans.GROUP
-        and p["datatype"] == plans.DATATYPE
-        and p["outcome"] == plans.OUTCOME
-        and p["method"] in ("IV", "MH", "PETO")
-    ]
-    assert len(SUPPORTED_PATHWAYS) == len(expected) == 12
+def test_the_builder_covers_exactly_the_pathways_the_map_lists() -> None:
+    # the map's two-group binary IV, MH and Peto pathways (#148) and its two-group continuous IV pathways (#198),
+    # counted from the lock on its own
+    def shared(p: dict[str, Any], outcome: str) -> bool:
+        tiers = (p["framework"], p["group"], p["datatype"], p["outcome"])
+        return tiers == (plans.FRAMEWORK, plans.GROUP, plans.DATATYPE, outcome)
+
+    binary = [p for p in LOCK if shared(p, plans.BINARY) and p["method"] in ("IV", "MH", "PETO")]
+    continuous = [p for p in LOCK if shared(p, plans.CONTINUOUS) and p["method"] == "IV"]
+    assert len(binary) == len(continuous) == 12
+    assert [ref(p) for p in SUPPORTED_PATHWAYS] == [ref(p) for p in LOCK if p in binary or p in continuous]
+    assert {p["metric"] for p in continuous} == set(plans.CONTINUOUS_MEASURES)
 
 
 @pytest.mark.parametrize("p", SUPPORTED_PATHWAYS, ids=lambda p: f"{p['model']}-{p['method']}-{p['metric']}")
 def test_every_supported_pathway_gets_a_plan_the_service_would_run(runnable_spec: Path, p: dict[str, Any]) -> None:
     recorder = Recorder()
-    response = client(runnable_spec, recorder).post("/api/v1/meta-analysis/run", json=body(ref(p)))
+    request = {"pathway": ref(p), "data": sample_data(p)}
+    response = client(runnable_spec, recorder).post("/api/v1/meta-analysis/run", json=request)
     assert response.status_code == 200, response.text
     plan = recorder.sent[0]["plan"]
     model = plan["model"]
+    if p["outcome"] == plans.CONTINUOUS:
+        # the map's exact call for the metric, with metafor's default variances (decision 0022)
+        effect = plan["effect"]
+        call = {k: v for k, v in effect["args"].items() if k in ("measure", "correct")}
+        assert call == plans.CONTINUOUS_MEASURES[p["metric"]]
+        assert "vtype" not in effect["args"] and "drop00" not in effect["args"]
+        columns = ["m1i", "sd1i", "n1i", "m2i", "sd2i", "n2i"]
+        assert [k for k in effect["args"] if k in columns] == columns
+        assert all(effect["args"][k] == {"column": k} for k in columns)
+        assert model["fn"] == "rma.uni"
+        assert model["args"]["method"] == ("EE" if p["model"] == plans.COMMON else "REML")
+        assert recorder.sent[0]["data"]["m1i"] == [55, 27.5, 64]
+        return
     if p["method"] == "IV":
         effect = plan["effect"]
         assert (effect["fn"], effect["args"]["measure"]) == ("escalc", p["metric"])
@@ -296,8 +316,14 @@ def test_an_r_service_that_does_not_answer_is_a_502(runnable_spec: Path) -> None
 
 
 def test_the_maps_runnable_pathways_are_the_ones_the_builder_has_plans_for() -> None:
-    """The real map, not the temporary copy: what it calls runnable, /run can run (part C of #148)."""
+    """The real map, not the temporary copy: what it calls runnable, /run can run (part C of #148).
+
+    The builder may run ahead of the map: the continuous pathways (#198) have plans before the map change that
+    marks them runnable, which comes once their validation tests are in.
+    """
     runnable = [ref(p) for p in LOCK if p["status"] == "runnable"]
-    assert runnable == [ref(p) for p in SUPPORTED_PATHWAYS]
+    supported = [ref(p) for p in SUPPORTED_PATHWAYS]
+    assert runnable == [p for p in supported if p in runnable]
+    assert [p for p in supported if p not in runnable] in ([], [ref(p) for p in CONTINUOUS_PATHWAYS])
     response = client(DEFAULT_SPEC_DIR).post("/api/v1/meta-analysis/run", json=body(runnable[0]))
     assert response.status_code == 200, response.text

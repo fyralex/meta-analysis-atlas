@@ -101,7 +101,12 @@ def read(text: str, spec: DataSpec) -> tuple[list[dict[str, Any]], list[str]]:
         study: dict[str, Any] = {}
         for name, at in position.items():
             cell = cells[at] if at < len(cells) else ""
-            study[name] = cell.strip() if kinds[name] == "label" else _separated(cell, i, name, shape)
+            if kinds[name] == "label":
+                study[name] = cell.strip()
+            elif kinds[name] == "count":
+                study[name] = _separated(cell, i, name, shape)
+            else:
+                study[name] = _decimal(cell, i, name, shape)
         studies.append(study)
         written = {name: (cells[at] if at < len(cells) else "").strip() for name, at in position.items()}
         as_read.append({"row": line, "cells": written})
@@ -136,6 +141,16 @@ def _separated(cell: str, i: int, name: str, problems: list[FieldError]) -> Any:
     """
     if SEPARATED.fullmatch(cell.strip()) and not WHOLE.fullmatch(cell.strip()):
         message = "Must be a whole number, written without thousands separators."
+        problems.append(FieldError(path=f"data.{i}.{name}", message=message))
+        return None
+    return _count(cell)
+
+
+def _decimal(cell: str, i: int, name: str, problems: list[FieldError]) -> Any:
+    """A mean or an SD: a dot for decimals. A comma is refused, since it may be a decimal comma or a thousands
+    separator, and reading it as either could give a different number."""
+    if "," in cell and NUMBER.fullmatch(cell.strip().replace(",", ".").replace(" ", "")):
+        message = "Must be a number written with a dot for decimals and without thousands separators."
         problems.append(FieldError(path=f"data.{i}.{name}", message=message))
         return None
     return _count(cell)
