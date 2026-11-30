@@ -211,11 +211,17 @@ function Analysis(props: { pathway: PathwayRef; exampleId?: string | undefined }
               setFailed("The example in this address doesn't fit this analysis. Add your studies below.");
               return;
             }
-            const loaded = await api.example(exampleId);
-            if (gone()) return;
-            // nothing has run yet, so there is no result to clear
-            setTableOnly(fromExample(loaded, found.columns.map((c) => c.name)));
-            setLabelsOnly({ ...(loaded.labels ?? {}) });
+            // busy while it loads, so no upload can start and then be replaced by it (#181 audit)
+            setBusy(true);
+            try {
+              const loaded = await api.example(exampleId);
+              if (gone()) return;
+              // nothing has run yet, so there is no result to clear
+              setTableOnly(fromExample(loaded, found.columns.map((c) => c.name)));
+              setLabelsOnly({ ...(loaded.labels ?? {}) });
+            } finally {
+              if (!gone()) setBusy(false);
+            }
           } catch (error) {
             if (!gone()) setFailed(error instanceof ApiError ? error.message : "The server's answer could not be read.");
           }
@@ -248,6 +254,8 @@ function Analysis(props: { pathway: PathwayRef; exampleId?: string | undefined }
     input.value = "";
     if (!file) return;
     setBusy(true);
+    // a note about an earlier example or answer no longer applies to the new file (#181 audit)
+    setFailed(null);
     try {
       setTable(fromImport(await api.importCsv(pathway, file, file.name), file.name, columns));
     } catch (error) {
