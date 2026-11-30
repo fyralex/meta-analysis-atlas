@@ -321,7 +321,10 @@ spec/build_map.py ──generates──▶ spec/map.json ──build──▶ fr
 **v0.2 (running analyses).** R runs on a server: the stack below, with a
 Python API and a Plumber R service. A spike (#91) showed webR could run
 metafor; the owner chose the server
-([decision 0006](docs/decisions/0006-r-on-the-server.md)).
+([decision 0006](docs/decisions/0006-r-on-the-server.md)). Atlas,
+Pathfinder and Cards stay on GitHub Pages; the backend and the R service are
+hosted separately, and the Workbench calls them cross-origin
+([decision 0021](docs/decisions/0021-pages-plus-hosted-api.md); host: #183).
 
 ```
 Browser: React 19 + TypeScript (strict), D3 plots, react-three-fiber map
