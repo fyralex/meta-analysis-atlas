@@ -1,0 +1,147 @@
+{
+ "count": 1,
+ "examples": [
+  {
+   "id": "bcg",
+   "title": "BCG vaccine trials",
+   "summary": "13 trials of the BCG vaccine against tuberculosis · two groups · yes-or-no outcome",
+   "source": {
+    "citation": "Colditz GA, Brewer TF, Berkey CS, Wilson ME, Burdick E, Fineberg HV, Mosteller F. Efficacy of BCG vaccine in the prevention of tuberculosis: meta-analysis of the published literature. JAMA 1994;271(9):698-702. PMID 8309034.",
+    "url": "https://doi.org/10.1001/jama.1994.03510330076038"
+   },
+   "count": 13,
+   "runs_with": [
+    {
+     "framework": "1. Interventional (effect of an intervention)",
+     "group": "Two groups (pairwise)",
+     "datatype": "Arm-level summary data",
+     "outcome": "Binary",
+     "model": "Common effect",
+     "method": "IV",
+     "metric": "OR"
+    },
+    {
+     "framework": "1. Interventional (effect of an intervention)",
+     "group": "Two groups (pairwise)",
+     "datatype": "Arm-level summary data",
+     "outcome": "Binary",
+     "model": "Random effects",
+     "method": "IV",
+     "metric": "OR"
+    },
+    {
+     "framework": "1. Interventional (effect of an intervention)",
+     "group": "Two groups (pairwise)",
+     "datatype": "Arm-level summary data",
+     "outcome": "Binary",
+     "model": "Common effect",
+     "method": "IV",
+     "metric": "RR"
+    },
+    {
+     "framework": "1. Interventional (effect of an intervention)",
+     "group": "Two groups (pairwise)",
+     "datatype": "Arm-level summary data",
+     "outcome": "Binary",
+     "model": "Random effects",
+     "method": "IV",
+     "metric": "RR"
+    },
+    {
+     "framework": "1. Interventional (effect of an intervention)",
+     "group": "Two groups (pairwise)",
+     "datatype": "Arm-level summary data",
+     "outcome": "Binary",
+     "model": "Common effect",
+     "method": "IV",
+     "metric": "RD"
+    },
+    {
+     "framework": "1. Interventional (effect of an intervention)",
+     "group": "Two groups (pairwise)",
+     "datatype": "Arm-level summary data",
+     "outcome": "Binary",
+     "model": "Random effects",
+     "method": "IV",
+     "metric": "RD"
+    },
+    {
+     "framework": "1. Interventional (effect of an intervention)",
+     "group": "Two groups (pairwise)",
+     "datatype": "Arm-level summary data",
+     "outcome": "Binary",
+     "model": "Common effect",
+     "method": "IV",
+     "metric": "AS"
+    },
+    {
+     "framework": "1. Interventional (effect of an intervention)",
+     "group": "Two groups (pairwise)",
+     "datatype": "Arm-level summary data",
+     "outcome": "Binary",
+     "model": "Random effects",
+     "method": "IV",
+     "metric": "AS"
+    },
+    {
+     "framework": "1. Interventional (effect of an intervention)",
+     "group": "Two groups (pairwise)",
+     "datatype": "Arm-level summary data",
+     "outcome": "Binary",
+     "model": "Common effect",
+     "method": "MH",
+     "metric": "OR"
+    },
+    {
+     "framework": "1. Interventional (effect of an intervention)",
+     "group": "Two groups (pairwise)",
+     "datatype": "Arm-level summary data",
+     "outcome": "Binary",
+     "model": "Common effect",
+     "method": "MH",
+     "metric": "RR"
+    },
+    {
+     "framework": "1. Interventional (effect of an intervention)",
+     "group": "Two groups (pairwise)",
+     "datatype": "Arm-level summary data",
+     "outcome": "Binary",
+     "model": "Common effect",
+     "method": "MH",
+     "metric": "RD"
+    },
+    {
+     "framework": "1. Interventional (effect of an intervention)",
+     "group": "Two groups (pairwise)",
+     "datatype": "Arm-level summary data",
+     "outcome": "Binary",
+     "model": "Common effect",
+     "method": "PETO",
+     "metric": "PETO"
+    }
+   ],
+   "published_for": [
+    {
+     "model": "Random effects",
+     "method": "IV",
+     "metric": "RR"
+    },
+    {
+     "model": "Common effect",
+     "method": "MH",
+     "metric": "OR"
+    },
+    {
+     "model": "Common effect",
+     "method": "MH",
+     "metric": "RR"
+    },
+    {
+     "model": "Common effect",
+     "method": "PETO",
+     "metric": "PETO"
+    }
+   ]
+  }
+ ]
+}

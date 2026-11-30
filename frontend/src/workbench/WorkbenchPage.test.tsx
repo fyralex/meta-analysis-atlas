@@ -196,6 +196,57 @@ describe("the Workbench", PAGE, () => {
     expect(document.querySelector(".problems")).toBeNull();
   });
 
+  it("loads the example Casebook names in the address, without a click (#166)", async () => {
+    serve(healthy());
+    renderAt(`${workbenchHref(RR_RANDOM)}&example=bcg`);
+    expect(await screen.findByRole("heading", { name: "2 studies ready to run" })).toBeInTheDocument();
+    expect(screen.getByText("BCG vaccine trials · 2 studies")).toBeInTheDocument();
+  });
+
+  it("says so, and loads nothing, when the address names an example that doesn't fit the analysis (#166)", async () => {
+    const fetcher = serve(healthy());
+    renderAt(`${workbenchHref(RR_RANDOM)}&example=not-there`);
+    expect(await screen.findByRole("alert")).toHaveTextContent("The example in this address doesn't fit this analysis.");
+    expect(screen.queryByRole("heading", { name: /ready to run/ })).toBeNull();
+    expect(fetcher.mock.calls.some(([url]) => url.startsWith("/api/v1/examples/"))).toBe(false);
+  });
+
+  it("offers no upload while the named example is loading, so it can't replace a file (#181 audit)", async () => {
+    let release: () => void = () => undefined;
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const route = healthy();
+    const fetcher = vi.fn(async (input: string) => {
+      if (input === "/api/v1/examples/bcg") await held;
+      const answer = route(input);
+      if (answer === "offline") throw new TypeError("Failed to fetch");
+      return new Response(JSON.stringify(answer.body), { status: answer.status, headers: { "Content-Type": "application/json" } });
+    });
+    vi.stubGlobal("fetch", fetcher);
+    renderAt(`${workbenchHref(RR_RANDOM)}&example=bcg`);
+    await screen.findByRole("heading", { name: "What the file needs" });
+    await waitFor(() => {
+      expect(fetcher.mock.calls.some(([url]) => url === "/api/v1/examples/bcg")).toBe(true);
+    });
+    expect(document.querySelector<HTMLInputElement>('input[type="file"]')).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Load the example" })).toBeDisabled();
+    release();
+    expect(await screen.findByRole("heading", { name: "2 studies ready to run" })).toBeInTheDocument();
+    expect(document.querySelector<HTMLInputElement>('input[type="file"]')).toBeEnabled();
+  });
+
+  it("clears the note about an example that doesn't fit once a file is uploaded (#181 audit)", async () => {
+    serve(
+      healthy({ status: 200, body: { pathway: RR_RANDOM, count: 2, studies: STUDIES, ignored_columns: [] } }),
+    );
+    renderAt(`${workbenchHref(RR_RANDOM)}&example=not-there`);
+    expect(await screen.findByRole("alert")).toHaveTextContent("doesn't fit this analysis");
+    chooseFile("mine.csv");
+    expect(await screen.findByRole("heading", { name: "2 studies ready to run" })).toBeInTheDocument();
+    expect(screen.queryByText(/doesn't fit this analysis/)).toBeNull();
+  });
+
   it("lists an upload's problems by row, study and column, marks the cells, and keeps Run disabled", async () => {
     const fetcher = serve(
       healthy({

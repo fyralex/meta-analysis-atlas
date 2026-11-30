@@ -400,6 +400,25 @@ table.pathways .cell-label { display: none; }
 .problems li { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--check-text); border-radius: 6px; padding: 12px 14px; }
 .problems svg { flex: none; margin-top: 2px; color: var(--check-text); }
 .wb-actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+/* Casebook (#166): one card per published example. */
+.cb-count { margin: 24px 0 0; font-size: 15px; }
+.cb-example { margin-top: 12px; }
+.cb-summary { margin: 4px 0 0; }
+.cb-description { margin: 16px 0 0; max-width: 70ch; }
+.cb-facts { margin: 16px 0 0; display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 6px 16px; font-size: 15px; }
+.cb-facts dt { color: var(--muted); }
+.cb-facts dd { margin: 0; overflow-wrap: anywhere; }
+.cb-list { margin: 0; padding-left: 1.2em; }
+.cb-actions .button { text-decoration: none; }
+.cb-actions { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.cb-choose { display: flex; flex-direction: column; gap: 4px; font-size: 15px; max-width: 100%; }
+.cb-choose select { min-height: 44px; min-width: min(20rem, 100%); max-width: 100%; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 0 8px; }
+.cb-data { margin-top: 20px; max-width: none; }
+@media (max-width: 600px) {
+  .cb-facts { grid-template-columns: minmax(0, 1fr); }
+  .cb-facts dd { margin-bottom: 8px; }
+}
 /* a problem is marked by an outline, bold text and the word "Fix", not by colour alone */
 .row-problem { background: color-mix(in srgb, var(--check-text) 8%, transparent); }
 .cell-problem { outline: 2px solid var(--check-text); outline-offset: -2px; font-weight: 700; }

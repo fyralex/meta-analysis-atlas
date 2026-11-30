@@ -45,7 +45,7 @@ export function WorkbenchLayout() {
   );
 }
 
-/** Casebook and Proof until their issues are built. */
+/** Proof until its issue is built. */
 export function NotYet({ what, issue }: { what: string; issue: number }) {
   return (
     <div className="panel">
@@ -61,6 +61,8 @@ export function NotYet({ what, issue }: { what: string; issue: number }) {
 export function RunPage() {
   const [params] = useSearchParams();
   const ref = readPathway(params);
+  // Casebook's "Open in Workbench" names the example to load (#166)
+  const example = params.get("example") ?? undefined;
   const found = ref ? findPathway(ref) : undefined;
   return (
     <>
@@ -72,7 +74,13 @@ export function RunPage() {
       {ref && !found && <ChooseAnalysis problem="The map has no analysis with the choices in this address." />}
       {found && found.status !== "runnable" && <NotRunnable pathway={found} />}
       {/* a new pathway starts a new analysis: its spec, data and settings are its own */}
-      {found?.status === "runnable" && <Analysis key={TIERS.map((t) => found[t]).join("|")} pathway={refOf(found)} />}
+      {found?.status === "runnable" && (
+        <Analysis
+          key={[...TIERS.map((t) => found[t]), example ?? ""].join("|")}
+          pathway={refOf(found)}
+          exampleId={example}
+        />
+      )}
     </>
   );
 }
@@ -125,7 +133,7 @@ function NotRunnable({ pathway }: { pathway: Pathway }) {
 
 type Server = { state: "checking" } | { state: "up"; r: boolean } | { state: "down" };
 
-function NeedsServer() {
+export function NeedsServer() {
   return (
     <section aria-labelledby="wb-server" className="panel">
       <h2 id="wb-server">The Workbench needs its server</h2>
@@ -140,9 +148,10 @@ function NeedsServer() {
   );
 }
 
-function Analysis(props: { pathway: PathwayRef }) {
+function Analysis(props: { pathway: PathwayRef; exampleId?: string | undefined }) {
   // the parent keys this component by its pathway, so the first one is the only one it sees
   const [pathway] = useState(props.pathway);
+  const [exampleId] = useState(props.exampleId);
   const random = pathway.model === RANDOM;
   const [server, setServer] = useState<Server>({ state: "checking" });
   const [spec, setSpec] = useState<DataSpec | null>(null);
@@ -196,6 +205,23 @@ function Analysis(props: { pathway: PathwayRef }) {
             if (gone()) return;
             setSpec(found);
             setExample(listed.examples.find(fits) ?? null);
+            if (exampleId === undefined) return;
+            // the example Casebook opened this analysis with, if it fits the analysis
+            if (!listed.examples.some((e) => e.id === exampleId && fits(e))) {
+              setFailed("The example in this address doesn't fit this analysis. Add your studies below.");
+              return;
+            }
+            // busy while it loads, so no upload can start and then be replaced by it (#181 audit)
+            setBusy(true);
+            try {
+              const loaded = await api.example(exampleId);
+              if (gone()) return;
+              // nothing has run yet, so there is no result to clear
+              setTableOnly(fromExample(loaded, found.columns.map((c) => c.name)));
+              setLabelsOnly({ ...(loaded.labels ?? {}) });
+            } finally {
+              if (!gone()) setBusy(false);
+            }
           } catch (error) {
             if (!gone()) setFailed(error instanceof ApiError ? error.message : "The server's answer could not be read.");
           }
@@ -207,7 +233,7 @@ function Analysis(props: { pathway: PathwayRef }) {
     return () => {
       live = false;
     };
-  }, [pathway]);
+  }, [pathway, exampleId]);
 
   // a new table moves the reader to step 2
   useEffect(() => {
@@ -228,6 +254,8 @@ function Analysis(props: { pathway: PathwayRef }) {
     input.value = "";
     if (!file) return;
     setBusy(true);
+    // a note about an earlier example or answer no longer applies to the new file (#181 audit)
+    setFailed(null);
     try {
       setTable(fromImport(await api.importCsv(pathway, file, file.name), file.name, columns));
     } catch (error) {
