@@ -84,9 +84,16 @@ studies pass, Run gives the pooled estimate with its confidence interval and a
 fixed sentence saying what it means (with the event and group names you type,
 if any), the prediction interval, I², τ² or Cochran's Q, a forest plot and a
 funnel plot drawn in the browser with D3, any studies left out and why, and
-the R code that gives the same numbers, with a copy button. Casebook and
-Proof, under the Workbench, follow (#166, #167). The Workbench needs the
-backend and the R service: without them it says so and links here.
+the R code that gives the same numbers, with a copy button.
+
+**Casebook**, under the Workbench, lists the published example datasets: each
+one's description, source, where its published values are printed, and the
+runnable analyses it fits. Choose one of those analyses and "Open in
+Workbench" loads the example into it, ready to run. The data sit behind a
+fold, with a CSV download. For now there is one example, the BCG vaccine
+trials. Proof, also under the Workbench, follows (#167). The Workbench and
+Casebook need the backend and the R service: without them they say so and
+link here.
 
 ## How the map is built
 
