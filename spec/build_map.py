@@ -1499,8 +1499,9 @@ def milestone_of(framework: str, method: str) -> str:
 # The pathways that have a passing validation test (CLAUDE.md, rule 6), each with the node ids of its tests. They
 # are the interventional, two-group, arm-level, binary pathways that POST /run runs (#148, decision 0019). Each has:
 # - the comparison of /run with the R code it shows, run through Rscript on the BCG trials (1e-10);
-# - where metafor's reference pages print values, the comparison with them: on the BCG trials, and for Peto and
-#   Mantel-Haenszel also on Yusuf et al. (1985) table 6 and Rothman et al. (2008) Table 15-1 (#174, #185);
+# - where published values exist, the comparison with them: metafor's reference pages on the BCG trials, and for
+#   Peto and Mantel-Haenszel the metafor project's analysis pages for Yusuf et al. (1985) table 6 and Rothman et al.
+#   (2008) Table 15-1 (#174, #185);
 # - the comparison with metafor called by hand, on the BCG trials and with a double-zero study (#156, added below).
 # A test in tests/test_map.py checks that these tests exist.
 VALIDATION = "backend/tests/test_validation.py::"

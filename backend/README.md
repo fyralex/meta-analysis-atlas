@@ -135,7 +135,8 @@ test `RUNNABLE` in `spec/build_map.py` names for it:
      "values": [{"quantity": "estimate", "ours": -0.436139..., "compared": -0.436139..., "passed": true}]}]}]}
 ```
 
-- `kind` is `published` (metafor's reference pages), `by_hand` (metafor called directly in the
+- `kind` is `published` (values printed by metafor's reference pages or the metafor project's
+  analysis pages), `by_hand` (metafor called directly in the
   test) or `r_code` (the R code `/run` shows).
 - `dataset` is `bcg` (the BCG example), `double zero` (the same with one study that has no
   events in either group; the by-hand checks run on both), or, for a published-value check, the
