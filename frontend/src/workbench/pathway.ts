@@ -39,10 +39,17 @@ export function workbenchHref(p: PathwayRef): string {
 export const publishedFor = (example: Example, p: PathwayRef) =>
   example.published.find((pub) => pub.pathway.model === p.model && pub.pathway.method === p.method && pub.pathway.metric === p.metric);
 
-/** The Workbench's address for an example: at the level its published values use, if they state one (#187). */
+/** The Workbench's address for an example: at the level its published values use, if they state one (#187), and
+ * with the between-study variance estimator they use, if not the default (#198). */
 export function openHref(example: Example, p: PathwayRef): string {
-  const level = publishedFor(example, p)?.level;
-  return `${workbenchHref(p)}&example=${encodeURIComponent(example.id)}${level === undefined ? "" : `&level=${String(level)}`}`;
+  const published = publishedFor(example, p);
+  const level = published?.level;
+  const estimator = published?.estimator ?? undefined;
+  return (
+    `${workbenchHref(p)}&example=${encodeURIComponent(example.id)}` +
+    (level === undefined ? "" : `&level=${String(level)}`) +
+    (estimator === undefined ? "" : `&estimator=${encodeURIComponent(estimator)}`)
+  );
 }
 
 /** The Atlas's address with a pathway's seven choices made. */

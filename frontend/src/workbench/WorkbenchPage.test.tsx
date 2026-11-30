@@ -199,6 +199,22 @@ describe("the Workbench", PAGE, () => {
     expect(await screen.findByText("Level: 95%")).toBeInTheDocument();
   });
 
+  it("starts with the estimator the address names, which the reader can still change (#198)", async () => {
+    serve(healthy());
+    renderAt(`${workbenchHref(RR_RANDOM)}&estimator=DL`);
+    expect(await screen.findByText("Between-study variance: DL · Interval: Wald · Level: 95%")).toBeInTheDocument();
+    const estimator = screen.getByRole("combobox", { name: /Between-study variance/ });
+    expect(estimator).toHaveValue("DL");
+    fireEvent.change(estimator, { target: { value: "REML" } });
+    expect(screen.getByText("Between-study variance: REML · Interval: Wald · Level: 95%")).toBeInTheDocument();
+  });
+
+  it.each(["GENQ", "reml", ""])("starts with REML when the address's estimator is %j, which /run would refuse (#198)", async (text) => {
+    serve(healthy());
+    renderAt(`${workbenchHref(RR_RANDOM)}&estimator=${text}`);
+    expect(await screen.findByText("Between-study variance: REML · Interval: Wald · Level: 95%")).toBeInTheDocument();
+  });
+
   it("loads the example into step 2, ready to run", async () => {
     serve(healthy());
     renderAt(workbenchHref(RR_RANDOM));
