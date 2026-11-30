@@ -19,22 +19,32 @@ function renderAt(path: string) {
 const PAGE = { timeout: 15_000 };
 
 describe("the app shell", PAGE, () => {
-  it("opens on three doors, each saying where it goes, with counts from the map", () => {
+  it("opens on four doors, each saying where it goes, with counts from the map", () => {
     renderAt("/");
     expect(
       screen.getByRole("heading", { level: 1, name: "Find the right meta-analysis for your review, and see why it fits." }),
     ).toBeInTheDocument();
     const doors = within(screen.getByRole("list")).getAllByRole("link");
-    expect(doors.map((d) => d.getAttribute("href"))).toEqual(["/pathfinder", "/cards", "/atlas"]);
-    expect(doors.map((d) => d.querySelector(".door-where strong")?.textContent)).toEqual(["Pathfinder", "Cards", "Atlas"]);
+    expect(doors.map((d) => d.getAttribute("href"))).toEqual(["/pathfinder", "/cards", "/atlas", "/workbench"]);
+    expect(doors.map((d) => d.querySelector(".door-where strong")?.textContent)).toEqual([
+      "Pathfinder",
+      "Cards",
+      "Atlas",
+      "Workbench",
+    ]);
     // Expected counts read from the lock file and cards.json themselves, not by the page's own formulas.
-    const lock = lockRaw as unknown as { framework: string }[];
+    const lock = lockRaw as unknown as { framework: string; status: string }[];
     expect(doors[2]).toHaveTextContent(`All ${String(lock.length)} pathways`);
     expect(doors[2]).toHaveTextContent(`across ${String(new Set(lock.map((p) => p.framework)).size)} frameworks`);
     const raw = cardsRaw as unknown as { tier: string }[];
     const terms = raw.filter((c) => c.tier === "term").length;
     expect(doors[1]).toHaveTextContent(`${String(raw.length - terms)} cards and a glossary of ${String(terms)} terms`);
     expect(doors[0]).toHaveTextContent("Answer up to 6 short questions");
+    // the Workbench's door (#195) and the line under the doors count the runnable pathways in the lock file
+    const runnable = lock.filter((p) => p.status === "runnable").length;
+    expect(doors[3]).toHaveTextContent(`${String(runnable)} analyses run so far`);
+    expect(screen.getByText(new RegExp(`So far ${String(runnable)} of the ${String(lock.length)} analyses can be run`)))
+      .toBeInTheDocument();
   });
 
   it("doesn't repeat the doors in the header on the home page, and lists the apps on the others", () => {

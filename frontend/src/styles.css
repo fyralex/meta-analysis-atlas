@@ -213,11 +213,13 @@ table.pathways .cell-label { display: none; }
   table.pathways .cell-label { display: block; color: var(--muted); font-size: 0.9em; }
 }
 
-/* Home page (#92, design A): one promise and three doors */
+/* Home page (#92, design A): one promise and four doors (#195) */
 .home { display: flex; flex-direction: column; gap: 2.5rem; }
 .home-intro h1 { font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.12; max-width: 22ch; margin-bottom: 0.75rem; text-wrap: balance; }
 .home-doors h2 { font-size: 1.35rem; margin: 0 0 1rem; }
-.doors { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.25rem; }
+.doors { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+/* two by two where there's room (the page is at most 960 px wide), never three and one */
+@media (min-width: 600px) { .doors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .door { display: flex; flex-direction: column; gap: 0.85rem; height: 100%; box-sizing: border-box; padding: 1.6rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--text); text-decoration: none; }
 .door:hover { border-color: var(--accent); }
 .door-primary { border: 2px solid var(--accent); }
