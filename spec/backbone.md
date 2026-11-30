@@ -162,7 +162,7 @@ Counts: pathways in total 540; interventional 441; interventional, in v11's scop
 
 | Method | Function | Models | Reads | Analysis types | Source | Status | Notes |
 |---|---|---|---|---|---|---|---|
-| Inverse variance | `metafor::rma.uni()` | Common effect, Random effects | arm, est | standard, subgroup, meta-regression, cumulative, leave-one-out | MF-uni, CH-10 | OK | Random effects: 12 estimators of the between-study variance (REML is the default); Hartung-Knapp interval available (test="knha"). Cumulative and leave-one-out need a model without moderators. |
+| Inverse variance | `metafor::rma.uni()` | Common effect, Random effects | arm, est | standard, subgroup, meta-regression, cumulative, leave-one-out | MF-uni, CH-10 | OK | Random effects: 12 estimators of the between-study variance (REML is the default); GENQ and GENQM need study weights chosen by the user, so the Workbench offers the other 10. Hartung-Knapp interval available (test="knha"). Cumulative and leave-one-out need a model without moderators. |
 | Mantel-Haenszel | `metafor::rma.mh()` | Common effect | arm | standard, cumulative, leave-one-out | MF-mh, CH-10 | OK | No moderators. Generally preferred to inverse variance for common-effect binary analyses (Cochrane 10.4.1). |
 | Peto | `metafor::rma.peto()` | Common effect | arm | standard, cumulative, leave-one-out | MF-peto, CH-10 | OK | For rare events, balanced arms and small effects. Not a default (Cochrane 10.4.2). |
 | Generalized linear mixed model | `metafor::rma.glmm()` | Common effect, Random effects | arm | standard, subgroup, meta-regression | MF-glmm | OK | Common effect is method="EE"; random effects uses maximum likelihood only. RR and RD are experimental. No cumulative or leave-one-out function. |

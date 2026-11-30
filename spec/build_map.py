@@ -495,7 +495,8 @@ METHODS: dict[str, Method] = {
         [COMMON, RANDOM],
         [STD, SUB, REG, CUM, L1O],
         ["MF-uni", "CH-10"],
-        note="Random effects: 12 estimators of the between-study variance (REML is the default); "
+        note="Random effects: 12 estimators of the between-study variance (REML is the default); GENQ and "
+        "GENQM need study weights chosen by the user, so the Workbench offers the other 10. "
         'Hartung-Knapp interval available (test="knha"). Cumulative and leave-one-out need a model '
         "without moderators.",
     ),
@@ -2712,8 +2713,9 @@ TEACH: dict[str, list[tuple[str, str, str]]] = {
         (
             "use",
             "With random effects, the between-study variance can be estimated in several ways: rma.uni() offers 12 "
-            "estimators (its method argument), REML by default. Cochrane cites simulation studies that favour "
-            "Paule-Mandel and one that recommends REML, says no single approach is universally preferable, and "
+            "estimators (its method argument), REML by default. Two of them, the generalised Q-statistic "
+            "estimators GENQ and GENQM, need study weights chosen by the user. Cochrane cites simulation studies "
+            "that favour Paule-Mandel and one that recommends REML, says no single approach is universally preferable, and "
             "notes REML is RevMan's default.",
             "CH-10 s10.10.4.4, MF-uni",
         ),

@@ -2356,7 +2356,7 @@
     "CH-10"
    ],
    "metrics": null,
-   "note": "Random effects: 12 estimators of the between-study variance (REML is the default); Hartung-Knapp interval available (test=\"knha\"). Cumulative and leave-one-out need a model without moderators.",
+   "note": "Random effects: 12 estimators of the between-study variance (REML is the default); GENQ and GENQM need study weights chosen by the user, so the Workbench offers the other 10. Hartung-Knapp interval available (test=\"knha\"). Cumulative and leave-one-out need a model without moderators.",
    "added": false,
    "verified": true,
    "added_models": [],
