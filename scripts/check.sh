@@ -42,7 +42,7 @@ if [ -n "$(git status --porcelain -- docs/npm-licences.md)" ]; then
   exit 1
 fi
 
-echo "== frontend (lint, types, tests, build)"
+echo "== frontend (lint, types, tests)"
 if [ ! -d frontend/node_modules ]; then
   echo "frontend/node_modules is missing: run 'npm ci --prefix frontend' first." >&2
   exit 1
@@ -50,7 +50,6 @@ fi
 npm --prefix frontend run -s lint
 npm --prefix frontend run -s typecheck
 npm --prefix frontend run -s test
-npm --prefix frontend run -s build >/dev/null
 
 echo "== R service (tests, lint)"
 # The R service's tests compare its plans with metafor called directly and with metafor's documented values.
@@ -102,6 +101,10 @@ R_SERVICE_URL="http://127.0.0.1:$PORT" ATLAS_PROOF_OUT=frontend/public/proof.jso
 kill "$R_PID" 2>/dev/null || true
 wait "$R_PID" 2>/dev/null || true
 trap - EXIT
+
+echo "== frontend production build"
+# After the validation run, so the build bundles this run's proof.json, not the last one's (#167).
+npm --prefix frontend run -s build >/dev/null
 
 echo "== private name scan"
 if [ -n "${ATLAS_PRIVATE_SCAN:-}" ]; then

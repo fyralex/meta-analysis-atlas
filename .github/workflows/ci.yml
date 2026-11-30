@@ -47,6 +47,7 @@ jobs:
         env:
           PYTHON: python
       # The validation run's results, for the Proof page (#163): kept even when a check fails, so the failure shows.
+      # A release's copy lasts: the release job attaches it to the GitHub release (#167).
       - name: Keep the Proof data
         if: always()
         uses: actions/upload-artifact@v4
@@ -58,3 +59,36 @@ jobs:
       - run: npx --prefix frontend playwright install --with-deps chromium
       - name: Browser tests (Playwright)
         run: npm --prefix frontend run e2e
+
+  # At a release tag, once every check has passed: the validation run's results go on the GitHub release (created
+  # here from the tag's message if it doesn't exist yet), so the Proof page's data never expire (#167).
+  release:
+    needs: checks
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: proof
+      - name: Attach proof.json to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          test -s proof.json
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --verify-tag --notes-from-tag --title "Meta-Analysis Atlas ${TAG#v}"
+          gh release upload "$TAG" proof.json --clobber
+
+  # Then the site, built with that release's proof.json (pages.yml). Pages deploys only after CI passes.
+  pages:
+    needs: release
+    uses: ./.github/workflows/pages.yml
+    with:
+      tag: ${{ github.ref_name }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

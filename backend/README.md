@@ -120,7 +120,8 @@ validation test checks the file still equals it).
 
 When `ATLAS_PROOF_OUT` names a file, the validation run (`pytest -m integration`) writes the
 Proof page's data there (#163); `scripts/check.sh` writes `frontend/public/proof.json`
-(git-ignored) and CI keeps it as the `proof` artifact. For each runnable pathway it lists every
+(git-ignored); CI keeps it as the `proof` artifact and, at a release tag, attaches it to the GitHub
+release, from which Pages builds the Proof page (#167). For each runnable pathway it lists every
 test `RUNNABLE` in `spec/build_map.py` names for it:
 
 ```json
