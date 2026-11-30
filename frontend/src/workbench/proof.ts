@@ -20,6 +20,8 @@ export interface ProofCheck {
   /** pytest's outcome: "passed", "failed", "error", "skipped", or "missing" when the named test didn't run. */
   outcome: string;
   tolerance: string;
+  /** The confidence level (%) a published-value check ran at; null or absent for the other kinds (#185). */
+  level?: number | null;
   values: ProofValue[];
 }
 
@@ -79,6 +81,7 @@ const isValue = (v: unknown) =>
 const isCheck = (c: unknown) =>
   isObject(c) &&
   ["test", "dataset", "dataset_label", "outcome", "tolerance"].every((k) => typeof c[k] === "string") &&
+  (c.level === undefined || isNumberOrNull(c.level)) &&
   KINDS.includes(c.kind) &&
   Array.isArray(c.values) &&
   c.values.every(isValue);
@@ -130,9 +133,14 @@ export interface Row {
   passed: boolean;
   /** Our estimate on the first data set (the main example), as the checks recorded it. */
   ours: number | null;
-  /** The published estimate, when a reference page prints one. */
+  /** The published estimate on the first data set, when a reference page prints one for it. */
   published: number | null;
+  /** Every published-value check, on any data set. */
   publishedCheck: Verdict;
+  /** The data sets with a published-value check. */
+  publishedSets: number;
+  /** Whether a published-value check runs on another data set than the first (listed under the table). */
+  publishedElsewhere: boolean;
   byHand: Verdict;
   byHandSets: number;
   rCode: Verdict;
@@ -145,16 +153,43 @@ export function rows(proof: Proof): Row[] {
     const rCode = ofKind(p, "r_code");
     const main = p.checks[0]?.dataset;
     const onMain = p.checks.filter((c) => c.dataset === main && c.kind !== "published");
+    const publishedOnMain = published.filter((c) => c.dataset === main);
     return {
       pathway: p.pathway,
       passed: pathwayPassed(p),
-      ours: estimateIn(onMain, "ours") ?? estimateIn(published, "ours"),
-      published: estimateIn(published, "compared"),
+      ours: estimateIn(onMain, "ours") ?? estimateIn(publishedOnMain, "ours"),
+      published: estimateIn(publishedOnMain, "compared"),
       publishedCheck: verdict(published),
+      publishedSets: new Set(published.map((c) => c.dataset)).size,
+      publishedElsewhere: published.some((c) => c.dataset !== main),
       byHand: verdict(byHand),
       byHandSets: new Set(byHand.map((c) => c.dataset)).size,
       rCode: verdict(rCode),
     };
+  });
+}
+
+export interface ElsewhereRow {
+  pathway: PathwayRef;
+  check: ProofCheck;
+  ours: number | null;
+  published: number | null;
+  verdict: Verdict;
+}
+
+/** The published-value checks that run on another data set than their pathway's first (#185), in file order. */
+export function publishedElsewhere(proof: Proof): ElsewhereRow[] {
+  return proof.pathways.flatMap((p) => {
+    const main = p.checks[0]?.dataset;
+    return ofKind(p, "published")
+      .filter((c) => c.dataset !== main)
+      .map((check) => ({
+        pathway: p.pathway,
+        check,
+        ours: estimateIn([check], "ours"),
+        published: estimateIn([check], "compared"),
+        verdict: verdict([check]),
+      }));
   });
 }
 
