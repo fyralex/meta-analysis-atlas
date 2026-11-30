@@ -210,8 +210,10 @@ def published(model: str, method: str, metric: str) -> Published:
 
 
 def assert_published(out: dict[str, Any], entry: Published) -> None:
-    """Each printed value, within half a unit in its last printed place."""
+    """Each printed value, within half a unit in its last printed place, at the level the source prints."""
     assert entry.values
+    assert out["options"]["level"] == entry.level, (entry.where, out["options"])
+    proof.record_level(entry.level)
     for item in entry.values:
         part, key = item.quantity.split(".")
         ours = out[part][key]

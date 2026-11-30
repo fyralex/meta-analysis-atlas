@@ -27,6 +27,8 @@ VERSION = 1
 Kind = Literal["published", "by_hand", "r_code"]
 KINDS: dict[str, Kind] = {
     "reference_page": "published",
+    "reproduces_yusuf": "published",
+    "reproduces_rothman": "published",
     "called_by_hand": "by_hand",
     "called_directly": "r_code",
 }
@@ -39,6 +41,7 @@ TOLERANCE = {
 
 values: dict[str, list[dict[str, Any]]] = defaultdict(list)
 outcomes: dict[str, str] = {}
+levels: dict[str, float] = {}
 
 
 def current_test() -> str | None:
@@ -54,6 +57,13 @@ def record(quantity: str, ours: float | None, compared: float | None, passed: bo
         values[node].append({"quantity": quantity, "ours": ours, "compared": compared, "passed": passed})
 
 
+def record_level(level: float) -> None:
+    """The confidence level (%) a published-value check ran its intervals at: the level its source prints."""
+    node = current_test()
+    if node is not None:
+        levels[node] = level
+
+
 def kind_of(test_id: str) -> Kind:
     name = test_id.split("::", 1)[1]
     for part, kind in KINDS.items():
@@ -62,21 +72,39 @@ def kind_of(test_id: str) -> Kind:
     raise ValueError(f"no kind of check for {test_id}")
 
 
-# the data each check runs on: the BCG example, or the copy with one study that has no events in either group
+# the data each check runs on: the BCG example, the copy with one study that has no events in either group, or
+# one of the other published examples (#174), each by its id in backend/examples/
 DATASETS = {
     "bcg": "BCG vaccine trials",
     "double zero": "BCG vaccine trials plus one study with no events in either group",
+    "yusuf1985": "beta-blocker trials (Yusuf et al. 1985, table 6)",
+    "rothman2008": "tolbutamide trial by age (Rothman et al. 2008, Table 15-1)",
+}
+# each published-value test, by its function's name, and the example it runs on (#185)
+PUBLISHED_ON = {
+    "test_random_effects_risk_ratio_reproduces_the_rma_uni_reference_page": "bcg",
+    "test_mantel_haenszel_reproduces_the_rma_mh_reference_page": "bcg",
+    "test_peto_reproduces_the_rma_peto_reference_page": "bcg",
+    "test_peto_reproduces_yusuf_table_6": "yusuf1985",
+    "test_mantel_haenszel_reproduces_rothman_table_15_1": "rothman2008",
 }
 
 
 def dataset_of(test_id: str) -> str:
-    """The by-hand checks run on both data sets ([...-bcg], [...-double zero]); the others on the BCG trials only.
+    """The by-hand checks run on both data sets ([...-bcg], [...-double zero]); the R-code checks on the BCG
+    trials; each published-value check on the example `PUBLISHED_ON` gives it.
 
     An id that names no known data set is an error, not a guess (#176 audit).
     """
-    if kind_of(test_id) != "by_hand":
+    kind = kind_of(test_id)
+    if kind == "r_code":
         return "bcg"
-    for dataset in DATASETS:
+    if kind == "published":
+        function = test_id.split("::", 1)[1].split("[", 1)[0]
+        if function in PUBLISHED_ON:
+            return PUBLISHED_ON[function]
+        raise ValueError(f"no data set for {test_id}")
+    for dataset in ("bcg", "double zero"):
         if test_id.endswith(f"-{dataset}]"):
             return dataset
     raise ValueError(f"no data set in {test_id}")
@@ -89,9 +117,13 @@ def check_passed(check: dict[str, Any]) -> bool:
 
 
 def build(
-    found_outcomes: dict[str, str], found_values: dict[str, list[dict[str, Any]]], run: dict[str, Any]
+    found_outcomes: dict[str, str],
+    found_values: dict[str, list[dict[str, Any]]],
+    run: dict[str, Any],
+    found_levels: dict[str, float] | None = None,
 ) -> dict[str, Any]:
-    """The file's contents, from the outcomes and values one run recorded."""
+    """The file's contents, from the outcomes, values and levels one run recorded."""
+    found_levels = found_levels or {}
     pathways = []
     for (model, method, metric), tests in bm.RUNNABLE.items():
         framework, group, datatype, outcome = bm.RUNNABLE_PREFIX
@@ -107,6 +139,7 @@ def build(
                     "dataset_label": DATASETS[dataset],
                     "outcome": found_outcomes.get(test_id, "missing"),
                     "tolerance": TOLERANCE[kind],
+                    "level": found_levels.get(test_id),
                     "values": found_values.get(test_id, []),
                 }
             )
@@ -160,6 +193,6 @@ def _git(*args: str) -> str | None:
 
 
 def write(path: Path, r_service_url: str | None) -> None:
-    content = build(outcomes, values, run_facts(r_service_url))
+    content = build(outcomes, values, run_facts(r_service_url), levels)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(content, indent=1) + "\n", encoding="utf-8")

@@ -1499,7 +1499,8 @@ def milestone_of(framework: str, method: str) -> str:
 # The pathways that have a passing validation test (CLAUDE.md, rule 6), each with the node ids of its tests. They
 # are the interventional, two-group, arm-level, binary pathways that POST /run runs (#148, decision 0019). Each has:
 # - the comparison of /run with the R code it shows, run through Rscript on the BCG trials (1e-10);
-# - where metafor's reference pages print values, the comparison with them;
+# - where metafor's reference pages print values, the comparison with them: on the BCG trials, and for Peto and
+#   Mantel-Haenszel also on Yusuf et al. (1985) table 6 and Rothman et al. (2008) Table 15-1 (#174, #185);
 # - the comparison with metafor called by hand, on the BCG trials and with a double-zero study (#156, added below).
 # A test in tests/test_map.py checks that these tests exist.
 VALIDATION = "backend/tests/test_validation.py::"
@@ -1523,11 +1524,16 @@ RUNNABLE: dict[tuple[str, str, str], list[str]] = {
     (COMMON, "MH", "RR"): [
         f"{DIRECT}[Common effect-MH-RR]",
         VALIDATION + "test_mantel_haenszel_reproduces_the_rma_mh_reference_page[RR-published1]",
+        VALIDATION + "test_mantel_haenszel_reproduces_rothman_table_15_1[RR]",
     ],
-    (COMMON, "MH", "RD"): [f"{DIRECT}[Common effect-MH-RD]"],
+    (COMMON, "MH", "RD"): [
+        f"{DIRECT}[Common effect-MH-RD]",
+        VALIDATION + "test_mantel_haenszel_reproduces_rothman_table_15_1[RD]",
+    ],
     (COMMON, "PETO", "PETO"): [
         f"{DIRECT}[Common effect-PETO-PETO]",
         VALIDATION + "test_peto_reproduces_the_rma_peto_reference_page",
+        VALIDATION + "test_peto_reproduces_yusuf_table_6",
     ],
 }
 BY_HAND = VALIDATION + "test_every_pathway_equals_metafor_called_by_hand"

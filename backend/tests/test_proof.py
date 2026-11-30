@@ -63,7 +63,7 @@ def test_each_pathway_has_its_kinds_of_check_and_the_tolerances() -> None:
         published += "published" in kinds
         assert all(c["tolerance"] == proof.TOLERANCE[c["kind"]] for c in p["checks"])
         assert set(p["pathway"]) == {"framework", "group", "datatype", "outcome", "model", "method", "metric"}
-    assert published == 4
+    assert published == 5  # MH RD's first published check is Rothman's (#185)
 
 
 def test_the_values_a_test_recorded_go_with_it() -> None:
@@ -112,8 +112,51 @@ def test_each_check_says_which_data_it_ran_on() -> None:
     for p in content["pathways"]:
         by_hand = [c["dataset"] for c in p["checks"] if c["kind"] == "by_hand"]
         assert sorted(by_hand) == ["bcg", "double zero"]
-        assert all(c["dataset"] == "bcg" for c in p["checks"] if c["kind"] != "by_hand")
+        assert all(c["dataset"] == "bcg" for c in p["checks"] if c["kind"] == "r_code")
         assert all(c["dataset_label"] == proof.DATASETS[c["dataset"]] for c in p["checks"])
+
+
+def test_the_published_checks_on_other_examples_are_listed_under_their_pathways() -> None:
+    """#185: Yusuf table 6 for Peto, Rothman Table 15-1 for Mantel-Haenszel RD and RR."""
+    content = proof.build({}, {}, RUN)
+    published = {
+        (p["pathway"]["method"], p["pathway"]["metric"]): sorted(
+            c["dataset"] for c in p["checks"] if c["kind"] == "published"
+        )
+        for p in content["pathways"]
+    }
+    assert {k: v for k, v in published.items() if v} == {
+        ("IV", "RR"): ["bcg"],
+        ("MH", "OR"): ["bcg"],
+        ("MH", "RR"): ["bcg", "rothman2008"],
+        ("MH", "RD"): ["rothman2008"],
+        ("PETO", "PETO"): ["bcg", "yusuf1985"],
+    }
+
+
+def test_every_published_example_is_a_folder_in_backend_examples() -> None:
+    examples = Path(__file__).resolve().parents[1] / "examples"
+    assert set(proof.PUBLISHED_ON.values()) <= {d.name for d in examples.iterdir() if d.is_dir()}
+
+
+def test_a_published_check_with_no_known_data_set_is_an_error() -> None:
+    with pytest.raises(ValueError, match="no data set"):
+        proof.dataset_of("backend/tests/test_validation.py::test_ivs_reproduces_the_rma_uni_reference_page")
+
+
+def test_the_level_a_check_ran_at_goes_with_it_and_is_null_when_not_recorded() -> None:
+    rothman = next(t for t in NAMED if "rothman" in t and t.endswith("[RD]"))
+    content = proof.build({}, {}, RUN, {rothman: 90.0})
+    checks = {c["test"]: c for p in content["pathways"] for c in p["checks"]}
+    assert checks[rothman]["level"] == 90.0
+    assert all(c["level"] is None for t, c in checks.items() if t != rothman)
+
+
+def test_record_level_files_it_under_the_running_test(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(proof, "levels", {})
+    monkeypatch.setenv("PYTEST_CURRENT_TEST", "backend/tests/test_validation.py::test_x[RD] (call)")
+    proof.record_level(90.0)
+    assert proof.levels == {"backend/tests/test_validation.py::test_x[RD]": 90.0}
 
 
 # ---- the conftest hooks: outcomes from pytest's own reports ------------------------------------------------------

@@ -131,14 +131,18 @@ test `RUNNABLE` in `spec/build_map.py` names for it:
    "status": "passed",
    "checks": [{"test": "backend/tests/test_validation.py::...", "kind": "r_code", "dataset": "bcg",
      "dataset_label": "BCG vaccine trials", "outcome": "passed",
-     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)", "level": null,
      "values": [{"quantity": "estimate", "ours": -0.436139..., "compared": -0.436139..., "passed": true}]}]}]}
 ```
 
 - `kind` is `published` (metafor's reference pages), `by_hand` (metafor called directly in the
   test) or `r_code` (the R code `/run` shows).
-- `dataset` is `bcg` (the BCG example) or `double zero` (the same with one study that has no
-  events in either group; the by-hand checks run on both).
+- `dataset` is `bcg` (the BCG example), `double zero` (the same with one study that has no
+  events in either group; the by-hand checks run on both), or, for a published-value check, the
+  example it runs on (`yusuf1985`, `rothman2008`; `PUBLISHED_ON` in `backend/tests/proof.py`,
+  #185). A test the file can't place on a data set stops the run rather than being guessed.
+- `level` is the confidence level (%) a published-value check ran at, as its source prints
+  (Rothman's Table 15-1 at 90); it is `null` for the other kinds, and for a check that didn't run.
 - A named test that didn't run is `missing`, never a pass; a test `RUNNABLE` doesn't name isn't
   listed. A pathway is `passed` only if every check passed, compared at least one value, and every
   value passed. Each run first deletes the last run's file, so a run that stops early leaves none.
