@@ -1,0 +1,74 @@
+{
+  "id": "normand1999",
+  "title": "Stroke units and length of hospital stay",
+  "summary": "9 trials of specialist stroke care · two groups · measured outcome (days)",
+  "description": "Each trial gives the mean and standard deviation of the length of hospital stay, in days, for stroke patients under specialist stroke-unit care and under routine care. metadat's reference page for these data fits random-effects models (REML) to the mean difference, the standardized mean difference (Hedges' g) and the ratio of means, and those are the published values checked here. Every mean is above 0, so the ratio of means can be used.",
+  "table": "two_group_continuous",
+  "labels": {"outcome": "length of hospital stay", "treatment": "specialist care", "control": "routine care"},
+  "source": {
+    "citation": "Normand SLT. Meta-analysis: formulating, evaluating, combining, and reporting. Statistics in Medicine 1999;18(3):321-359.",
+    "url": "https://doi.org/10.1002/(sici)1097-0258(19990215)18:3<321::aid-sim28>3.0.co;2-p"
+  },
+  "data_from": {
+    "citation": "metadat, dat.normand1999: the mean, standard deviation and size of each group, with the trial's source as the study label.",
+    "url": "https://wviechtb.github.io/metadat/reference/dat.normand1999.html"
+  },
+  "published": [
+    {
+      "pathway": {"model": "Random effects", "method": "IV", "metric": "MD"},
+      "where": "metadat, dat.normand1999 reference page, examples: mean differences, random-effects model (REML)",
+      "url": "https://wviechtb.github.io/metadat/reference/dat.normand1999.html",
+      "values": [
+        {"quantity": "summary.estimate", "value": -15.1060, "places": 4},
+        {"quantity": "summary.se", "value": 8.9466, "places": 4},
+        {"quantity": "summary.zval", "value": -1.6885, "places": 4},
+        {"quantity": "summary.pval", "value": 0.0913, "places": 4},
+        {"quantity": "summary.ci_lower", "value": -32.6409, "places": 4},
+        {"quantity": "summary.ci_upper", "value": 2.4289, "places": 4},
+        {"quantity": "summary.tau2", "value": 684.6462, "places": 4},
+        {"quantity": "summary.i2", "value": 98.97, "places": 2},
+        {"quantity": "summary.h2", "value": 97.21, "places": 2},
+        {"quantity": "summary.q", "value": 238.9158, "places": 4}
+      ]
+    },
+    {
+      "pathway": {"model": "Random effects", "method": "IV", "metric": "SMD_G"},
+      "where": "metadat, dat.normand1999 reference page, examples: standardized mean differences (measure \"SMD\", Hedges' g), random-effects model (REML)",
+      "url": "https://wviechtb.github.io/metadat/reference/dat.normand1999.html",
+      "values": [
+        {"quantity": "summary.estimate", "value": -0.5371, "places": 4},
+        {"quantity": "summary.se", "value": 0.3087, "places": 4},
+        {"quantity": "summary.zval", "value": -1.7401, "places": 4},
+        {"quantity": "summary.pval", "value": 0.0818, "places": 4},
+        {"quantity": "summary.ci_lower", "value": -1.1421, "places": 4},
+        {"quantity": "summary.ci_upper", "value": 0.0679, "places": 4},
+        {"quantity": "summary.tau2", "value": 0.7908, "places": 4},
+        {"quantity": "summary.i2", "value": 95.49, "places": 2},
+        {"quantity": "summary.h2", "value": 22.20, "places": 2},
+        {"quantity": "summary.q", "value": 123.7293, "places": 4}
+      ]
+    },
+    {
+      "pathway": {"model": "Random effects", "method": "IV", "metric": "ROM"},
+      "where": "metadat, dat.normand1999 reference page, examples: log ratios of means, random-effects model (REML), and predict(res, transf=exp)",
+      "url": "https://wviechtb.github.io/metadat/reference/dat.normand1999.html",
+      "values": [
+        {"quantity": "summary.estimate", "value": -0.2177, "places": 4},
+        {"quantity": "summary.se", "value": 0.1179, "places": 4},
+        {"quantity": "summary.zval", "value": -1.8472, "places": 4},
+        {"quantity": "summary.pval", "value": 0.0647, "places": 4},
+        {"quantity": "summary.ci_lower", "value": -0.4487, "places": 4},
+        {"quantity": "summary.ci_upper", "value": 0.0133, "places": 4},
+        {"quantity": "summary.tau2", "value": 0.1082, "places": 4},
+        {"quantity": "summary.i2", "value": 94.36, "places": 2},
+        {"quantity": "summary.h2", "value": 17.74, "places": 2},
+        {"quantity": "summary.q", "value": 149.1398, "places": 4},
+        {"quantity": "ratio_scale.estimate", "value": 0.80, "places": 2},
+        {"quantity": "ratio_scale.ci_lower", "value": 0.64, "places": 2},
+        {"quantity": "ratio_scale.ci_upper", "value": 1.01, "places": 2},
+        {"quantity": "ratio_scale.pi_lower", "value": 0.41, "places": 2},
+        {"quantity": "ratio_scale.pi_upper", "value": 1.60, "places": 2}
+      ]
+    }
+  ]
+}

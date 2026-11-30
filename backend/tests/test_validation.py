@@ -20,7 +20,8 @@ reference pages use):
    decision 0019's choices written explicitly. It uses neither the plan builder nor the R code renderer. 1e-10.
 
 The two-group continuous pathways (#198; decision 0022) are checked the same way by 1 and 3, on metadat's
-dat.normand1999, in their own section below.
+dat.normand1999, and by 2 against the values metadat's reference pages print for dat.normand1999 and dat.curtis1998,
+in their own section below.
 """
 
 import json
@@ -216,6 +217,7 @@ def assert_published(out: dict[str, Any], entry: Published) -> None:
     """Each printed value, within half a unit in its last printed place, at the level the source prints."""
     assert entry.values
     assert out["options"]["level"] == entry.level, (entry.where, out["options"])
+    assert out["options"].get("estimator") == entry.estimator, (entry.where, out["options"])
     proof.record_level(entry.level)
     for item in entry.values:
         part, key = item.quantity.split(".")
@@ -314,7 +316,7 @@ def test_mantel_haenszel_reproduces_rothman_table_15_1(client: TestClient, metri
 
 
 def test_every_published_value_in_the_other_examples_is_checked() -> None:
-    assert set(EXAMPLES.by_id) == {"bcg", "yusuf1985", "rothman2008"}
+    assert set(EXAMPLES.by_id) == {"bcg", "yusuf1985", "rothman2008", "normand1999", "curtis1998"}
     assert [(e.pathway.method, e.pathway.metric) for e in YUSUF.published] == [("PETO", "PETO")]
     assert [(e.pathway.method, e.pathway.metric) for e in ROTHMAN.published] == [("MH", "RD"), ("MH", "RR")]
 
@@ -524,7 +526,7 @@ def test_the_hand_written_continuous_calls_cover_exactly_the_continuous_pathways
     assert set(BY_HAND_CONTINUOUS) == {pid(p) for p in CONTINUOUS_PATHWAYS}
 
 
-@pytest.mark.parametrize("dataset", ["normand"])
+@pytest.mark.parametrize("dataset", ["normand1999"])  # its id names the data set for Proof
 @pytest.mark.parametrize("p", CONTINUOUS_PATHWAYS, ids=pid)
 def test_every_continuous_pathway_equals_metafor_called_by_hand(
     client: TestClient,
@@ -577,6 +579,70 @@ def test_the_normand_sentence_states_hedges_g(client: TestClient, normand: list[
     g = out["summary"]
     assert (round(g["estimate"], 2), round(g["ci_lower"], 2), round(g["ci_upper"], 2)) == (-0.54, -1.14, 0.07)
     assert "was −0.54 (95% CI −1.14 to 0.07)" in out["interpretation"]["text"]
+
+
+# ---- published values for the continuous pathways (#198): the Casebook examples normand1999 and curtis1998 ----------
+#
+# metadat's reference pages print these results, rounded to 4 decimals (2 for I^2, H^2 and the back-transformed
+# ratios); each is compared to half a unit in its last printed place, as for the BCG pages. The pages are built with
+# metafor 5, whose ROM has the bias correction on by default (decision 0022): on dat.curtis1998 the page's Q,
+# 765.9358, is the corrected one (without it, Q is 769.0185), so the default is what these values check and no
+# tolerance is widened for it. They are not Hedges, Gurevitch & Curtis's own 1999 numbers, which have no correction.
+
+NORMAND = EXAMPLES.by_id["normand1999"]
+CURTIS = EXAMPLES.by_id["curtis1998"]
+
+
+def test_the_normand_example_is_metadats_dat_normand1999(normand: list[dict[str, Any]]) -> None:
+    """The example file holds exactly metadat's means, SDs and sizes, labelled by each trial's source."""
+    assert NORMAND.studies == normand
+
+
+def test_the_curtis_example_is_metadats_dat_curtis1998(tmp_path: Path) -> None:
+    """All 102 rows, labelled by paper and observation number (the observation number is unique)."""
+    code = (
+        "d <- metadat::dat.curtis1998\n"
+        "stopifnot(!anyDuplicated(d$id))\n"
+        "rows <- data.frame(study = paste('Paper', d$paper, 'obs.', d$id), m1i = d$m1i, sd1i = d$sd1i, n1i = d$n1i,"
+        " m2i = d$m2i, sd2i = d$sd2i, n2i = d$n2i)\n"
+        "cat(jsonlite::toJSON(rows, dataframe = 'rows', auto_unbox = TRUE, digits = NA))\n"
+    )
+    assert CURTIS.studies == rscript(code, tmp_path)
+    assert len(CURTIS.studies) == 102
+
+
+def run_published(client: TestClient, studies: list[dict[str, Any]], entry: Published) -> dict[str, Any]:
+    """/run with the options the source printed its values at: its level, and its estimator if not the default."""
+    options: dict[str, Any] = {"level": entry.level}
+    if entry.estimator is not None:
+        options["estimator"] = entry.estimator
+    p = entry.pathway
+    return run(client, pathway(p.model, p.method, p.metric), studies, options=options)
+
+
+@pytest.mark.parametrize("metric", ["MD", "SMD_G", "ROM"])
+def test_random_effects_reproduces_the_normand_reference_page(client: TestClient, metric: str) -> None:
+    entry = published_in(NORMAND, "IV", metric)
+    assert (entry.pathway.model, entry.estimator) == (plans.RANDOM, None)  # REML, the page's default
+    assert_published(run_published(client, list(NORMAND.studies), entry), entry)
+
+
+def test_ratio_of_means_reproduces_the_curtis_reference_page(client: TestClient) -> None:
+    entry = published_in(CURTIS, "IV", "ROM")
+    assert (entry.pathway.model, entry.estimator) == (plans.RANDOM, "DL")
+    out = run_published(client, list(CURTIS.studies), entry)
+    assert out["summary"]["k"] == 102
+    assert_published(out, entry)
+
+
+def test_every_published_value_in_the_continuous_examples_is_checked() -> None:
+    assert [(e.pathway.model, e.pathway.metric) for e in NORMAND.published] == [
+        (plans.RANDOM, "MD"),
+        (plans.RANDOM, "SMD_G"),
+        (plans.RANDOM, "ROM"),
+    ]
+    assert [(e.pathway.model, e.pathway.metric) for e in CURTIS.published] == [(plans.RANDOM, "ROM")]
+    assert all(e.level == 95 for e in [*NORMAND.published, *CURTIS.published])
 
 
 # ---- failures --------------------------------------------------------------------------------------------------------

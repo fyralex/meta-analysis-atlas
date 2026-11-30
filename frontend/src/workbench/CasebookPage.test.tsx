@@ -115,6 +115,21 @@ describe("Casebook", PAGE, () => {
     expect(level(without)).toBeNull();
   });
 
+  it("opens an analysis with the estimator its published values use, and only that analysis (#198)", () => {
+    const [published] = EXAMPLE.published;
+    if (!published) throw new Error("the fixture has published values");
+    const withDl: Example = { ...EXAMPLE, published: [{ ...published, estimator: "DL" }] };
+    const runs = (p: (typeof EXAMPLE.runs_with)[number]) =>
+      p.model === published.pathway.model && p.method === published.pathway.method && p.metric === published.pathway.metric;
+    const withValues = EXAMPLE.runs_with.find(runs);
+    const without = EXAMPLE.runs_with.find((p) => !runs(p));
+    if (!withValues || !without) throw new Error("the fixture runs with both kinds");
+    const estimator = (e: Example, p: typeof withValues) => new URL(openHref(e, p), "http://x").searchParams.get("estimator");
+    expect(estimator(withDl, withValues)).toBe("DL");
+    expect(estimator(withDl, without)).toBeNull();
+    expect(estimator(EXAMPLE, withValues)).toBeNull(); // the fixture's own values use the default
+  });
+
   it("keeps the data behind a fold, with every row and a CSV download", async () => {
     serve(healthy);
     renderAt("/workbench/casebook");

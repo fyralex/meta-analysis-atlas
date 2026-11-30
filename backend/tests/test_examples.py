@@ -16,7 +16,7 @@ from app.examples import Examples
 from app.main import create_app
 from app.map_data import MapData
 
-from .support import LOCK, TIERS, ref
+from .support import LOCK, SUPPORTED_PATHWAYS, TIERS, ref
 
 
 def client(examples_dir: Path = DEFAULT_EXAMPLES_DIR, spec_dir: Path = DEFAULT_SPEC_DIR) -> TestClient:
@@ -175,3 +175,86 @@ def test_an_unknown_field_in_the_file_is_refused(tmp_path: Path) -> None:
     edit(copy_bcg(tmp_path), colour="red")
     with pytest.raises(ValueError):
         load(tmp_path)
+
+
+# ---- the continuous examples (#198): checked now, listed once the map makes their pathways runnable ---------------
+
+
+def test_the_continuous_examples_load_with_their_published_values() -> None:
+    by_id = Examples(DEFAULT_EXAMPLES_DIR, MapData(DEFAULT_SPEC_DIR)).by_id
+    normand, curtis = by_id["normand1999"], by_id["curtis1998"]
+    assert (normand.count, curtis.count) == (9, 102)
+    assert [p.metric for p in normand.published_for] == ["MD", "SMD_G", "ROM"]
+    assert [(p.pathway.metric, p.estimator) for p in curtis.published] == [("ROM", "DL")]
+    assert all(p.estimator is None for p in normand.published)
+
+
+def test_an_example_with_no_runnable_pathway_is_not_listed_or_served() -> None:
+    """With the real map, the continuous pathways are still planned: Casebook doesn't offer what can't be run."""
+    if any(p["status"] == "runnable" and p["outcome"] == "Continuous" for p in LOCK):
+        pytest.skip("the map already makes continuous pathways runnable")
+    app = client()
+    assert {e["id"] for e in app.get("/api/v1/examples").json()["examples"]} == {"bcg", "rothman2008", "yusuf1985"}
+    for url in ("/api/v1/examples/normand1999", "/api/v1/examples/curtis1998/studies.csv"):
+        assert app.get(url).status_code == 404
+
+
+def test_the_continuous_examples_are_listed_once_their_pathways_are_runnable(runnable_spec: Path) -> None:
+    body = client(spec_dir=runnable_spec).get("/api/v1/examples").json()
+    found = {e["id"]: e for e in body["examples"]}
+    assert set(found) == {"bcg", "curtis1998", "normand1999", "rothman2008", "yusuf1985"}
+    continuous = {(p["model"], p["method"], p["metric"]) for p in SUPPORTED_PATHWAYS if p["outcome"] == "Continuous"}
+    # every mean is above 0 in both, so both run with all 12, the ratio of means included
+    for example_id in ("normand1999", "curtis1998"):
+        assert {(p["model"], p["method"], p["metric"]) for p in found[example_id]["runs_with"]} == continuous
+    assert keys(found["bcg"]["runs_with"]) == keys(runnable())
+
+
+def test_an_example_with_a_mean_of_0_does_not_run_with_the_ratio_of_means(tmp_path: Path, runnable_spec: Path) -> None:
+    folder = tmp_path / "normand1999"
+    shutil.copytree(DEFAULT_EXAMPLES_DIR / "normand1999", folder)
+    text = (folder / "studies.csv").read_text(encoding="utf-8").replace('"Edinburgh",55,', '"Edinburgh",0,', 1)
+    (folder / "studies.csv").write_text(text, encoding="utf-8")
+    edit(folder, published=[])
+    example = Examples(tmp_path, MapData(runnable_spec)).get("normand1999")
+    assert {p.metric for p in example.runs_with} == {"MD", "SMD_G", "SMD_D", "SMDH", "SMD1"}
+
+
+def test_published_values_need_not_wait_for_the_map_but_a_misfit_is_still_refused(tmp_path: Path) -> None:
+    folder = tmp_path / "normand1999"
+    shutil.copytree(DEFAULT_EXAMPLES_DIR / "normand1999", folder)
+    meta = json.loads((folder / "example.json").read_text(encoding="utf-8"))
+    meta["published"][0]["pathway"] = {"model": "Common effect", "method": "MH", "metric": "OR"}
+    edit(folder, published=meta["published"])
+    with pytest.raises(ValueError, match="doesn't run with"):
+        load(tmp_path)
+
+
+def test_an_estimator_is_refused_for_a_common_effect_entry(tmp_path: Path) -> None:
+    folder = copy_bcg(tmp_path)
+    meta = json.loads((folder / "example.json").read_text(encoding="utf-8"))
+    meta["published"][1]["estimator"] = "DL"  # Mantel-Haenszel, common effect
+    edit(folder, published=meta["published"])
+    with pytest.raises(ValueError, match="no between-study variance"):
+        load(tmp_path)
+
+
+def test_an_unknown_estimator_is_refused(tmp_path: Path) -> None:
+    folder = copy_bcg(tmp_path)
+    meta = json.loads((folder / "example.json").read_text(encoding="utf-8"))
+    meta["published"][0]["estimator"] = "GENQ"
+    edit(folder, published=meta["published"])
+    with pytest.raises(ValueError):
+        load(tmp_path)
+
+
+@pytest.mark.parametrize("runnable_map", [False, True], ids=["real map", "continuous runnable"])
+def test_a_served_example_has_published_values_only_for_pathways_it_runs_with(
+    runnable_map: bool, runnable_spec: Path
+) -> None:
+    """#207 audit: Casebook must not link published values to an analysis it can't run. Today the continuous
+    pathways become runnable together; if they ever went runnable in stages, this fails first."""
+    app = client(spec_dir=runnable_spec) if runnable_map else client()
+    for summary in app.get("/api/v1/examples").json()["examples"]:
+        runs = {(p["model"], p["method"], p["metric"]) for p in summary["runs_with"]}
+        assert {(p["model"], p["method"], p["metric"]) for p in summary["published_for"]} <= runs, summary["id"]

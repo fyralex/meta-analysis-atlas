@@ -90,12 +90,16 @@ the R code that gives the same numbers, with a copy button.
 one's description, source, where its published values are printed, and the
 runnable analyses it fits. Choose one of those analyses and "Open in
 Workbench" loads the example into it, ready to run, at the confidence level of
-its published values when they state one (90% for Rothman's); the level can
-still be changed in the settings. The data sit behind a
+its published values when they state one (90% for Rothman's), and with their
+between-study variance estimator when it isn't REML; both can still be
+changed in the settings. The data sit behind a
 fold, with a CSV download. There are three examples: the BCG vaccine trials
 (Colditz et al. 1994), the beta-blocker trials of Yusuf et al. (1985, Table 6;
 Peto's method) and the tolbutamide trial by age group from Rothman et al.
-(2008, Table 15-1; Mantel-Haenszel, at the book's 90% level). The Workbench
+(2008, Table 15-1; Mantel-Haenszel, at the book's 90% level). Two examples
+for a continuous outcome, the stroke-unit trials of Normand (1999) and the
+elevated-CO2 plant data of Hedges, Gurevitch and Curtis (1999), are checked
+already and join the list when their analyses become runnable. The Workbench
 and Casebook need the backend and the R service:
 without them they say so and link here.
 

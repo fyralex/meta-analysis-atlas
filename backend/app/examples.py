@@ -8,6 +8,10 @@ Each example is a folder in `backend/examples/<id>/`:
 
 The pathways an example runs with are not listed by hand: they are the map's runnable pathways whose study table is
 the example's. The validation tests read the same files, so Casebook, Proof and the tests can't disagree.
+
+Published values may be for any pathway the plan builder supports and the example fits, runnable or not yet: the
+validation tests check them before the map makes the pathway runnable (#198). An example that runs with no runnable
+pathway is checked like the others but not listed or served, so Casebook never offers what can't be run.
 """
 
 from functools import cached_property
@@ -56,6 +60,9 @@ class Published(BaseModel):
     url: str
     level: float = Field(
         plans.DEFAULT_LEVEL, gt=0, lt=100, description="The confidence level the printed intervals use, in percent."
+    )
+    estimator: plans.Estimator | None = Field(
+        None, description="The between-study variance estimator the printed values use, when not the default (REML)."
     )
     values: list[PublishedValue]
 
@@ -122,16 +129,18 @@ class Examples:
         studies, ignored = csv_import.read(csv_import.decode((path / "studies.csv").read_bytes()), spec)
         if ignored:
             raise ValueError(f"{path}: studies.csv has columns its table doesn't use: {ignored}")
-        runnable = [
-            plans.PathwayRef.model_validate(p.model_dump(include=set(TIERS)))
+        fitting = [
+            (p.status, ref)
             for p in self.data.pathways
-            if p.status == "runnable"
+            if _fits(_table_of(ref := plans.PathwayRef.model_validate(p.model_dump(include=set(TIERS)))), spec, studies)
         ]
-        runs_with = [p for p in runnable if _fits(_table_of(p), spec, studies)]
-        choices = [PathwayChoice(model=p.model, method=p.method, metric=p.metric) for p in runs_with]
+        runs_with = [ref for status, ref in fitting if status == "runnable"]
+        choices = [PathwayChoice(model=p.model, method=p.method, metric=p.metric) for _, p in fitting]
         for entry in meta.published:
             if entry.pathway not in choices:
                 raise ValueError(f"{path}: published values for {entry.pathway}, which this example doesn't run with")
+            if entry.estimator is not None and entry.pathway.model != plans.RANDOM:
+                raise ValueError(f"{path}: an estimator for {entry.pathway}, which has no between-study variance")
         return Example(
             id=meta.id,
             title=meta.title,
@@ -147,15 +156,20 @@ class Examples:
             studies=studies,
         )
 
+    @property
+    def served(self) -> dict[str, Example]:
+        """The examples Casebook lists: those that run with at least one runnable pathway."""
+        return {key: e for key, e in self.by_id.items() if e.runs_with}
+
     def listing(self) -> ExampleList:
         keep = set(ExampleSummary.model_fields)
-        summaries = [ExampleSummary.model_validate(e.model_dump(include=keep)) for e in self.by_id.values()]
+        summaries = [ExampleSummary.model_validate(e.model_dump(include=keep)) for e in self.served.values()]
         return ExampleList(count=len(summaries), examples=summaries)
 
     def get(self, example_id: str) -> Example:
-        if example_id not in self.by_id:
+        if example_id not in self.served:
             raise ApiError(404, "unknown_example", f"There is no example {example_id!r}.")
-        return self.by_id[example_id]
+        return self.served[example_id]
 
 
 def _fits(table: DataSpec | None, spec: DataSpec, studies: list[dict[str, Any]]) -> bool:

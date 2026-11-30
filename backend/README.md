@@ -104,17 +104,29 @@ Each published example is a folder in `backend/examples/<id>/` (#162):
 - `example.json`: `title`, `summary`, `description`, `source` and `data_from` (citation and
   URL), optional `labels`, and `published`: for each pathway, where the values are printed and
   each value as printed (`quantity` such as `summary.estimate` or `ratio_scale.ci_lower`, `value`,
-  `places`).
+  `places`), with the confidence `level` the source prints at (95 when not given) and its
+  between-study variance `estimator` when that isn't REML (DerSimonian-Laird for Curtis's data).
 
 The pathways an example runs with aren't listed by hand: they're the map's runnable pathways
 whose table is the example's. The validation tests read the same files: the data, and each
 published value checked to half a unit in its last printed place. So Casebook, Proof and the
 tests can't disagree. Loading refuses an example whose id isn't its folder's name, whose data
-fail the upload check or carry extra columns, or whose published values are for a pathway it
-doesn't run with.
+fail the upload check or carry extra columns, whose published values are for a pathway it
+doesn't fit, or that names an estimator for a pathway without random effects.
 
-The first example is the BCG vaccine trials, written from `metadat::dat.bcg` by R (a
-validation test checks the file still equals it).
+Published values may be for a pathway the plan builder supports that the map doesn't make
+runnable yet, so the validation tests check them first (#198). An example that runs with no
+runnable pathway is loaded and checked, but not listed or served (404) until the map makes one
+of its pathways runnable.
+
+The examples are the BCG vaccine trials (`metadat::dat.bcg`), the beta-blocker trials of
+Yusuf et al. 1985, table 6 (`dat.yusuf1985`), Rothman et al.'s Table 15-1 (from the metafor
+project's analysis page), and, for a continuous outcome (#198), the stroke-unit trials of
+Normand 1999 (`dat.normand1999`; REML values for MD, Hedges' g and ROM) and the elevated-CO2
+comparisons of Hedges, Gurevitch & Curtis 1999 (`dat.curtis1998`; ROM with
+DerSimonian-Laird). The files from metadat were written by R, and a validation test checks
+each still equals its source. metadat's pages are built with metafor 5, so their ROM values
+include escalc's default bias correction (decision 0022).
 
 ## Proof data
 
@@ -140,8 +152,10 @@ test `RUNNABLE` in `spec/build_map.py` names for it:
   test) or `r_code` (the R code `/run` shows).
 - `dataset` is `bcg` (the BCG example), `double zero` (the same with one study that has no
   events in either group; the by-hand checks run on both), or, for a published-value check, the
-  example it runs on (`yusuf1985`, `rothman2008`; `PUBLISHED_ON` in `backend/tests/proof.py`,
-  #185). A test the file can't place on a data set stops the run rather than being guessed.
+  example it runs on (`yusuf1985`, `rothman2008`, `normand1999`, `curtis1998`; `PUBLISHED_ON` in
+  `backend/tests/proof.py`, #185, #198). The continuous pathways' checks run on `normand1999`
+  (by hand, and the R code: `R_CODE_ON`). They are listed once `RUNNABLE` names them. A test the
+  file can't place on a data set stops the run rather than being guessed.
 - `level` is the confidence level (%) a published-value check ran at, as its source prints
   (Rothman's Table 15-1 at 90); it is `null` for the other kinds, and for a check that didn't run.
 - A named test that didn't run is `missing`, never a pass; a test `RUNNABLE` doesn't name isn't

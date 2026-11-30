@@ -139,6 +139,36 @@ def test_every_published_example_is_a_folder_in_backend_examples() -> None:
     assert set(proof.PUBLISHED_ON.values()) <= {d.name for d in examples.iterdir() if d.is_dir()}
 
 
+V = "backend/tests/test_validation.py::"
+
+
+# The continuous pathways' checks (#198), as the map PR will name them in RUNNABLE: each already has its kind and its
+# data set here, so they show on Proof as soon as RUNNABLE names them
+@pytest.mark.parametrize(
+    ("test_id", "kind", "dataset"),
+    [
+        (
+            V + "test_every_continuous_pathway_equals_metafor_called_directly[Random effects-IV-ROM]",
+            "r_code",
+            "normand1999",
+        ),
+        (
+            V + "test_every_continuous_pathway_equals_metafor_called_by_hand[Common effect-IV-MD-normand1999]",
+            "by_hand",
+            "normand1999",
+        ),
+        (V + "test_random_effects_reproduces_the_normand_reference_page[SMD_G]", "published", "normand1999"),
+        (V + "test_ratio_of_means_reproduces_the_curtis_reference_page", "published", "curtis1998"),
+    ],
+)
+def test_the_continuous_checks_have_their_kind_and_data_set(test_id: str, kind: str, dataset: str) -> None:
+    assert (proof.kind_of(test_id), proof.dataset_of(test_id)) == (kind, dataset)
+
+
+def test_the_binary_r_code_checks_still_run_on_the_bcg_trials() -> None:
+    assert proof.dataset_of(V + "test_every_pathway_equals_metafor_called_directly[Common effect-IV-OR]") == "bcg"
+
+
 def test_a_published_check_with_no_known_data_set_is_an_error() -> None:
     with pytest.raises(ValueError, match="no data set"):
         proof.dataset_of("backend/tests/test_validation.py::test_ivs_reproduces_the_rma_uni_reference_page")

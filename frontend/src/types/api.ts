@@ -196,6 +196,8 @@ export interface Published {
   url: string;
   /** The confidence level the printed intervals use, in percent. */
   level?: number;
+  /** The between-study variance estimator the printed values use, when not the default (REML). */
+  estimator?: "DL" | "HE" | "HS" | "HSk" | "SJ" | "ML" | "REML" | "EB" | "PM" | "PMM" | null;
   values: Array<PublishedValue>;
 }
 

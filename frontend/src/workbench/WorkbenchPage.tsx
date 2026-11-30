@@ -22,7 +22,16 @@ import {
 } from "./pathway";
 import { labelsToSend } from "./numbers";
 import { Results, type RunResult } from "./Results";
-import { DEFAULTS, ESTIMATORS, INTERVALS, settingsLine, toOptions, validLevel, type Settings } from "./settings";
+import {
+  DEFAULTS,
+  ESTIMATORS,
+  INTERVALS,
+  settingsLine,
+  toOptions,
+  validLevel,
+  type Estimator,
+  type Settings,
+} from "./settings";
 import { fromError, fromExample, fromImport, marks, type StudyTable } from "./studyTable";
 
 const REPO = "https://github.com/fyralex/meta-analysis-atlas";
@@ -53,6 +62,8 @@ export function RunPage() {
   const example = params.get("example") ?? undefined;
   // ...and the level its published values use, when not 95% (#187); the reader can still change it
   const level = readLevel(params);
+  // ...and the estimator they use, when not the default (#198)
+  const estimator = readEstimator(params);
   const found = ref ? findPathway(ref) : undefined;
   return (
     <>
@@ -66,10 +77,11 @@ export function RunPage() {
       {/* a new pathway starts a new analysis: its spec, data and settings are its own */}
       {found?.status === "runnable" && (
         <Analysis
-          key={[...TIERS.map((t) => found[t]), example ?? "", String(level ?? "")].join("|")}
+          key={[...TIERS.map((t) => found[t]), example ?? "", String(level ?? ""), estimator ?? ""].join("|")}
           pathway={refOf(found)}
           exampleId={example}
           level={level}
+          estimator={estimator}
         />
       )}
     </>
@@ -82,6 +94,12 @@ function readLevel(params: URLSearchParams): number | undefined {
   if (text === null || text.trim() === "") return undefined;
   const level = Number(text);
   return validLevel(level) ? level : undefined;
+}
+
+/** The starting estimator from the address, if it names one /run accepts; otherwise the default. */
+function readEstimator(params: URLSearchParams): Estimator | undefined {
+  const text = params.get("estimator");
+  return ESTIMATORS.find((o) => o.value === text)?.value;
 }
 
 function RunnableList() {
@@ -147,7 +165,12 @@ export function NeedsServer() {
   );
 }
 
-function Analysis(props: { pathway: PathwayRef; exampleId?: string | undefined; level?: number | undefined }) {
+function Analysis(props: {
+  pathway: PathwayRef;
+  exampleId?: string | undefined;
+  level?: number | undefined;
+  estimator?: Estimator | undefined;
+}) {
   // the parent keys this component by its pathway, so the first one is the only one it sees
   const [pathway] = useState(props.pathway);
   const [exampleId] = useState(props.exampleId);
@@ -158,9 +181,11 @@ function Analysis(props: { pathway: PathwayRef; exampleId?: string | undefined; 
   const [failed, setFailed] = useState<string | null>(null);
   const [table, setTableOnly] = useState<StudyTable | null>(null);
   const [busy, setBusy] = useState(false);
-  const [settings, setSettingsOnly] = useState<Settings>(() =>
-    props.level === undefined ? DEFAULTS : { ...DEFAULTS, level: props.level },
-  );
+  const [settings, setSettingsOnly] = useState<Settings>(() => ({
+    ...DEFAULTS,
+    ...(props.level === undefined ? {} : { level: props.level }),
+    ...(props.estimator === undefined ? {} : { estimator: props.estimator }),
+  }));
   const [labels, setLabelsOnly] = useState<Labels>({});
   const [result, setResult] = useState<RunResult | null>(null);
   const [running, setRunning] = useState(false);
