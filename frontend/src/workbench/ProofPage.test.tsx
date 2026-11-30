@@ -161,6 +161,15 @@ describe("Proof", PAGE, () => {
     expect(await loadProof()).toBeNull();
     serve({ version: 2, pathways: [] });
     expect(await loadProof()).toBeNull();
+    // a damaged check, deep in the file
+    const damaged = copy() as unknown as { pathways: { checks: { values: unknown }[] }[] };
+    const check = damaged.pathways[0]?.checks[0];
+    if (!check) throw new Error("fixture changed");
+    check.values = "not a list";
+    serve(damaged);
+    expect(await loadProof()).toBeNull();
+    serve(RUN);
+    expect(await loadProof()).toEqual(RUN);
     vi.stubGlobal("fetch", vi.fn(() => Promise.reject(new TypeError("Failed to fetch"))));
     expect(await loadProof()).toBeNull();
   });

@@ -68,10 +68,34 @@ export async function loadProof(url: string = PROOF_URL): Promise<Proof | null> 
   return isProof(body) ? body : null;
 }
 
+type Fields = Record<string, unknown>;
+const isObject = (x: unknown): x is Fields => typeof x === "object" && x !== null && !Array.isArray(x);
+const isNumberOrNull = (x: unknown) => x === null || typeof x === "number";
+const KINDS: readonly unknown[] = ["published", "by_hand", "r_code"] satisfies Kind[];
+
+const isValue = (v: unknown) =>
+  isObject(v) && typeof v.quantity === "string" && isNumberOrNull(v.ours) && isNumberOrNull(v.compared) && typeof v.passed === "boolean";
+
+const isCheck = (c: unknown) =>
+  isObject(c) &&
+  ["test", "dataset", "dataset_label", "outcome", "tolerance"].every((k) => typeof c[k] === "string") &&
+  KINDS.includes(c.kind) &&
+  Array.isArray(c.values) &&
+  c.values.every(isValue);
+
+const isPathway = (p: unknown) =>
+  isObject(p) && isObject(p.pathway) && typeof p.status === "string" && Array.isArray(p.checks) && p.checks.every(isCheck);
+
+/** The whole file has the shape the page reads, so a damaged file reads as no file rather than a broken page. */
 function isProof(body: unknown): body is Proof {
-  if (typeof body !== "object" || body === null) return false;
-  const b = body as Record<string, unknown>;
-  return b.version === 1 && Array.isArray(b.pathways) && typeof b.run === "object" && b.run !== null;
+  return (
+    isObject(body) &&
+    body.version === 1 &&
+    isObject(body.run) &&
+    typeof body.run.date === "string" &&
+    Array.isArray(body.pathways) &&
+    body.pathways.every(isPathway)
+  );
 }
 
 /** A check passes when it ran and passed, compared at least one value, and every value passed. */
