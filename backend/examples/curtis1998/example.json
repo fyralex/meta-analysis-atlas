@@ -1,0 +1,40 @@
+{
+  "id": "curtis1998",
+  "title": "Elevated CO2 and woody plant mass",
+  "summary": "102 comparisons of plants grown in elevated or ambient CO2 · two groups · measured outcome (grams)",
+  "description": "Each row compares the mean total biomass, in grams, of woody plants grown in elevated CO2 (about twice the ambient level) with plants grown in ambient CO2. Hedges, Gurevitch and Curtis use these data to introduce the response ratio, the ratio of means, which suits a mass that can only be positive. The 102 rows come from 29 papers, and several rows can share a paper; like the published analysis, this example pools them as if each were a separate study (on non-independent results, see the Cochrane Handbook, section 6.2). The published values use the DerSimonian-Laird estimator, so the check runs with it.",
+  "table": "two_group_continuous",
+  "labels": {"outcome": "plant mass", "treatment": "elevated CO2", "control": "ambient CO2"},
+  "source": {
+    "citation": "Hedges LV, Gurevitch J, Curtis PS. The meta-analysis of response ratios in experimental ecology. Ecology 1999;80(4):1150-1156.",
+    "url": "https://doi.org/10.1890/0012-9658(1999)080[1150:TMAORR]2.0.CO;2"
+  },
+  "data_from": {
+    "citation": "metadat, dat.curtis1998: the mean, standard deviation and size of each group, labelled by paper number and observation number.",
+    "url": "https://wviechtb.github.io/metadat/reference/dat.curtis1998.html"
+  },
+  "published": [
+    {
+      "pathway": {"model": "Random effects", "method": "IV", "metric": "ROM"},
+      "where": "metadat, dat.curtis1998 reference page, examples: log ratios of means, random-effects model (DerSimonian-Laird), and predict(res, transf=exp)",
+      "url": "https://wviechtb.github.io/metadat/reference/dat.curtis1998.html",
+      "estimator": "DL",
+      "values": [
+        {"quantity": "summary.estimate", "value": 0.2519, "places": 4},
+        {"quantity": "summary.se", "value": 0.0184, "places": 4},
+        {"quantity": "summary.zval", "value": 13.6583, "places": 4},
+        {"quantity": "summary.ci_lower", "value": 0.2158, "places": 4},
+        {"quantity": "summary.ci_upper", "value": 0.2881, "places": 4},
+        {"quantity": "summary.tau2", "value": 0.0215, "places": 4},
+        {"quantity": "summary.i2", "value": 86.81, "places": 2},
+        {"quantity": "summary.h2", "value": 7.58, "places": 2},
+        {"quantity": "summary.q", "value": 765.9358, "places": 4},
+        {"quantity": "ratio_scale.estimate", "value": 1.29, "places": 2},
+        {"quantity": "ratio_scale.ci_lower", "value": 1.24, "places": 2},
+        {"quantity": "ratio_scale.ci_upper", "value": 1.33, "places": 2},
+        {"quantity": "ratio_scale.pi_lower", "value": 0.96, "places": 2},
+        {"quantity": "ratio_scale.pi_upper", "value": 1.72, "places": 2}
+      ]
+    }
+  ]
+}
