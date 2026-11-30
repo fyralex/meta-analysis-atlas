@@ -1,12 +1,23 @@
-# Deploys the frontend to GitHub Pages at a release, or when started by hand.
-# Never on pull requests. GitHub Pages needs the repository to be public on the
-# free plan, so the first real deploy comes when it is made public (#3).
+# Deploys the frontend to GitHub Pages. At a release, CI calls it once every check has passed and proof.json is on
+# the release (#167), so the Proof page shows that release's validation run. It can also be started by hand, with
+# the latest release's results. Never on pull requests. GitHub Pages needs the repository to be public on the free
+# plan (#3).
 name: Pages
 
 on:
-  push:
-    tags: ["v*"]
+  workflow_call:
+    inputs:
+      tag:
+        description: The release whose proof.json the site shows
+        type: string
+        required: true
   workflow_dispatch:
+    inputs:
+      tag:
+        description: The release whose proof.json the site shows (empty for the latest release)
+        type: string
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -26,6 +37,22 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci --prefix frontend
+      # The Proof page's data: the release's validation run (#167). Without it the page says there is no results
+      # file; a release always has one, because CI attaches it before calling this workflow.
+      - name: The release's proof.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          if gh release download $TAG --pattern proof.json --dir frontend/public; then
+            echo "proof.json from release ${TAG:-(latest)}"
+          elif [ -n "$TAG" ]; then
+            echo "Release $TAG has no proof.json." >&2
+            exit 1
+          else
+            echo "::warning::No release with a proof.json yet: the Proof page will say there is no results file."
+          fi
       - run: npm --prefix frontend run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

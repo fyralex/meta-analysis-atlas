@@ -91,9 +91,17 @@ one's description, source, where its published values are printed, and the
 runnable analyses it fits. Choose one of those analyses and "Open in
 Workbench" loads the example into it, ready to run. The data sit behind a
 fold, with a CSV download. For now there is one example, the BCG vaccine
-trials. Proof, also under the Workbench, follows (#167). The Workbench and
-Casebook need the backend and the R service: without them they say so and
-link here.
+trials. The Workbench and Casebook need the backend and the R service:
+without them they say so and link here.
+
+**Proof**, also under the Workbench, shows how each runnable analysis is
+checked: whether all of them pass, the date of the validation run and its R
+and metafor versions, and one row per analysis with our estimate, the
+published one where metafor's documentation prints it, and the result of each
+of the three kinds of check (published values, metafor called directly, and
+the R code the Workbench shows). It reads the results file the validation run
+writes (`proof.json`); each release carries its own, and the page says so
+when there is none.
 
 ## How the map is built
 

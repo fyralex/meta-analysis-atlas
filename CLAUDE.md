@@ -414,13 +414,16 @@ check isn't opened. The script runs:
    be fixed yet are listed, with why, in `docs/npm-audit.md`.
 4. **private name scan:** `$ATLAS_PRIVATE_SCAN` prints nothing. The script
    fails if it isn't set.
-5. **frontend:** ESLint, `tsc --noEmit`, Vitest, and the production build.
+5. **frontend:** ESLint, `tsc --noEmit` and Vitest. The production build
+   runs last, after the validation run, so it bundles that run's
+   `proof.json`.
 6. **R service:** its testthat tests (validation against metafor) and lintr.
    The script fails if R isn't installed.
 7. **validation tests:** it starts the R service on a free port, runs
    `pytest -m integration` (`/run` against metafor run directly and against
    its documented values), and stops the service. The run writes the Proof
-   page's data to `frontend/public/proof.json` (git-ignored; CI keeps it).
+   page's data to `frontend/public/proof.json` (git-ignored). At a release,
+   CI attaches it to the GitHub release.
 
 **At releases, in CI (GitHub Actions).** `.github/workflows/ci.yml` runs the
 same script in a clean environment only when a milestone is closed, a `v*`
@@ -433,7 +436,10 @@ layout. The private scan runs locally only. A release isn't published
 until CI passes. From v0.2, CI adds the backend, `r_service` and validation jobs,
 and the advisor scenarios run the same way.
 
-`pages.yml` deploys the frontend to GitHub Pages at each release.
+At a `v*` tag, once every check has passed, CI attaches `proof.json` to the
+GitHub release (creating the release from the tag's message if needed) and
+then calls `pages.yml`, which deploys the frontend to GitHub Pages with that
+`proof.json`. Started by hand, `pages.yml` uses the latest release's.
 
 ## Commands
 

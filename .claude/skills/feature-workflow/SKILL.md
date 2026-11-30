@@ -162,7 +162,8 @@ When the owner asks for a release, or all of a milestone's issues are closed:
    EOF
    git push origin v<x.y.z>
    ```
-3. The tag starts CI (`scripts/check.sh` and the browser tests) and Pages.
-   Watch both (`gh run list`, `gh run watch <id> --exit-status`), and report
+3. The tag starts CI (`scripts/check.sh` and the browser tests). Once it
+   passes, CI attaches `proof.json` to the GitHub release (creating the
+   release from the tag's message) and deploys Pages with it. Watch it (`gh run list`, `gh run watch <id> --exit-status`), and report
    the outcome and the site's address to the owner. If CI fails, say so with
    the output, and fix it in a new PR; never move or delete a published tag.

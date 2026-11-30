@@ -7,7 +7,8 @@ import { HomePage } from "./pages/HomePage";
 import { NotBuiltPage } from "./pages/NotBuiltPage";
 import { ThemeSwitch } from "./ThemeSwitch";
 import { CasebookPage } from "./workbench/CasebookPage";
-import { NotYet, RunPage, WorkbenchLayout } from "./workbench/WorkbenchPage";
+import { ProofPage } from "./workbench/ProofPage";
+import { RunPage, WorkbenchLayout } from "./workbench/WorkbenchPage";
 
 export function App() {
   // The home page offers the three apps as its own doors, so the header doesn't repeat them there (#92).
@@ -45,10 +46,7 @@ export function App() {
           <Route path="/workbench" element={<WorkbenchLayout />}>
             <Route index element={<RunPage />} />
             <Route path="casebook" element={<CasebookPage />} />
-            <Route
-              path="proof"
-              element={<NotYet what="Every runnable analysis with its validation test, the published value and ours." issue={167} />}
-            />
+            <Route path="proof" element={<ProofPage />} />
           </Route>
           <Route path="*" element={<NotBuiltPage name="Page not found" what="There is no page at this address." />} />
         </Routes>
