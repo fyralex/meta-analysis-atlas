@@ -45,10 +45,14 @@ function open(query: string) {
   render(<RouterProvider router={router} />);
 }
 
+// The small map is loaded lazily. In a full check run, with every test file in parallel, it can take longer than
+// findBy's default 1 s to appear (#169), so each lookup waits up to 10 s, within the tests' 15 s.
+const LAZY = { timeout: 10_000 };
+
 describe("Pathfinder's small map", { timeout: 15_000 }, () => {
   it("is read-only and small, and lights the answers so far as the path", async () => {
     open(`?framework=${encodeURIComponent(F1)}&group=Two+groups+%28pairwise%29`);
-    const small = await screen.findByRole("list", { name: "small map" });
+    const small = await screen.findByRole("list", { name: "small map" }, LAZY);
     expect(small).toHaveAttribute("data-readonly", "true");
     expect(small).toHaveAttribute("data-compact", "true");
     expect([...small.querySelectorAll("li")].map((li) => li.textContent)).toEqual([
@@ -61,7 +65,7 @@ describe("Pathfinder's small map", { timeout: 15_000 }, () => {
 
   it("lights only the answers, not choices from the address that Pathfinder doesn't use", async () => {
     open(`?framework=${encodeURIComponent(F1)}&model=Random+effects`);
-    const small = await screen.findByRole("list", { name: "small map" });
+    const small = await screen.findByRole("list", { name: "small map" }, LAZY);
     expect([...small.querySelectorAll("li")].map((li) => li.textContent)).toEqual([`framework: ${F1}`]);
   });
 
@@ -70,7 +74,7 @@ describe("Pathfinder's small map", { timeout: 15_000 }, () => {
       `?framework=${encodeURIComponent(F1)}&group=Two+groups+%28pairwise%29&datatype=Arm-level+summary+data` +
         "&outcome=Binary&rare=no&vary=yes&model=Random+effects",
     );
-    const small = await screen.findByRole("list", { name: "small map" });
+    const small = await screen.findByRole("list", { name: "small map" }, LAZY);
     expect([...small.querySelectorAll("li")].map((li) => li.textContent)).toContain("model: Random effects");
   });
 });
