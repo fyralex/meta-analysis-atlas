@@ -102,7 +102,10 @@ checked: whether all of them pass, the date of the validation run and its R
 and metafor versions, and one row per analysis with our estimate, the
 published one where metafor's documentation prints it, and the result of each
 of the three kinds of check (published values, metafor called directly, and
-the R code the Workbench shows). It reads the results file the validation run
+the R code the Workbench shows). Below the table it lists the published-value
+checks on the other examples (Peto on Yusuf's table 6, Mantel-Haenszel risk
+difference and risk ratio on Rothman's Table 15-1), each with its data set and
+confidence level. It reads the results file the validation run
 writes (`proof.json`); each release carries its own, and the page says so
 when there is none.
 

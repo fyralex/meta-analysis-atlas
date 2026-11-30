@@ -13,11 +13,13 @@ import {
   datasets,
   failures,
   loadProof,
+  publishedElsewhere,
   rows,
   toleranceOf,
   type Kind,
   type Proof,
   type ProofCheck,
+  type ElsewhereRow,
   type Row,
   type Verdict,
 } from "./proof";
@@ -88,6 +90,8 @@ function runLine(proof: Proof): string {
 
 const count = (n: number, one: string, many: string) => `${String(n)} ${n === 1 ? one : many}`;
 
+const LIST = new Intl.ListFormat("en-GB", { type: "conjunction" });
+
 function Results({ proof }: { proof: Proof }) {
   const table = rows(proof);
   const passing = table.filter((r) => r.passed).length;
@@ -96,6 +100,7 @@ function Results({ proof }: { proof: Proof }) {
   const sets = datasets(proof);
   const main = sets[0];
   const withPublished = table.filter((r) => r.publishedCheck !== "none").length;
+  const elsewhere = publishedElsewhere(proof);
   const testsAt = proof.run.commit ? `${REPO}/blob/${proof.run.commit}/${TESTS}` : `${REPO}/blob/main/${TESTS}`;
 
   return (
@@ -173,6 +178,8 @@ function Results({ proof }: { proof: Proof }) {
           </table>
         </div>
 
+        {elsewhere.length > 0 && <Elsewhere rows={elsewhere} />}
+
         {failed.length > 0 && (
           <>
             <h3>Checks that don&apos;t pass</h3>
@@ -196,7 +203,7 @@ function Results({ proof }: { proof: Proof }) {
                 : " every one is also checked against metafor."}
             </li>
             <li>
-              The checks use {sets.length > 0 ? sets.map((s) => `the ${s.label}`).join(", and ") : "no data set"}. Other
+              The checks use {sets.length > 0 ? LIST.format(sets.map((s) => `the ${s.label}`)) : "no data set"}. Other
               data go through the same code, but have no published example yet.
             </li>
             <li>
@@ -243,7 +250,7 @@ function AnalysisRow({ row }: { row: Row }) {
         {row.published === null ? "none printed" : num(row.published, ESTIMATE_PLACES)}
       </td>
       <td>
-        <VerdictText verdict={row.publishedCheck} none="Not available" />
+        <VerdictText verdict={row.publishedCheck} none="Not available" detail={publishedDetail(row)} />
       </td>
       <td>
         <VerdictText
@@ -256,6 +263,71 @@ function AnalysisRow({ row }: { row: Row }) {
         <VerdictText verdict={row.rCode} none="Not checked" />
       </td>
     </tr>
+  );
+}
+
+/** "2 data sets", or "other data" when the only published values are on another example (listed below the table). */
+function publishedDetail(row: Row): string | undefined {
+  if (row.publishedSets > 1) return `${String(row.publishedSets)} data sets`;
+  if (row.publishedElsewhere) return "other data";
+  return undefined;
+}
+
+/** A published value as the file gives it (its source rounds it), with a true minus sign. */
+const asPrinted = (v: number) => num(v, (String(v).split(".")[1] ?? "").length);
+
+const levelText = (level: number | null | undefined) => (level == null ? "not recorded" : `${String(level)}%`);
+
+/** The published-value checks on the other examples (#185): our estimate against the printed one, on that data. */
+function Elsewhere({ rows: found }: { rows: ElsewhereRow[] }) {
+  return (
+    <>
+      <h3 id="pf-elsewhere">Published values on other data</h3>
+      <p className="muted pf-scale">
+        Where metafor&apos;s pages print nothing for the BCG trials, or to check a method on the data its authors
+        used, our result is compared with another published example. Each runs at the confidence level its source
+        prints.
+      </p>
+      <div className="table-wrap">
+        <table className="wb-table pf-table" aria-labelledby="pf-elsewhere">
+          <thead>
+            <tr>
+              <th scope="col">Analysis</th>
+              <th scope="col">Data</th>
+              <th scope="col" className="num">
+                Level
+              </th>
+              <th scope="col" className="num">
+                Our estimate
+              </th>
+              <th scope="col" className="num">
+                Published
+              </th>
+              <th scope="col">Published values</th>
+            </tr>
+          </thead>
+          <tbody>
+            {found.map((r) => (
+              <tr key={r.check.test}>
+                <th scope="row" className="pf-name">
+                  {pathwayShort(r.pathway)}
+                  <span className="th-label">{methodLine(r.pathway)}</span>
+                </th>
+                <td>{r.check.dataset_label}</td>
+                <td className="num">{levelText(r.check.level)}</td>
+                <td className="num">{value(r.ours)}</td>
+                <td className={r.published === null ? "num muted" : "num"}>
+                  {r.published === null ? "none printed" : asPrinted(r.published)}
+                </td>
+                <td>
+                  <VerdictText verdict={r.verdict} none="Not available" />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
   );
 }
 
@@ -295,6 +367,7 @@ function Failure({ pathway, check }: { pathway: PathwayRef; check: ProofCheck })
       <strong className="pf-fail">
         {pathwayShort(pathway)} ({nodeLabel(map, "method", pathway.method)}): {KIND_NAME[check.kind]}, on the{" "}
         {check.dataset_label}
+        {check.level != null ? `, at ${String(check.level)}%` : ""}
       </strong>
       <span>: {why}.</span>
       {off.length > 0 && (

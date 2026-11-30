@@ -1,11 +1,11 @@
 {
  "version": 1,
  "run": {
-  "date": "2026-11-30T16:20:44+00:00",
+  "date": "2026-11-30T17:54:24+00:00",
   "python": "3.14.7",
   "r": "4.5.3",
   "metafor": "5.0.1",
-  "commit": "b15eaddbca549145deb0328fd5a76684548488da",
+  "commit": "9a360e8eb6fc50e5b849dec61a1080b99083a201",
   "uncommitted_changes": false
  },
  "passed": 12,
@@ -30,6 +30,7 @@
      "dataset_label": "BCG vaccine trials",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -154,6 +155,7 @@
      "dataset_label": "BCG vaccine trials",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -218,6 +220,7 @@
      "dataset_label": "BCG vaccine trials plus one study with no events in either group",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -296,6 +299,7 @@
      "dataset_label": "BCG vaccine trials",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -420,6 +424,7 @@
      "dataset_label": "BCG vaccine trials",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -484,6 +489,7 @@
      "dataset_label": "BCG vaccine trials plus one study with no events in either group",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -562,6 +568,7 @@
      "dataset_label": "BCG vaccine trials",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -686,6 +693,7 @@
      "dataset_label": "BCG vaccine trials",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -750,6 +758,7 @@
      "dataset_label": "BCG vaccine trials plus one study with no events in either group",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -828,6 +837,7 @@
      "dataset_label": "BCG vaccine trials",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -952,6 +962,7 @@
      "dataset_label": "BCG vaccine trials",
      "outcome": "passed",
      "tolerance": "within half a unit in the last printed place",
+     "level": 95.0,
      "values": [
       {
        "quantity": "summary.estimate",
@@ -1010,6 +1021,7 @@
      "dataset_label": "BCG vaccine trials",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -1074,6 +1086,7 @@
      "dataset_label": "BCG vaccine trials plus one study with no events in either group",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -1152,6 +1165,7 @@
      "dataset_label": "BCG vaccine trials",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -1246,6 +1260,7 @@
      "dataset_label": "BCG vaccine trials",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -1310,6 +1325,7 @@
      "dataset_label": "BCG vaccine trials plus one study with no events in either group",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -1388,6 +1404,7 @@
      "dataset_label": "BCG vaccine trials",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -1482,6 +1499,7 @@
      "dataset_label": "BCG vaccine trials",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -1546,6 +1564,7 @@
      "dataset_label": "BCG vaccine trials plus one study with no events in either group",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -1624,6 +1643,7 @@
      "dataset_label": "BCG vaccine trials",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -1718,6 +1738,7 @@
      "dataset_label": "BCG vaccine trials",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -1782,6 +1803,7 @@
      "dataset_label": "BCG vaccine trials plus one study with no events in either group",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -1860,6 +1882,7 @@
      "dataset_label": "BCG vaccine trials",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -1954,6 +1977,7 @@
      "dataset_label": "BCG vaccine trials",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -2018,6 +2042,7 @@
      "dataset_label": "BCG vaccine trials plus one study with no events in either group",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -2096,6 +2121,7 @@
      "dataset_label": "BCG vaccine trials",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -2220,6 +2246,7 @@
      "dataset_label": "BCG vaccine trials",
      "outcome": "passed",
      "tolerance": "within half a unit in the last printed place",
+     "level": 95.0,
      "values": [
       {
        "quantity": "summary.estimate",
@@ -2290,6 +2317,7 @@
      "dataset_label": "BCG vaccine trials",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -2354,6 +2382,7 @@
      "dataset_label": "BCG vaccine trials plus one study with no events in either group",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -2432,6 +2461,7 @@
      "dataset_label": "BCG vaccine trials",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -2556,6 +2586,7 @@
      "dataset_label": "BCG vaccine trials",
      "outcome": "passed",
      "tolerance": "within half a unit in the last printed place",
+     "level": 95.0,
      "values": [
       {
        "quantity": "summary.estimate",
@@ -2620,12 +2651,96 @@
      ]
     },
     {
+     "test": "backend/tests/test_validation.py::test_mantel_haenszel_reproduces_rothman_table_15_1[RR]",
+     "kind": "published",
+     "dataset": "rothman2008",
+     "dataset_label": "tolbutamide trial by age (Rothman et al. 2008, Table 15-1)",
+     "outcome": "passed",
+     "tolerance": "within half a unit in the last printed place",
+     "level": 90.0,
+     "values": [
+      {
+       "quantity": "summary.estimate",
+       "ours": 0.28183148420493526,
+       "compared": 0.28,
+       "passed": true
+      },
+      {
+       "quantity": "summary.se",
+       "ours": 0.2589816280152178,
+       "compared": 0.26,
+       "passed": true
+      },
+      {
+       "quantity": "summary.zval",
+       "ours": 1.0882296414801085,
+       "compared": 1.09,
+       "passed": true
+      },
+      {
+       "quantity": "summary.pval",
+       "ours": 0.2764937422134351,
+       "compared": 0.28,
+       "passed": true
+      },
+      {
+       "quantity": "summary.ci_lower",
+       "ours": -0.14415538594969285,
+       "compared": -0.14,
+       "passed": true
+      },
+      {
+       "quantity": "summary.ci_upper",
+       "ours": 0.7078183543595633,
+       "compared": 0.71,
+       "passed": true
+      },
+      {
+       "quantity": "summary.q",
+       "ours": 0.4472173778366715,
+       "compared": 0.45,
+       "passed": true
+      },
+      {
+       "quantity": "summary.q_pval",
+       "ours": 0.5036593478572398,
+       "compared": 0.5,
+       "passed": true
+      },
+      {
+       "quantity": "summary.i2",
+       "ours": 0.0,
+       "compared": 0.0,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.estimate",
+       "ours": 1.3255553241551052,
+       "compared": 1.33,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.ci_lower",
+       "ours": 0.8657532117219444,
+       "compared": 0.87,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.ci_upper",
+       "ours": 2.0295586474362124,
+       "compared": 2.03,
+       "passed": true
+      }
+     ]
+    },
+    {
      "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_by_hand[Common effect-MH-RR-bcg]",
      "kind": "by_hand",
      "dataset": "bcg",
      "dataset_label": "BCG vaccine trials",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -2690,6 +2805,7 @@
      "dataset_label": "BCG vaccine trials plus one study with no events in either group",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -2768,6 +2884,7 @@
      "dataset_label": "BCG vaccine trials",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -2856,12 +2973,78 @@
      ]
     },
     {
+     "test": "backend/tests/test_validation.py::test_mantel_haenszel_reproduces_rothman_table_15_1[RD]",
+     "kind": "published",
+     "dataset": "rothman2008",
+     "dataset_label": "tolbutamide trial by age (Rothman et al. 2008, Table 15-1)",
+     "outcome": "passed",
+     "tolerance": "within half a unit in the last printed place",
+     "level": 90.0,
+     "values": [
+      {
+       "quantity": "summary.estimate",
+       "ours": 0.03490026933691816,
+       "compared": 0.035,
+       "passed": true
+      },
+      {
+       "quantity": "summary.se",
+       "ours": 0.031902685887271846,
+       "compared": 0.032,
+       "passed": true
+      },
+      {
+       "quantity": "summary.zval",
+       "ours": 1.093960222040184,
+       "compared": 1.094,
+       "passed": true
+      },
+      {
+       "quantity": "summary.pval",
+       "ours": 0.273972424472493,
+       "compared": 0.274,
+       "passed": true
+      },
+      {
+       "quantity": "summary.ci_lower",
+       "ours": -0.017574979254254497,
+       "compared": -0.018,
+       "passed": true
+      },
+      {
+       "quantity": "summary.ci_upper",
+       "ours": 0.08737551792809081,
+       "compared": 0.087,
+       "passed": true
+      },
+      {
+       "quantity": "summary.q",
+       "ours": 0.0017235339944441028,
+       "compared": 0.002,
+       "passed": true
+      },
+      {
+       "quantity": "summary.q_pval",
+       "ours": 0.9668849626569864,
+       "compared": 0.967,
+       "passed": true
+      },
+      {
+       "quantity": "summary.i2",
+       "ours": 0.0,
+       "compared": 0.0,
+       "passed": true
+      }
+     ]
+    },
+    {
      "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_by_hand[Common effect-MH-RD-bcg]",
      "kind": "by_hand",
      "dataset": "bcg",
      "dataset_label": "BCG vaccine trials",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -2926,6 +3109,7 @@
      "dataset_label": "BCG vaccine trials plus one study with no events in either group",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -3004,6 +3188,7 @@
      "dataset_label": "BCG vaccine trials",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -3128,6 +3313,7 @@
      "dataset_label": "BCG vaccine trials",
      "outcome": "passed",
      "tolerance": "within half a unit in the last printed place",
+     "level": 95.0,
      "values": [
       {
        "quantity": "summary.estimate",
@@ -3192,12 +3378,96 @@
      ]
     },
     {
+     "test": "backend/tests/test_validation.py::test_peto_reproduces_yusuf_table_6",
+     "kind": "published",
+     "dataset": "yusuf1985",
+     "dataset_label": "beta-blocker trials (Yusuf et al. 1985, table 6)",
+     "outcome": "passed",
+     "tolerance": "within half a unit in the last printed place",
+     "level": 95.0,
+     "values": [
+      {
+       "quantity": "summary.estimate",
+       "ours": -0.06916763223649615,
+       "compared": -0.0692,
+       "passed": true
+      },
+      {
+       "quantity": "summary.se",
+       "ours": 0.11938080585426815,
+       "compared": 0.1194,
+       "passed": true
+      },
+      {
+       "quantity": "summary.zval",
+       "ours": -0.5793865415930533,
+       "compared": -0.5794,
+       "passed": true
+      },
+      {
+       "quantity": "summary.pval",
+       "ours": 0.5623283831192636,
+       "compared": 0.5623,
+       "passed": true
+      },
+      {
+       "quantity": "summary.ci_lower",
+       "ours": -0.30314971215623016,
+       "compared": -0.3031,
+       "passed": true
+      },
+      {
+       "quantity": "summary.ci_upper",
+       "ours": 0.16481444768323783,
+       "compared": 0.1648,
+       "passed": true
+      },
+      {
+       "quantity": "summary.q",
+       "ours": 10.827484679374248,
+       "compared": 10.8275,
+       "passed": true
+      },
+      {
+       "quantity": "summary.q_pval",
+       "ours": 0.8653902592907434,
+       "compared": 0.8654,
+       "passed": true
+      },
+      {
+       "quantity": "summary.i2",
+       "ours": 0.0,
+       "compared": 0.0,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.estimate",
+       "ours": 0.9331702375522105,
+       "compared": 0.9332,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.ci_lower",
+       "ours": 0.7384885273841425,
+       "compared": 0.7385,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.ci_upper",
+       "ours": 1.179174299887638,
+       "compared": 1.1792,
+       "passed": true
+      }
+     ]
+    },
+    {
      "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_by_hand[Common effect-PETO-PETO-bcg]",
      "kind": "by_hand",
      "dataset": "bcg",
      "dataset_label": "BCG vaccine trials",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
@@ -3262,6 +3532,7 @@
      "dataset_label": "BCG vaccine trials plus one study with no events in either group",
      "outcome": "passed",
      "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
      "values": [
       {
        "quantity": "estimate",
