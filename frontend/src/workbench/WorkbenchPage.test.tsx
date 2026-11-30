@@ -183,6 +183,22 @@ describe("the Workbench", PAGE, () => {
     expect(screen.getByRole("spinbutton", { name: /Confidence level/ })).toHaveValue(95);
   });
 
+  it("starts at the level the address names, which the reader can still change (#187)", async () => {
+    serve(healthy());
+    renderAt(`${workbenchHref({ ...RR_RANDOM, model: "Common effect", method: "MH" })}&level=90`);
+    expect(await screen.findByText("Level: 90%")).toBeInTheDocument();
+    const level = screen.getByRole("spinbutton", { name: /Confidence level/ });
+    expect(level).toHaveValue(90);
+    fireEvent.change(level, { target: { value: "95" } });
+    expect(screen.getByText("Level: 95%")).toBeInTheDocument();
+  });
+
+  it.each(["abc", "0", "100", ""])("starts at 95%% when the address's level is %j, which /run would refuse (#187)", async (text) => {
+    serve(healthy());
+    renderAt(`${workbenchHref({ ...RR_RANDOM, model: "Common effect", method: "MH" })}&level=${text}`);
+    expect(await screen.findByText("Level: 95%")).toBeInTheDocument();
+  });
+
   it("loads the example into step 2, ready to run", async () => {
     serve(healthy());
     renderAt(workbenchHref(RR_RANDOM));

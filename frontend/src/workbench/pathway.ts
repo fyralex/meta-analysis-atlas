@@ -4,7 +4,7 @@
 import { pathwayQuery } from "../api/client";
 import { nodeLabel, TIERS } from "../atlas/filter";
 import { map } from "../map";
-import type { PathwayRef } from "../types/api";
+import type { Example, PathwayRef } from "../types/api";
 import type { Pathway } from "../types/map";
 
 export { TIERS };
@@ -33,6 +33,16 @@ export const RUNNABLE: readonly Pathway[] = map.pathways.filter((p) => p.status 
 /** The Workbench's address for a pathway. */
 export function workbenchHref(p: PathwayRef): string {
   return `/workbench?${pathwayQuery(refOf(p))}`;
+}
+
+/** The published values for a pathway the example runs with, if its source prints any. */
+export const publishedFor = (example: Example, p: PathwayRef) =>
+  example.published.find((pub) => pub.pathway.model === p.model && pub.pathway.method === p.method && pub.pathway.metric === p.metric);
+
+/** The Workbench's address for an example: at the level its published values use, if they state one (#187). */
+export function openHref(example: Example, p: PathwayRef): string {
+  const level = publishedFor(example, p)?.level;
+  return `${workbenchHref(p)}&example=${encodeURIComponent(example.id)}${level === undefined ? "" : `&level=${String(level)}`}`;
 }
 
 /** The Atlas's address with a pathway's seven choices made. */

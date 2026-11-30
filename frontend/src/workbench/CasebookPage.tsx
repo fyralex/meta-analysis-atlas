@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { api, ApiError } from "../api/client";
 import type { Example, PathwayRef } from "../types/api";
-import { pathwayTitle, RUNNABLE, TIERS, workbenchHref } from "./pathway";
+import { openHref, pathwayTitle, publishedFor, RUNNABLE, TIERS } from "./pathway";
 import { NeedsServer } from "./WorkbenchPage";
 
 type State =
@@ -85,10 +85,7 @@ const same = (a: PathwayRef, b: PathwayRef) => TIERS.every((t) => a[t] === b[t])
 
 /** The pathway to offer first: the first with published values, else the first it runs with. */
 function firstChoice(example: Example): number {
-  const i = example.runs_with.findIndex((p) =>
-    example.published.some((pub) => pub.pathway.model === p.model && pub.pathway.method === p.method && pub.pathway.metric === p.metric),
-  );
-  return Math.max(i, 0);
+  return Math.max(example.runs_with.findIndex((p) => publishedFor(example, p) !== undefined), 0);
 }
 
 function ExampleCard({ example }: { example: Example }) {
@@ -146,7 +143,7 @@ function ExampleCard({ example }: { example: Example }) {
               ))}
             </select>
           </label>
-          <Link className="button button-primary" to={`${workbenchHref(pathway)}&example=${encodeURIComponent(example.id)}`}>
+          <Link className="button button-primary" to={openHref(example, pathway)}>
             Open in Workbench
           </Link>
           <Link to="/workbench/proof">See its checks in Proof</Link>
