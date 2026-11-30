@@ -259,7 +259,7 @@ Everything is generated from the map. Nothing is written by hand twice.
 | **Workbench** | Upload a CSV, check it against the pathway's data format, run it, and get estimates, heterogeneity, forest and funnel plots, and the exact R code | v0.2 |
 | **Casebook** | Published example datasets, loadable into Workbench in one click; the same datasets are the validation tests | v0.2 |
 | **Proof** | Every pathway with its test, the published value, our value, the tolerance and whether the check passes | v0.2 |
-| **Map history** | How the map changed between releases, each change linked to its issue and PR | v0.2 |
+| **Map history** | How the map changed between releases, each change linked to its issue and PR. A tab under the Atlas ("How the map changed"), read from `map-history.json`, which `scripts/map_history.py` writes from git history | v0.2 |
 | **Advisor** | Optional, uses an LLM. See "Methods advisor" | v0.4 |
 
 "Why not?" uses the same rules and wording everywhere, including the
@@ -442,7 +442,8 @@ and the advisor scenarios run the same way.
 At a `v*` tag, once every check has passed, CI attaches `proof.json` to the
 GitHub release (creating the release from the tag's message if needed) and
 then calls `pages.yml`, which deploys the frontend to GitHub Pages with that
-`proof.json`. Started by hand, `pages.yml` uses the latest release's.
+`proof.json`, and with `map-history.json` from `scripts/map_history.py`. Started by hand,
+`pages.yml` uses the latest release's `proof.json`.
 
 ## Commands
 

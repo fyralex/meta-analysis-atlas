@@ -1,6 +1,7 @@
 import { NavLink, Route, Routes, useLocation } from "react-router";
 import { APPS } from "./apps";
 import { AtlasPage } from "./atlas/AtlasPage";
+import { HistoryPage } from "./atlas/HistoryPage";
 import { CardsPage } from "./cards/CardsPage";
 import { PathfinderPage } from "./pathfinder/PathfinderPage";
 import { HomePage } from "./pages/HomePage";
@@ -41,6 +42,7 @@ export function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/atlas" element={<AtlasPage />} />
+          <Route path="/atlas/history" element={<HistoryPage />} />
           <Route path="/cards" element={<CardsPage />} />
           <Route path="/pathfinder" element={<PathfinderPage />} />
           <Route path="/workbench" element={<WorkbenchLayout />}>

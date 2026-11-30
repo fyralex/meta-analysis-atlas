@@ -16,6 +16,7 @@ import {
 } from "./filter";
 import { byFamily } from "./families";
 import { AboutCard } from "./AboutCard";
+import { AtlasNav } from "./AtlasNav";
 import { AtlasPanel } from "./AtlasPanel";
 import { LIST_LIMIT, TIER_NAMES } from "./names";
 import { TierLayer } from "./TierLayer";
@@ -104,6 +105,7 @@ export function AtlasPage() {
   return (
     <section className="page atlas">
       <h1>Atlas</h1>
+      <AtlasNav />
       <p className="lead">
         Every pathway in the map, one layer per step. Click a dot to keep only the pathways through it, and again to
         undo; a grey dot doesn&apos;t fit your choices: click it to see why.
