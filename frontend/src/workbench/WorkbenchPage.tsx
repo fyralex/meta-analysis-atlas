@@ -45,18 +45,6 @@ export function WorkbenchLayout() {
   );
 }
 
-/** Proof until its issue is built. */
-export function NotYet({ what, issue }: { what: string; issue: number }) {
-  return (
-    <div className="panel">
-      <p>{what}</p>
-      <p className="muted">
-        Not built yet: <a href={`${REPO}/issues/${String(issue)}`}>issue #{issue}</a>.
-      </p>
-    </div>
-  );
-}
-
 /** Run an analysis: which pathway the address names decides what the page offers. */
 export function RunPage() {
   const [params] = useSearchParams();

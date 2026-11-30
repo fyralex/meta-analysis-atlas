@@ -1,0 +1,3325 @@
+{
+ "version": 1,
+ "run": {
+  "date": "2026-11-30T16:20:44+00:00",
+  "python": "3.14.7",
+  "r": "4.5.3",
+  "metafor": "5.0.1",
+  "commit": "b15eaddbca549145deb0328fd5a76684548488da",
+  "uncommitted_changes": false
+ },
+ "passed": 12,
+ "total": 12,
+ "pathways": [
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Arm-level summary data",
+    "outcome": "Binary",
+    "model": "Common effect",
+    "method": "IV",
+    "metric": "OR"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_directly[Common effect-IV-OR]",
+     "kind": "r_code",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.4361390761364095,
+       "compared": -0.43613907613641,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.04226545699299601,
+       "compared": 0.042265456992996,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.5189778496328082,
+       "compared": -0.518977849632808,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.3533003026400108,
+       "compared": -0.353300302640011,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -10.319043189540904,
+       "compared": -10.3190431895409,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 5.779623023478876e-25,
+       "compared": 5.77962302347888e-25,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.64547774458558,
+       "compared": 92.6454777445856,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 13.597076265066654,
+       "compared": 13.5970762650667,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 163.16491518079985,
+       "compared": 163.1649151808,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 1.1887725911106852e-28,
+       "compared": 1.18877259111069e-28,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 12.0,
+       "compared": 12,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_estimate",
+       "ours": 0.6465278030935883,
+       "compared": 0.646527803093588,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_lower",
+       "ours": 0.5951285480474201,
+       "compared": 0.59512854804742,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_upper",
+       "ours": 0.7023662392678823,
+       "compared": 0.702366239267882,
+       "passed": true
+      },
+      {
+       "quantity": "pi_lower",
+       "ours": null,
+       "compared": null,
+       "passed": true
+      },
+      {
+       "quantity": "pi_upper",
+       "ours": null,
+       "compared": null,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.4361390761364095,
+       "compared": -0.43613907613641,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_by_hand[Common effect-IV-OR-bcg]",
+     "kind": "by_hand",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.4361390761364095,
+       "compared": -0.43613907613641,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.04226545699299601,
+       "compared": 0.042265456992996,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.5189778496328082,
+       "compared": -0.518977849632808,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.3533003026400108,
+       "compared": -0.353300302640011,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -10.319043189540904,
+       "compared": -10.3190431895409,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.64547774458558,
+       "compared": 92.6454777445856,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 163.16491518079985,
+       "compared": 163.1649151808,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_by_hand[Common effect-IV-OR-double zero]",
+     "kind": "by_hand",
+     "dataset": "double zero",
+     "dataset_label": "BCG vaccine trials plus one study with no events in either group",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.4361390761364095,
+       "compared": -0.43613907613641,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.04226545699299601,
+       "compared": 0.042265456992996,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.5189778496328082,
+       "compared": -0.518977849632808,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.3533003026400108,
+       "compared": -0.353300302640011,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -10.319043189540904,
+       "compared": -10.3190431895409,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.64547774458558,
+       "compared": 92.6454777445856,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 163.16491518079985,
+       "compared": 163.1649151808,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Arm-level summary data",
+    "outcome": "Binary",
+    "model": "Random effects",
+    "method": "IV",
+    "metric": "OR"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_directly[Random effects-IV-OR]",
+     "kind": "r_code",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.7451777718370632,
+       "compared": -0.745177771837063,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.1860279154149788,
+       "compared": 0.186027915414979,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -1.109785786169485,
+       "compared": -1.10978578616949,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.38056975750464134,
+       "compared": -0.380569757504641,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -4.0057309150337455,
+       "compared": -4.00573091503375,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 6.182600078620036e-05,
+       "compared": 6.18260007862004e-05,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.3377720450772514,
+       "compared": 0.337772045077251,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.07269155181164,
+       "compared": 92.0726915518116,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 12.61462205660146,
+       "compared": 12.6146220566015,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 163.16491518079985,
+       "compared": 163.1649151808,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 1.1887725911106852e-28,
+       "compared": 1.18877259111069e-28,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 12.0,
+       "compared": 12,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_estimate",
+       "ours": 0.4746499130523234,
+       "compared": 0.474649913052323,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_lower",
+       "ours": 0.3296295647244906,
+       "compared": 0.329629564724491,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_upper",
+       "ours": 0.6834718850200259,
+       "compared": 0.683471885020026,
+       "passed": true
+      },
+      {
+       "quantity": "pi_lower",
+       "ours": 0.14353117428950884,
+       "compared": 0.143531174289509,
+       "passed": true
+      },
+      {
+       "quantity": "pi_upper",
+       "ours": 1.5696418640465726,
+       "compared": 1.56964186404657,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.4361390761364095,
+       "compared": -0.43613907613641,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_by_hand[Random effects-IV-OR-bcg]",
+     "kind": "by_hand",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.7451777718370632,
+       "compared": -0.745177771837063,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.1860279154149788,
+       "compared": 0.186027915414979,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -1.109785786169485,
+       "compared": -1.10978578616949,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.38056975750464134,
+       "compared": -0.380569757504641,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -4.0057309150337455,
+       "compared": -4.00573091503375,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.3377720450772514,
+       "compared": 0.337772045077251,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.07269155181164,
+       "compared": 92.0726915518116,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 163.16491518079985,
+       "compared": 163.1649151808,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_by_hand[Random effects-IV-OR-double zero]",
+     "kind": "by_hand",
+     "dataset": "double zero",
+     "dataset_label": "BCG vaccine trials plus one study with no events in either group",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.7451777718370632,
+       "compared": -0.745177771837063,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.1860279154149788,
+       "compared": 0.186027915414979,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -1.109785786169485,
+       "compared": -1.10978578616949,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.38056975750464134,
+       "compared": -0.380569757504641,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -4.0057309150337455,
+       "compared": -4.00573091503375,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.3377720450772514,
+       "compared": 0.337772045077251,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.07269155181164,
+       "compared": 92.0726915518116,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 163.16491518079985,
+       "compared": 163.1649151808,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Arm-level summary data",
+    "outcome": "Binary",
+    "model": "Common effect",
+    "method": "IV",
+    "metric": "RR"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_directly[Common effect-IV-RR]",
+     "kind": "r_code",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.4302851636540909,
+       "compared": -0.430285163654091,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.04049875171086381,
+       "compared": 0.0404987517108638,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.5096612584262139,
+       "compared": -0.509661258426214,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.35090906888196793,
+       "compared": -0.350909068881968,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -10.624652501046512,
+       "compared": -10.6246525010465,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 2.2886293069732448e-26,
+       "compared": 2.28862930697324e-26,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.11734685456206,
+       "compared": 92.1173468545621,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 12.68608400686444,
+       "compared": 12.6860840068644,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 152.2330080823733,
+       "compared": 152.233008082373,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 1.9967645908459738e-26,
+       "compared": 1.99676459084597e-26,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 12.0,
+       "compared": 12,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_estimate",
+       "ours": 0.6503236196194819,
+       "compared": 0.650323619619482,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_lower",
+       "ours": 0.6006990260857639,
+       "compared": 0.600699026085764,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_upper",
+       "ours": 0.7040477707959573,
+       "compared": 0.704047770795957,
+       "passed": true
+      },
+      {
+       "quantity": "pi_lower",
+       "ours": null,
+       "compared": null,
+       "passed": true
+      },
+      {
+       "quantity": "pi_upper",
+       "ours": null,
+       "compared": null,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.4302851636540909,
+       "compared": -0.430285163654091,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_by_hand[Common effect-IV-RR-bcg]",
+     "kind": "by_hand",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.4302851636540909,
+       "compared": -0.430285163654091,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.04049875171086381,
+       "compared": 0.0404987517108638,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.5096612584262139,
+       "compared": -0.509661258426214,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.35090906888196793,
+       "compared": -0.350909068881968,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -10.624652501046512,
+       "compared": -10.6246525010465,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.11734685456206,
+       "compared": 92.1173468545621,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 152.2330080823733,
+       "compared": 152.233008082373,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_by_hand[Common effect-IV-RR-double zero]",
+     "kind": "by_hand",
+     "dataset": "double zero",
+     "dataset_label": "BCG vaccine trials plus one study with no events in either group",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.4302851636540909,
+       "compared": -0.430285163654091,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.04049875171086381,
+       "compared": 0.0404987517108638,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.5096612584262139,
+       "compared": -0.509661258426214,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.35090906888196793,
+       "compared": -0.350909068881968,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -10.624652501046512,
+       "compared": -10.6246525010465,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.11734685456206,
+       "compared": 92.1173468545621,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 152.2330080823733,
+       "compared": 152.233008082373,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Arm-level summary data",
+    "outcome": "Binary",
+    "model": "Random effects",
+    "method": "IV",
+    "metric": "RR"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_directly[Random effects-IV-RR]",
+     "kind": "r_code",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.7145323483651015,
+       "compared": -0.714532348365101,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.17978153178036146,
+       "compared": 0.179781531780361,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -1.066897675740053,
+       "compared": -1.06689767574005,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.3621670209901499,
+       "compared": -0.36216702099015,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -3.974447994124577,
+       "compared": -3.97444799412458,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 7.054267348520553e-05,
+       "compared": 7.05426734852055e-05,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.3132433259808949,
+       "compared": 0.313243325980895,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.22138607496555,
+       "compared": 92.2213860749656,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 12.85576080311214,
+       "compared": 12.8557608031121,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 152.2330080823733,
+       "compared": 152.233008082373,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 1.9967645908459738e-26,
+       "compared": 1.99676459084597e-26,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 12.0,
+       "compared": 12,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_estimate",
+       "ours": 0.489420936788213,
+       "compared": 0.489420936788213,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_lower",
+       "ours": 0.3440742934002156,
+       "compared": 0.344074293400216,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_upper",
+       "ours": 0.6961660837824798,
+       "compared": 0.69616608378248,
+       "passed": true
+      },
+      {
+       "quantity": "pi_lower",
+       "ours": 0.15463429349882568,
+       "compared": 0.154634293498826,
+       "passed": true
+      },
+      {
+       "quantity": "pi_upper",
+       "ours": 1.5490280192502777,
+       "compared": 1.54902801925028,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.4302851636540909,
+       "compared": -0.430285163654091,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_random_effects_risk_ratio_reproduces_the_rma_uni_reference_page",
+     "kind": "published",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "within half a unit in the last printed place",
+     "values": [
+      {
+       "quantity": "summary.estimate",
+       "ours": -0.7145323483651015,
+       "compared": -0.7145,
+       "passed": true
+      },
+      {
+       "quantity": "summary.se",
+       "ours": 0.17978153178036146,
+       "compared": 0.1798,
+       "passed": true
+      },
+      {
+       "quantity": "summary.zval",
+       "ours": -3.974447994124577,
+       "compared": -3.9744,
+       "passed": true
+      },
+      {
+       "quantity": "summary.ci_lower",
+       "ours": -1.066897675740053,
+       "compared": -1.0669,
+       "passed": true
+      },
+      {
+       "quantity": "summary.ci_upper",
+       "ours": -0.3621670209901499,
+       "compared": -0.3622,
+       "passed": true
+      },
+      {
+       "quantity": "summary.tau2",
+       "ours": 0.3132433259808949,
+       "compared": 0.3132,
+       "passed": true
+      },
+      {
+       "quantity": "summary.i2",
+       "ours": 92.22138607496555,
+       "compared": 92.22,
+       "passed": true
+      },
+      {
+       "quantity": "summary.q",
+       "ours": 152.2330080823733,
+       "compared": 152.233,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_by_hand[Random effects-IV-RR-bcg]",
+     "kind": "by_hand",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.7145323483651015,
+       "compared": -0.714532348365101,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.17978153178036146,
+       "compared": 0.179781531780361,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -1.066897675740053,
+       "compared": -1.06689767574005,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.3621670209901499,
+       "compared": -0.36216702099015,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -3.974447994124577,
+       "compared": -3.97444799412458,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.3132433259808949,
+       "compared": 0.313243325980895,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.22138607496555,
+       "compared": 92.2213860749656,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 152.2330080823733,
+       "compared": 152.233008082373,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_by_hand[Random effects-IV-RR-double zero]",
+     "kind": "by_hand",
+     "dataset": "double zero",
+     "dataset_label": "BCG vaccine trials plus one study with no events in either group",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.7145323483651015,
+       "compared": -0.714532348365101,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.17978153178036146,
+       "compared": 0.179781531780361,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -1.066897675740053,
+       "compared": -1.06689767574005,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.3621670209901499,
+       "compared": -0.36216702099015,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -3.974447994124577,
+       "compared": -3.97444799412458,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.3132433259808949,
+       "compared": 0.313243325980895,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.22138607496555,
+       "compared": 92.2213860749656,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 152.2330080823733,
+       "compared": 152.233008082373,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Arm-level summary data",
+    "outcome": "Binary",
+    "model": "Common effect",
+    "method": "IV",
+    "metric": "RD"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_directly[Common effect-IV-RD]",
+     "kind": "r_code",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.0009142634684562598,
+       "compared": -0.00091426346845626,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.00022603392965608301,
+       "compared": 0.000226033929656083,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.0013572818298662425,
+       "compared": -0.00135728182986624,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.0004712451070462771,
+       "compared": -0.000471245107046277,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -4.0448063255252755,
+       "compared": -4.04480632552528,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 5.2366396820699394e-05,
+       "compared": 5.23663968206994e-05,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 95.6596235198583,
+       "compared": 95.6596235198583,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 23.0394760587071,
+       "compared": 23.0394760587071,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 276.4737127044852,
+       "compared": 276.473712704485,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 4.020805972213783e-52,
+       "compared": 4.02080597221378e-52,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 12.0,
+       "compared": 12,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.0009142634684562598,
+       "compared": -0.00091426346845626,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_by_hand[Common effect-IV-RD-bcg]",
+     "kind": "by_hand",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.0009142634684562598,
+       "compared": -0.00091426346845626,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.00022603392965608301,
+       "compared": 0.000226033929656083,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.0013572818298662425,
+       "compared": -0.00135728182986624,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.0004712451070462771,
+       "compared": -0.000471245107046277,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -4.0448063255252755,
+       "compared": -4.04480632552528,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 95.6596235198583,
+       "compared": 95.6596235198583,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 276.4737127044852,
+       "compared": 276.473712704485,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_by_hand[Common effect-IV-RD-double zero]",
+     "kind": "by_hand",
+     "dataset": "double zero",
+     "dataset_label": "BCG vaccine trials plus one study with no events in either group",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.0009141285805317837,
+       "compared": -0.000914128580531784,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.00022602363927966295,
+       "compared": 0.000226023639279663,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.0013571267731745957,
+       "compared": -0.0013571267731746,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.0004711303878889717,
+       "compared": -0.000471130387888972,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -4.044393690169358,
+       "compared": -4.04439369016936,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 95.29799199960384,
+       "compared": 95.2979919996038,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 276.47762400456725,
+       "compared": 276.477624004567,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 14.0,
+       "compared": 14,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Arm-level summary data",
+    "outcome": "Binary",
+    "model": "Random effects",
+    "method": "IV",
+    "metric": "RD"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_directly[Random effects-IV-RD]",
+     "kind": "r_code",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.025173500036728885,
+       "compared": -0.0251735000367289,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.010828608322658143,
+       "compared": 0.0108286083226581,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.04639718235182953,
+       "compared": -0.0463971823518295,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.003949817721628241,
+       "compared": -0.00394981772162824,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -2.324721634270861,
+       "compared": -2.32472163427086,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 0.020086849690230155,
+       "compared": 0.0200868496902302,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0014215404393732678,
+       "compared": 0.00142154043937327,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 99.94023763252349,
+       "compared": 99.9402376325235,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 1673.2938172056645,
+       "compared": 1673.29381720566,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 276.4737127044852,
+       "compared": 276.473712704485,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 4.020805972213783e-52,
+       "compared": 4.02080597221378e-52,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 12.0,
+       "compared": 12,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.0009142634684562598,
+       "compared": -0.00091426346845626,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_by_hand[Random effects-IV-RD-bcg]",
+     "kind": "by_hand",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.025173500036728885,
+       "compared": -0.0251735000367289,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.010828608322658143,
+       "compared": 0.0108286083226581,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.04639718235182953,
+       "compared": -0.0463971823518295,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.003949817721628241,
+       "compared": -0.00394981772162824,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -2.324721634270861,
+       "compared": -2.32472163427086,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0014215404393732678,
+       "compared": 0.00142154043937327,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 99.94023763252349,
+       "compared": 99.9402376325235,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 276.4737127044852,
+       "compared": 276.473712704485,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_by_hand[Random effects-IV-RD-double zero]",
+     "kind": "by_hand",
+     "dataset": "double zero",
+     "dataset_label": "BCG vaccine trials plus one study with no events in either group",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.023634905156420537,
+       "compared": -0.0236349051564205,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.010250314200078636,
+       "compared": 0.0102503142000786,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.043725151818794154,
+       "compared": -0.0437251518187942,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.0035446584940469206,
+       "compared": -0.00354465849404692,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -2.305773725086322,
+       "compared": -2.30577372508632,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0013438582076386344,
+       "compared": 0.00134385820763863,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 99.93153198521071,
+       "compared": 99.9315319852107,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 276.47762400456725,
+       "compared": 276.477624004567,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 14.0,
+       "compared": 14,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Arm-level summary data",
+    "outcome": "Binary",
+    "model": "Common effect",
+    "method": "IV",
+    "metric": "AS"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_directly[Common effect-IV-AS]",
+     "kind": "r_code",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.011835827236152627,
+       "compared": -0.0118358272361526,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.001692434756294334,
+       "compared": 0.00169243475629433,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.015152938404673345,
+       "compared": -0.0151529384046733,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.00851871606763191,
+       "compared": -0.00851871606763191,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -6.993372827007955,
+       "compared": -6.99337282700796,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 2.6835511912108902e-12,
+       "compared": 2.68355119121089e-12,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 95.56617562430289,
+       "compared": 95.5661756243029,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 22.553892875893936,
+       "compared": 22.5538928758939,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 270.64671451072724,
+       "compared": 270.646714510727,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 6.66376852678502e-51,
+       "compared": 6.66376852678502e-51,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 12.0,
+       "compared": 12,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.011835827236152627,
+       "compared": -0.0118358272361526,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_by_hand[Common effect-IV-AS-bcg]",
+     "kind": "by_hand",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.011835827236152627,
+       "compared": -0.0118358272361526,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.001692434756294334,
+       "compared": 0.00169243475629433,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.015152938404673345,
+       "compared": -0.0151529384046733,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.00851871606763191,
+       "compared": -0.00851871606763191,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -6.993372827007955,
+       "compared": -6.99337282700796,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 95.56617562430289,
+       "compared": 95.5661756243029,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 270.64671451072724,
+       "compared": 270.646714510727,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_by_hand[Common effect-IV-AS-double zero]",
+     "kind": "by_hand",
+     "dataset": "double zero",
+     "dataset_label": "BCG vaccine trials plus one study with no events in either group",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.011833049596032128,
+       "compared": -0.0118330495960321,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.0016922361537621252,
+       "compared": 0.00169223615376213,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.015149771510742479,
+       "compared": -0.0151497715107425,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.008516327681321777,
+       "compared": -0.00851632768132178,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -6.9925521740717285,
+       "compared": -6.99255217407173,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 95.19689394986356,
+       "compared": 95.1968939498636,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 270.6581921011453,
+       "compared": 270.658192101145,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 14.0,
+       "compared": 14,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Arm-level summary data",
+    "outcome": "Binary",
+    "model": "Random effects",
+    "method": "IV",
+    "metric": "AS"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_directly[Random effects-IV-AS]",
+     "kind": "r_code",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.05799384524162316,
+       "compared": -0.0579938452416232,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.018168352798820803,
+       "compared": 0.0181683527988208,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.09360316238572942,
+       "compared": -0.0936031623857294,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.022384528097516898,
+       "compared": -0.0223845280975169,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -3.1920254898059435,
+       "compared": -3.19202548980594,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 0.001412788644426238,
+       "compared": 0.00141278864442624,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0037751526518805993,
+       "compared": 0.0037751526518806,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 98.68530185362702,
+       "compared": 98.685301853627,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 76.06308739073089,
+       "compared": 76.0630873907309,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 270.64671451072724,
+       "compared": 270.646714510727,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 6.66376852678502e-51,
+       "compared": 6.66376852678502e-51,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 12.0,
+       "compared": 12,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.011835827236152627,
+       "compared": -0.0118358272361526,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_by_hand[Random effects-IV-AS-bcg]",
+     "kind": "by_hand",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.05799384524162316,
+       "compared": -0.0579938452416232,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.018168352798820803,
+       "compared": 0.0181683527988208,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.09360316238572942,
+       "compared": -0.0936031623857294,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.022384528097516898,
+       "compared": -0.0223845280975169,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -3.1920254898059435,
+       "compared": -3.19202548980594,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0037751526518805993,
+       "compared": 0.0037751526518806,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 98.68530185362702,
+       "compared": 98.685301853627,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 270.64671451072724,
+       "compared": 270.646714510727,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_by_hand[Random effects-IV-AS-double zero]",
+     "kind": "by_hand",
+     "dataset": "double zero",
+     "dataset_label": "BCG vaccine trials plus one study with no events in either group",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.0567190014712023,
+       "compared": -0.0567190014712023,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.017784886561620025,
+       "compared": 0.01778488656162,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.09157673860110793,
+       "compared": -0.0915767386011079,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.021861264341296656,
+       "compared": -0.0218612643412967,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -3.189168582812471,
+       "compared": -3.18916858281247,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0036824931709522274,
+       "compared": 0.00368249317095223,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 98.5426753717283,
+       "compared": 98.5426753717283,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 270.6581921011453,
+       "compared": 270.658192101145,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 14.0,
+       "compared": 14,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Arm-level summary data",
+    "outcome": "Binary",
+    "model": "Common effect",
+    "method": "MH",
+    "metric": "OR"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_directly[Common effect-MH-OR]",
+     "kind": "r_code",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.4734109883885855,
+       "compared": -0.473410988388585,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.04100777840423144,
+       "compared": 0.0410077784042314,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.5537847571468785,
+       "compared": -0.553784757146878,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.3930372196302925,
+       "compared": -0.393037219630292,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -11.544419298260156,
+       "compared": -11.5444192982602,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 7.877167325444393e-31,
+       "compared": 7.87716732544439e-31,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.68036404481771,
+       "compared": 92.6803640448177,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 13.661881630766096,
+       "compared": 13.6618816307661,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 163.94257956919316,
+       "compared": 163.942579569193,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 8.249452551001629e-29,
+       "compared": 8.24945255100163e-29,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 12.0,
+       "compared": 12,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_estimate",
+       "ours": 0.6228740245735201,
+       "compared": 0.62287402457352,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_lower",
+       "ours": 0.5747703224801144,
+       "compared": 0.574770322480114,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_upper",
+       "ours": 0.6750036237332644,
+       "compared": 0.675003623733264,
+       "passed": true
+      },
+      {
+       "quantity": "pi_lower",
+       "ours": null,
+       "compared": null,
+       "passed": true
+      },
+      {
+       "quantity": "pi_upper",
+       "ours": null,
+       "compared": null,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.4734109883885855,
+       "compared": -0.473410988388585,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_mantel_haenszel_reproduces_the_rma_mh_reference_page[OR-published0]",
+     "kind": "published",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "within half a unit in the last printed place",
+     "values": [
+      {
+       "quantity": "summary.estimate",
+       "ours": -0.4734109883885855,
+       "compared": -0.4734,
+       "passed": true
+      },
+      {
+       "quantity": "summary.se",
+       "ours": 0.04100777840423144,
+       "compared": 0.041,
+       "passed": true
+      },
+      {
+       "quantity": "summary.zval",
+       "ours": -11.544419298260156,
+       "compared": -11.5444,
+       "passed": true
+      },
+      {
+       "quantity": "summary.ci_lower",
+       "ours": -0.5537847571468785,
+       "compared": -0.5538,
+       "passed": true
+      },
+      {
+       "quantity": "summary.ci_upper",
+       "ours": -0.3930372196302925,
+       "compared": -0.393,
+       "passed": true
+      },
+      {
+       "quantity": "summary.q",
+       "ours": 163.94257956919316,
+       "compared": 163.9426,
+       "passed": true
+      },
+      {
+       "quantity": "summary.i2",
+       "ours": 92.68036404481771,
+       "compared": 92.68,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.estimate",
+       "ours": 0.6228740245735201,
+       "compared": 0.6229,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.ci_lower",
+       "ours": 0.5747703224801144,
+       "compared": 0.5748,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.ci_upper",
+       "ours": 0.6750036237332644,
+       "compared": 0.675,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_by_hand[Common effect-MH-OR-bcg]",
+     "kind": "by_hand",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.4734109883885855,
+       "compared": -0.473410988388585,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.04100777840423144,
+       "compared": 0.0410077784042314,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.5537847571468785,
+       "compared": -0.553784757146878,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.3930372196302925,
+       "compared": -0.393037219630292,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -11.544419298260156,
+       "compared": -11.5444192982602,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.68036404481771,
+       "compared": 92.6803640448177,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 163.94257956919316,
+       "compared": 163.942579569193,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_by_hand[Common effect-MH-OR-double zero]",
+     "kind": "by_hand",
+     "dataset": "double zero",
+     "dataset_label": "BCG vaccine trials plus one study with no events in either group",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.4734109883885855,
+       "compared": -0.473410988388585,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.04100777840423144,
+       "compared": 0.0410077784042314,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.5537847571468785,
+       "compared": -0.553784757146878,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.3930372196302925,
+       "compared": -0.393037219630292,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -11.544419298260156,
+       "compared": -11.5444192982602,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.68036404481771,
+       "compared": 92.6803640448177,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 163.94257956919316,
+       "compared": 163.942579569193,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 14.0,
+       "compared": 14,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Arm-level summary data",
+    "outcome": "Binary",
+    "model": "Common effect",
+    "method": "MH",
+    "metric": "RR"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_directly[Common effect-MH-RR]",
+     "kind": "r_code",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.4537096046837539,
+       "compared": -0.453709604683754,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.03933736687129438,
+       "compared": 0.0393373668712944,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.5308094269981299,
+       "compared": -0.53080942699813,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.3766097823693778,
+       "compared": -0.376609782369378,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -11.53380718562632,
+       "compared": -11.5338071856263,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 8.911379670741684e-31,
+       "compared": 8.91137967074168e-31,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.13463169730642,
+       "compared": 92.1346316973064,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 12.713962798888106,
+       "compared": 12.7139627988881,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 152.56755358665728,
+       "compared": 152.567553586657,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 1.707587531515189e-26,
+       "compared": 1.70758753151519e-26,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 12.0,
+       "compared": 12,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_estimate",
+       "ours": 0.6352671850777694,
+       "compared": 0.635267185077769,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_lower",
+       "ours": 0.5881287296914172,
+       "compared": 0.588128729691417,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_upper",
+       "ours": 0.6861837826701263,
+       "compared": 0.686183782670126,
+       "passed": true
+      },
+      {
+       "quantity": "pi_lower",
+       "ours": null,
+       "compared": null,
+       "passed": true
+      },
+      {
+       "quantity": "pi_upper",
+       "ours": null,
+       "compared": null,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.4537096046837539,
+       "compared": -0.453709604683754,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_mantel_haenszel_reproduces_the_rma_mh_reference_page[RR-published1]",
+     "kind": "published",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "within half a unit in the last printed place",
+     "values": [
+      {
+       "quantity": "summary.estimate",
+       "ours": -0.4537096046837539,
+       "compared": -0.4537,
+       "passed": true
+      },
+      {
+       "quantity": "summary.se",
+       "ours": 0.03933736687129438,
+       "compared": 0.0393,
+       "passed": true
+      },
+      {
+       "quantity": "summary.zval",
+       "ours": -11.53380718562632,
+       "compared": -11.5338,
+       "passed": true
+      },
+      {
+       "quantity": "summary.ci_lower",
+       "ours": -0.5308094269981299,
+       "compared": -0.5308,
+       "passed": true
+      },
+      {
+       "quantity": "summary.ci_upper",
+       "ours": -0.3766097823693778,
+       "compared": -0.3766,
+       "passed": true
+      },
+      {
+       "quantity": "summary.q",
+       "ours": 152.56755358665728,
+       "compared": 152.5676,
+       "passed": true
+      },
+      {
+       "quantity": "summary.i2",
+       "ours": 92.13463169730642,
+       "compared": 92.13,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.estimate",
+       "ours": 0.6352671850777694,
+       "compared": 0.6353,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.ci_lower",
+       "ours": 0.5881287296914172,
+       "compared": 0.5881,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.ci_upper",
+       "ours": 0.6861837826701263,
+       "compared": 0.6862,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_by_hand[Common effect-MH-RR-bcg]",
+     "kind": "by_hand",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.4537096046837539,
+       "compared": -0.453709604683754,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.03933736687129438,
+       "compared": 0.0393373668712944,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.5308094269981299,
+       "compared": -0.53080942699813,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.3766097823693778,
+       "compared": -0.376609782369378,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -11.53380718562632,
+       "compared": -11.5338071856263,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.13463169730642,
+       "compared": 92.1346316973064,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 152.56755358665728,
+       "compared": 152.567553586657,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_by_hand[Common effect-MH-RR-double zero]",
+     "kind": "by_hand",
+     "dataset": "double zero",
+     "dataset_label": "BCG vaccine trials plus one study with no events in either group",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.4537096046837539,
+       "compared": -0.453709604683754,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.03933736687129438,
+       "compared": 0.0393373668712944,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.5308094269981299,
+       "compared": -0.53080942699813,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.3766097823693778,
+       "compared": -0.376609782369378,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -11.53380718562632,
+       "compared": -11.5338071856263,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.13463169730642,
+       "compared": 92.1346316973064,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 152.56755358665728,
+       "compared": 152.567553586657,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 14.0,
+       "compared": 14,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Arm-level summary data",
+    "outcome": "Binary",
+    "model": "Common effect",
+    "method": "MH",
+    "metric": "RD"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_directly[Common effect-MH-RD]",
+     "kind": "r_code",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.0032881818326129996,
+       "compared": -0.003288181832613,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.00028665674852737364,
+       "compared": 0.000286656748527374,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.003850018735652007,
+       "compared": -0.00385001873565201,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.0027263449295739923,
+       "compared": -0.00272634492957399,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -11.470798610202621,
+       "compared": -11.4707986102026,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 1.8494453458278087e-30,
+       "compared": 1.84944534582781e-30,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 96.89742853626846,
+       "compared": 96.8974285362685,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 32.23132848637999,
+       "compared": 32.23132848638,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 386.7759418365598,
+       "compared": 386.77594183656,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 2.3820625650550986e-75,
+       "compared": 2.3820625650551e-75,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 12.0,
+       "compared": 12,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.0032881818326129996,
+       "compared": -0.003288181832613,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_by_hand[Common effect-MH-RD-bcg]",
+     "kind": "by_hand",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.0032881818326129996,
+       "compared": -0.003288181832613,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.00028665674852737364,
+       "compared": 0.000286656748527374,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.003850018735652007,
+       "compared": -0.00385001873565201,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.0027263449295739923,
+       "compared": -0.00272634492957399,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -11.470798610202621,
+       "compared": -11.4707986102026,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 96.89742853626846,
+       "compared": 96.8974285362685,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 386.7759418365598,
+       "compared": 386.77594183656,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_by_hand[Common effect-MH-RD-double zero]",
+     "kind": "by_hand",
+     "dataset": "double zero",
+     "dataset_label": "BCG vaccine trials plus one study with no events in either group",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.0032874101598266772,
+       "compared": -0.00328741015982668,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.0002865888326939179,
+       "compared": 0.000286588832693918,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.0038491139502781313,
+       "compared": -0.00384911395027813,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.002725706369375223,
+       "compared": -0.00272570636937522,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -11.470824347638455,
+       "compared": -11.4708243476385,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 96.8968532898099,
+       "compared": 96.8968532898099,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 386.70424316692544,
+       "compared": 386.704243166925,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 14.0,
+       "compared": 14,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Arm-level summary data",
+    "outcome": "Binary",
+    "model": "Common effect",
+    "method": "PETO",
+    "metric": "PETO"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_directly[Common effect-PETO-PETO]",
+     "kind": "r_code",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.47444631094063633,
+       "compared": -0.474446310940636,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.04065908074464828,
+       "compared": 0.0406590807446483,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.554136644844653,
+       "compared": -0.554136644844653,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.3947559770366197,
+       "compared": -0.39475597703662,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -11.668889267819587,
+       "compared": -11.6688892678196,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 1.8380733863216688e-31,
+       "compared": 1.83807338632167e-31,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.84565193129137,
+       "compared": 92.8456519312914,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 13.977513959290784,
+       "compared": 13.9775139592908,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 167.7301675114894,
+       "compared": 167.730167511489,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 1.389754347184333e-29,
+       "compared": 1.38975434718433e-29,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 12.0,
+       "compared": 12,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_estimate",
+       "ours": 0.6222294827607031,
+       "compared": 0.622229482760703,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_lower",
+       "ours": 0.5745681034558678,
+       "compared": 0.574568103455868,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_upper",
+       "ours": 0.6738444527079291,
+       "compared": 0.673844452707929,
+       "passed": true
+      },
+      {
+       "quantity": "pi_lower",
+       "ours": null,
+       "compared": null,
+       "passed": true
+      },
+      {
+       "quantity": "pi_upper",
+       "ours": null,
+       "compared": null,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.47444631094063633,
+       "compared": -0.474446310940636,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_peto_reproduces_the_rma_peto_reference_page",
+     "kind": "published",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "within half a unit in the last printed place",
+     "values": [
+      {
+       "quantity": "summary.estimate",
+       "ours": -0.47444631094063633,
+       "compared": -0.4744,
+       "passed": true
+      },
+      {
+       "quantity": "summary.se",
+       "ours": 0.04065908074464828,
+       "compared": 0.0407,
+       "passed": true
+      },
+      {
+       "quantity": "summary.zval",
+       "ours": -11.668889267819587,
+       "compared": -11.6689,
+       "passed": true
+      },
+      {
+       "quantity": "summary.ci_lower",
+       "ours": -0.554136644844653,
+       "compared": -0.5541,
+       "passed": true
+      },
+      {
+       "quantity": "summary.ci_upper",
+       "ours": -0.3947559770366197,
+       "compared": -0.3948,
+       "passed": true
+      },
+      {
+       "quantity": "summary.q",
+       "ours": 167.7301675114894,
+       "compared": 167.7302,
+       "passed": true
+      },
+      {
+       "quantity": "summary.i2",
+       "ours": 92.84565193129137,
+       "compared": 92.85,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.estimate",
+       "ours": 0.6222294827607031,
+       "compared": 0.6222,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.ci_lower",
+       "ours": 0.5745681034558678,
+       "compared": 0.5746,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.ci_upper",
+       "ours": 0.6738444527079291,
+       "compared": 0.6738,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_by_hand[Common effect-PETO-PETO-bcg]",
+     "kind": "by_hand",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.47444631094063633,
+       "compared": -0.474446310940636,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.04065908074464828,
+       "compared": 0.0406590807446483,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.554136644844653,
+       "compared": -0.554136644844653,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.3947559770366197,
+       "compared": -0.39475597703662,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -11.668889267819587,
+       "compared": -11.6688892678196,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.84565193129137,
+       "compared": 92.8456519312914,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 167.7301675114894,
+       "compared": 167.730167511489,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_pathway_equals_metafor_called_by_hand[Common effect-PETO-PETO-double zero]",
+     "kind": "by_hand",
+     "dataset": "double zero",
+     "dataset_label": "BCG vaccine trials plus one study with no events in either group",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.47444631094063633,
+       "compared": -0.474446310940636,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.04065908074464828,
+       "compared": 0.0406590807446483,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.554136644844653,
+       "compared": -0.554136644844653,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.3947559770366197,
+       "compared": -0.39475597703662,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -11.668889267819587,
+       "compared": -11.6688892678196,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.84565193129137,
+       "compared": 92.8456519312914,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 167.7301675114894,
+       "compared": 167.730167511489,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 14.0,
+       "compared": 14,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
