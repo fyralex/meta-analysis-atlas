@@ -54,6 +54,9 @@ class Published(BaseModel):
     pathway: PathwayChoice
     where: str
     url: str
+    level: float = Field(
+        plans.DEFAULT_LEVEL, gt=0, lt=100, description="The confidence level the printed intervals use, in percent."
+    )
     values: list[PublishedValue]
 
 

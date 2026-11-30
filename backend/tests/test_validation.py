@@ -31,7 +31,7 @@ from fastapi.testclient import TestClient
 
 from app import plans
 from app.config import DEFAULT_EXAMPLES_DIR, DEFAULT_SPEC_DIR, Settings
-from app.examples import Examples, Published
+from app.examples import Example, Examples, Published
 from app.main import create_app
 from app.map_data import MapData
 
@@ -249,6 +249,69 @@ def test_every_published_value_in_the_example_is_checked() -> None:
     checked = {("Random effects", "IV", "RR"), ("Common effect", "MH", "OR"), ("Common effect", "MH", "RR")}
     checked |= {("Common effect", "PETO", "PETO")}
     assert {(e.pathway.model, e.pathway.method, e.pathway.metric) for e in BCG.published} == checked
+    assert all(e.level == 95 for e in BCG.published)
+
+
+# ---- more published examples (#174): Peto's method and Mantel-Haenszel where the BCG pages print nothing ------------
+
+EXAMPLES = Examples(DEFAULT_EXAMPLES_DIR, MapData(DEFAULT_SPEC_DIR))
+YUSUF = EXAMPLES.get("yusuf1985")
+ROTHMAN = EXAMPLES.get("rothman2008")
+
+
+def published_in(example: Example, method: str, metric: str) -> Published:
+    found = [e for e in example.published if (e.pathway.method, e.pathway.metric) == (method, metric)]
+    assert len(found) == 1, (example.id, method, metric)
+    return found[0]
+
+
+def test_the_yusuf_example_is_table_6_of_metadats_dat_yusuf1985(tmp_path: Path) -> None:
+    """Every row of table 6 that has counts (Snow 1 has none), labelled by trial id and name."""
+    code = (
+        "d <- metadat::dat.yusuf1985\n"
+        "d <- d[d$table == '6' & !is.na(d$ai), ]\n"
+        "rows <- data.frame(study = paste(d$id, d$trial), ai = d$ai, n1i = d$n1i, ci = d$ci, n2i = d$n2i)\n"
+        "cat(jsonlite::toJSON(rows, dataframe = 'rows', auto_unbox = TRUE))\n"
+    )
+    assert YUSUF.studies == rscript(code, tmp_path)
+    assert len(YUSUF.studies) == 21
+
+
+def test_the_rothman_example_is_table_15_1() -> None:
+    """Table 15-1 as metafor's analysis page enters it (deaths and survivors): it is not in metadat.
+
+    https://www.metafor-project.org/doku.php/analyses:rothman2008, "The Data": under 55, tolbutamide 8 died and
+    98 survived, placebo 5 and 115; 55 or older, tolbutamide 22 and 76, placebo 16 and 69.
+    """
+    died_survived = {"Age <55": (8, 98, 5, 115), "Age 55+": (22, 76, 16, 69)}
+    assert ROTHMAN.studies == [
+        {"study": s, "ai": ai, "n1i": ai + bi, "ci": ci, "n2i": ci + di}
+        for s, (ai, bi, ci, di) in died_survived.items()
+    ]
+
+
+def test_peto_reproduces_yusuf_table_6(client: TestClient) -> None:
+    entry = published_in(YUSUF, "PETO", "PETO")
+    out = run(client, pathway(plans.COMMON, "PETO", "PETO"), list(YUSUF.studies), options={"level": entry.level})
+    assert_published(out, entry)
+    # rma.peto leaves out the trials with no deaths in either group (decision 0019), and its own k still counts them
+    assert out["left_out"] == ["1.12 Pitt", "1.15 Hutton", "2.2 Yusuf"]
+    assert (out["summary"]["k"], out["summary"]["q_df"]) == (21, 17)
+
+
+@pytest.mark.parametrize("metric", ["RD", "RR"])
+def test_mantel_haenszel_reproduces_rothman_table_15_1(client: TestClient, metric: str) -> None:
+    entry = published_in(ROTHMAN, "MH", metric)
+    assert entry.level == 90  # the chapter's intervals
+    out = run(client, pathway(plans.COMMON, "MH", metric), list(ROTHMAN.studies), options={"level": entry.level})
+    assert out["options"]["level"] == 90
+    assert_published(out, entry)
+
+
+def test_every_published_value_in_the_other_examples_is_checked() -> None:
+    assert set(EXAMPLES.by_id) == {"bcg", "yusuf1985", "rothman2008"}
+    assert [(e.pathway.method, e.pathway.metric) for e in YUSUF.published] == [("PETO", "PETO")]
+    assert [(e.pathway.method, e.pathway.metric) for e in ROTHMAN.published] == [("MH", "RD"), ("MH", "RR")]
 
 
 # ---- studies with no events in either arm (decision 0019) ------------------------------------------------------------

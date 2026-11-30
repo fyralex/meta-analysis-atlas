@@ -1,0 +1,55 @@
+{
+  "id": "rothman2008",
+  "title": "Tolbutamide and mortality, by age",
+  "summary": "One trial in 2 age strata · two groups · yes-or-no outcome",
+  "description": "One trial of tolbutamide against placebo, with the deaths in each group counted separately for people under 55 and people 55 or older. Modern Epidemiology uses it to show the Mantel-Haenszel risk difference and risk ratio across strata. Here each age stratum plays the part of a study: the pooling is the same. metafor's reproduction of the chapter uses 90% intervals to match the book, so these values are checked at that level.",
+  "table": "two_group_binary",
+  "labels": {"outcome": "death", "treatment": "tolbutamide", "control": "placebo"},
+  "source": {
+    "citation": "Rothman KJ, Greenland S, Lash TL. Modern Epidemiology. 3rd ed. Philadelphia: Lippincott Williams & Wilkins; 2008. Chapter 15, Table 15-1 (p. 260).",
+    "url": "https://www.metafor-project.org/doku.php/analyses:rothman2008"
+  },
+  "data_from": {
+    "citation": "metafor project, Rothman et al. (2008) analysis page, Table 15-1: deaths and survivors in each group and age stratum, written here as deaths and totals.",
+    "url": "https://www.metafor-project.org/doku.php/analyses:rothman2008"
+  },
+  "published": [
+    {
+      "pathway": {"model": "Common effect", "method": "MH", "metric": "RD"},
+      "where": "metafor project, Rothman et al. (2008) analysis page: Mantel-Haenszel risk difference for Table 15-1 (book p. 275), at the chapter's 90% level",
+      "url": "https://www.metafor-project.org/doku.php/analyses:rothman2008",
+      "level": 90,
+      "values": [
+        {"quantity": "summary.estimate", "value": 0.035, "places": 3},
+        {"quantity": "summary.se", "value": 0.032, "places": 3},
+        {"quantity": "summary.zval", "value": 1.094, "places": 3},
+        {"quantity": "summary.pval", "value": 0.274, "places": 3},
+        {"quantity": "summary.ci_lower", "value": -0.018, "places": 3},
+        {"quantity": "summary.ci_upper", "value": 0.087, "places": 3},
+        {"quantity": "summary.q", "value": 0.002, "places": 3},
+        {"quantity": "summary.q_pval", "value": 0.967, "places": 3},
+        {"quantity": "summary.i2", "value": 0.00, "places": 2}
+      ]
+    },
+    {
+      "pathway": {"model": "Common effect", "method": "MH", "metric": "RR"},
+      "where": "metafor project, Rothman et al. (2008) analysis page: Mantel-Haenszel risk ratio for Table 15-1, at the chapter's 90% level",
+      "url": "https://www.metafor-project.org/doku.php/analyses:rothman2008",
+      "level": 90,
+      "values": [
+        {"quantity": "summary.estimate", "value": 0.28, "places": 2},
+        {"quantity": "summary.se", "value": 0.26, "places": 2},
+        {"quantity": "summary.zval", "value": 1.09, "places": 2},
+        {"quantity": "summary.pval", "value": 0.28, "places": 2},
+        {"quantity": "summary.ci_lower", "value": -0.14, "places": 2},
+        {"quantity": "summary.ci_upper", "value": 0.71, "places": 2},
+        {"quantity": "summary.q", "value": 0.45, "places": 2},
+        {"quantity": "summary.q_pval", "value": 0.50, "places": 2},
+        {"quantity": "summary.i2", "value": 0.00, "places": 2},
+        {"quantity": "ratio_scale.estimate", "value": 1.33, "places": 2},
+        {"quantity": "ratio_scale.ci_lower", "value": 0.87, "places": 2},
+        {"quantity": "ratio_scale.ci_upper", "value": 2.03, "places": 2}
+      ]
+    }
+  ]
+}

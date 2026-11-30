@@ -190,6 +190,8 @@ export interface Published {
   pathway: PathwayChoice;
   where: string;
   url: string;
+  /** The confidence level the printed intervals use, in percent. */
+  level?: number;
   values: Array<PublishedValue>;
 }
 

@@ -33,7 +33,8 @@ def keys(pathways: list[dict[str, str]]) -> set[tuple[str, ...]]:
 
 def test_the_list_has_the_bcg_trials_with_what_they_run_with() -> None:
     body = client().get("/api/v1/examples").json()
-    assert body["count"] == len(body["examples"]) == 1
+    assert body["count"] == len(body["examples"]) == 3
+    assert [e["id"] for e in body["examples"]] == ["bcg", "rothman2008", "yusuf1985"]
     bcg = body["examples"][0]
     assert (bcg["id"], bcg["title"], bcg["count"]) == ("bcg", "BCG vaccine trials", 13)
     assert bcg["source"]["url"] == "https://doi.org/10.1001/jama.1994.03510330076038"
@@ -47,6 +48,23 @@ def test_the_list_has_the_bcg_trials_with_what_they_run_with() -> None:
         ("Common effect", "PETO", "PETO"),
     }
     assert "studies" not in bcg
+
+
+@pytest.mark.parametrize(
+    ("example_id", "count", "published_for", "levels"),
+    [
+        ("yusuf1985", 21, [("Common effect", "PETO", "PETO")], [95]),
+        ("rothman2008", 2, [("Common effect", "MH", "RD"), ("Common effect", "MH", "RR")], [90, 90]),
+    ],
+)
+def test_the_yusuf_and_rothman_examples_run_with_every_runnable_pathway(
+    example_id: str, count: int, published_for: list[tuple[str, ...]], levels: list[float]
+) -> None:
+    body = client().get(f"/api/v1/examples/{example_id}").json()
+    assert (body["count"], len(body["studies"])) == (count, count)
+    assert keys(body["runs_with"]) == keys(runnable())
+    assert [(p["model"], p["method"], p["metric"]) for p in body["published_for"]] == published_for
+    assert [p["level"] for p in body["published"]] == levels
 
 
 def test_one_example_has_its_studies_ready_for_run() -> None:
@@ -85,8 +103,8 @@ def test_runs_with_follows_the_map(tmp_path: Path) -> None:
         if {t: p[t] for t in TIERS} == first:
             p["status"] = "planned"
     (tmp_path / "map.json").write_text(json.dumps(data), encoding="utf-8")
-    bcg = client(spec_dir=tmp_path).get("/api/v1/examples").json()["examples"][0]
-    assert keys(bcg["runs_with"]) == keys(runnable()) - keys([first])
+    for example in client(spec_dir=tmp_path).get("/api/v1/examples").json()["examples"]:
+        assert keys(example["runs_with"]) == keys(runnable()) - keys([first])
 
 
 # ---- what loading refuses --------------------------------------------------------------------------------------------
@@ -140,6 +158,16 @@ def test_a_column_the_table_does_not_use_is_refused(tmp_path: Path) -> None:
     rows = [f"{lines[0]},year", *(f"{line},1900" for line in lines[1:])]
     (folder / "studies.csv").write_text("\n".join(rows) + "\n", encoding="utf-8")
     with pytest.raises(ValueError, match="doesn't use"):
+        load(tmp_path)
+
+
+@pytest.mark.parametrize("level", [0, 100])
+def test_a_published_level_must_be_between_0_and_100_percent(tmp_path: Path, level: float) -> None:
+    folder = copy_bcg(tmp_path)
+    meta = json.loads((folder / "example.json").read_text(encoding="utf-8"))
+    meta["published"][0]["level"] = level
+    edit(folder, published=meta["published"])
+    with pytest.raises(ValueError):
         load(tmp_path)
 
 
