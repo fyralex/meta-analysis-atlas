@@ -63,5 +63,10 @@ and uncorrected common-effect log ratios of means are 0.20867 and 0.20883.
 - A validation test against a published value computed without a
   correction (Hedges, Gurevitch and Curtis 1999, for the ratio of means)
   states a tolerance that covers the correction, and its docstring says why.
+  The Casebook examples (#207) don't need one: metadat's reference pages for
+  dat.normand1999 and dat.curtis1998 are built with metafor 5, so their ROM
+  values already carry the correction (Curtis's Q is 765.9358 corrected and
+  769.0185 without, and the page prints the first). They are checked to the
+  usual half unit in the last printed place.
 - If metafor changes a default, the validation tests against values pinned
   in the example files fail, and the change becomes its own decision.

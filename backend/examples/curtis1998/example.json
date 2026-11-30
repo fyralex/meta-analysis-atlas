@@ -2,7 +2,7 @@
   "id": "curtis1998",
   "title": "Elevated CO2 and woody plant mass",
   "summary": "102 comparisons of plants grown in elevated or ambient CO2 · two groups · measured outcome (grams)",
-  "description": "Each row compares the mean total biomass, in grams, of woody plants grown in elevated CO2 (about twice the ambient level) with plants grown in ambient CO2. Hedges, Gurevitch and Curtis use these data to introduce the response ratio, the ratio of means, which suits a mass that can only be positive. The 102 rows come from 29 papers, and several rows can share a paper; like the published analysis, this example pools them as if each were a separate study (on non-independent results, see the Cochrane Handbook, section 6.2). The published values use the DerSimonian-Laird estimator, so the check runs with it.",
+  "description": "Each row compares the mean total biomass, in grams, of woody plants grown in elevated CO2 (about twice the ambient level) with plants grown in ambient CO2. metadat takes these data from Hedges, Gurevitch and Curtis's paper on the response ratio, the ratio of means, which suits a mass that can only be positive. The 102 rows come from 29 papers, and several rows can share a paper; like metadat's example analysis, this example pools them as if each were a separate study (on non-independent results, see the Cochrane Handbook, section 6.2). That analysis uses the DerSimonian-Laird estimator, so the check runs with it.",
   "table": "two_group_continuous",
   "labels": {"outcome": "plant mass", "treatment": "elevated CO2", "control": "ambient CO2"},
   "source": {

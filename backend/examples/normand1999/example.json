@@ -2,7 +2,7 @@
   "id": "normand1999",
   "title": "Stroke units and length of hospital stay",
   "summary": "9 trials of specialist stroke care · two groups · measured outcome (days)",
-  "description": "Each trial gives the mean and standard deviation of the length of hospital stay, in days, for stroke patients under specialist stroke-unit care and under routine care. Normand's tutorial uses it for the mean difference and the standardized mean difference, and every mean is above 0, so the ratio of means runs on it too. The trials differ a lot, so a random-effects model is the one the published values use.",
+  "description": "Each trial gives the mean and standard deviation of the length of hospital stay, in days, for stroke patients under specialist stroke-unit care and under routine care. metadat's reference page for these data fits random-effects models (REML) to the mean difference, the standardized mean difference (Hedges' g) and the ratio of means, and those are the published values checked here. Every mean is above 0, so the ratio of means can be used.",
   "table": "two_group_continuous",
   "labels": {"outcome": "length of hospital stay", "treatment": "specialist care", "control": "routine care"},
   "source": {

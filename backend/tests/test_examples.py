@@ -246,3 +246,15 @@ def test_an_unknown_estimator_is_refused(tmp_path: Path) -> None:
     edit(folder, published=meta["published"])
     with pytest.raises(ValueError):
         load(tmp_path)
+
+
+@pytest.mark.parametrize("runnable_map", [False, True], ids=["real map", "continuous runnable"])
+def test_a_served_example_has_published_values_only_for_pathways_it_runs_with(
+    runnable_map: bool, runnable_spec: Path
+) -> None:
+    """#207 audit: Casebook must not link published values to an analysis it can't run. Today the continuous
+    pathways become runnable together; if they ever went runnable in stages, this fails first."""
+    app = client(spec_dir=runnable_spec) if runnable_map else client()
+    for summary in app.get("/api/v1/examples").json()["examples"]:
+        runs = {(p["model"], p["method"], p["metric"]) for p in summary["runs_with"]}
+        assert {(p["model"], p["method"], p["metric"]) for p in summary["published_for"]} <= runs, summary["id"]
