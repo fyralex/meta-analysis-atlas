@@ -29,6 +29,11 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # the Map history step asks GitHub which issues each pull request closes (#192)
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
     steps:
       # the whole history and its tags: the Map history page is worked out from them (#192)
       - uses: actions/checkout@v4

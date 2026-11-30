@@ -44,8 +44,8 @@ export function HistoryPage() {
       <h1>Atlas</h1>
       <AtlasNav />
       <p className="lead">
-        The map changes only through reviewed pull requests, each with its reason and sources. This page lists every
-        change since the first release, newest first, and what it did to the pathways.
+        Since the first release, the map has changed only through pull requests, each with its reason and sources.
+        This page lists every one of those changes, newest first, and what it did to the pathways.
       </p>
       {state.state === "loading" && (
         <p className="muted" role="status">
@@ -283,6 +283,10 @@ function ChangeRow({ change, tiers }: { change: Change; tiers: string[] }) {
   );
 }
 
+/**
+ * A tier's value in words, from today's map. A method or metric that has since left the map keeps its key (for
+ * example "GLMM-UM.FS"), which is how the lock file named it at the time.
+ */
 function tierLabel(tier: string, value: string): string {
   // "1. Interventional (effect of an intervention)" -> "Interventional"
   if (tier === "framework") return value.replace(/^\d+\.\s*/, "").replace(/\s*\([^)]*\)$/, "");
