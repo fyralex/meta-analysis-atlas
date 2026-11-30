@@ -3,10 +3,11 @@ import { cards } from "../cards/cards";
 import { map } from "../map";
 import { QUESTIONS, RARE, VARY } from "../pathfinder/flow";
 
-// The home page (#92, design A): one promise and three doors, each saying where it goes, what is there and who
-// it is for. The counts come from the map, so they stay true as it changes.
+// The home page (#92, design A): one promise and four doors (the Workbench's since #195), each saying where it goes,
+// what is there and who it is for. The counts come from the map, so they stay true as it changes.
 const pathways = map.pathways.length;
 const frameworks = new Set(map.pathways.map((p) => p.framework)).size;
+const runnable = map.pathways.filter((p) => p.status === "runnable").length;
 const terms = cards.filter((c) => c.tier === "term").length;
 const choiceCards = cards.length - terms;
 /** Pathfinder's questions at most: its four, then the two it asks only where they apply. */
@@ -44,6 +45,13 @@ const DOORS: Door[] = [
     app: "Atlas",
     detail: `All ${String(pathways)} pathways · for methodologists`,
   },
+  {
+    to: "/workbench",
+    title: "Run an analysis",
+    what: "Upload your studies as a CSV, or open a published example. Get the estimate, how much the studies differ, the plots, and the R code that gives the same numbers.",
+    app: "Workbench",
+    detail: `${String(runnable)} ${runnable === 1 ? "analysis runs" : "analyses run"} so far · for review authors`,
+  },
 ];
 
 export function HomePage() {
@@ -77,8 +85,8 @@ export function HomePage() {
       </section>
 
       <p className="home-status muted">
-        Version 0.1 shows the map and its reasons; it doesn&apos;t run analyses yet. Version 0.2 is planned to run the
-        first ones, for one and two groups, on your own data.
+        So far {runnable} of the {pathways} analyses can be run; the map marks them runnable. Running needs the
+        project&apos;s analysis service; where it can&apos;t be reached, the Workbench says so.
       </p>
     </section>
   );
