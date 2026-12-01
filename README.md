@@ -17,7 +17,7 @@ are marked as such.
 ## Status
 
 Version 0.1 is the map and three apps for exploring it. The Workbench, being
-built in v0.2, runs the 24 pathways marked runnable below on a CSV or a
+built in v0.2, runs the 54 pathways marked runnable below on a CSV or a
 published example, with the backend and its R service
 (`POST /api/v1/meta-analysis/run`, see [`backend/README.md`](backend/README.md)).
 **The published site doesn't run analyses yet:** it has no server, so the
@@ -25,10 +25,10 @@ Workbench runs only on your own computer (see below). Each pathway has a status:
 
 | Status | Pathways | Meaning |
 |---|---|---|
-| Planned | 420 | Confirmed from its sources; its engine is on the roadmap |
+| Planned | 390 | Confirmed from its sources; its engine is on the roadmap |
 | Specified | 86 | Confirmed from its sources; not planned yet |
 | To check | 10 | Not yet confirmed from a primary source |
-| Runnable | 24 | Passes a validation test against a published worked example or the R package itself: the interventional, two-group, arm-level pathways for a binary outcome with inverse variance, Mantel-Haenszel and Peto, and for a continuous outcome with inverse variance (mean difference, four standardised mean differences and the ratio of means) |
+| Runnable | 54 | Passes a validation test against a published worked example or the R package itself. The interventional, two-group pathways: from arm-level data, a binary outcome with inverse variance, Mantel-Haenszel and Peto, and a continuous outcome with inverse variance (mean difference, four standardised mean differences and the ratio of means); and from each study's precomputed estimate and standard error, all 15 metrics for binary, continuous, count, ordinal and time-to-event outcomes with inverse variance |
 
 A pathway becomes runnable only when it passes a validation test, against a
 published worked example or the R package run on the same data
@@ -93,13 +93,18 @@ Workbench" loads the example into it, ready to run, at the confidence level of
 its published values when they state one (90% for Rothman's), and with their
 between-study variance estimator when it isn't REML; both can still be
 changed in the settings. The data sit behind a
-fold, with a CSV download. There are five examples. For a binary outcome:
+fold, with a CSV download. There are ten examples. For a binary outcome:
 the BCG vaccine trials (Colditz et al. 1994), the beta-blocker trials of Yusuf
 et al. (1985, Table 6; Peto's method) and the tolbutamide trial by age group
 from Rothman et al. (2008, Table 15-1; Mantel-Haenszel, at the book's 90%
 level). For a continuous outcome: the stroke-unit trials of Normand (1999) and
 the elevated-CO2 plant data of Hedges, Gurevitch and Curtis (1999; ratio of
-means, DerSimonian-Laird). The Workbench
+means, DerSimonian-Laird). With each study's estimate already computed: the
+log hazard ratios of Steurer et al. (2006; common effect, as RevMan 5 pools
+them), the Hedges' g values of Bangert-Drowns et al. (2004), the mean
+differences of Michael et al. (2013), and the log rate ratios and rate
+differences of Hart et al. (1999), as two examples since a table of estimates
+holds one metric. Each of these runs with its own metric's two analyses. The Workbench
 and Casebook need the backend and the R service:
 without them they say so and link here.
 
@@ -110,9 +115,9 @@ published one where metafor's documentation prints it, and the result of each
 of the three kinds of check (published values, metafor called directly, and
 the R code the Workbench shows). Below the table it lists the published-value
 checks on the other examples (Peto on Yusuf's table 6, Mantel-Haenszel risk
-difference and risk ratio on Rothman's Table 15-1, and the random-effects ratio
-of means on Hedges, Gurevitch and Curtis's data), each with its data set and
-confidence level. It reads the results file the validation run
+difference and risk ratio on Rothman's Table 15-1, the random-effects ratio
+of means on Hedges, Gurevitch and Curtis's data, and the five precomputed
+examples above), each with its data set and confidence level. It reads the results file the validation run
 writes (`proof.json`); each release carries its own, and the page says so
 when there is none.
 

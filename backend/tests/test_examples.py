@@ -23,9 +23,21 @@ def client(examples_dir: Path = DEFAULT_EXAMPLES_DIR, spec_dir: Path = DEFAULT_S
     return TestClient(create_app(Settings(spec_dir=spec_dir, examples_dir=examples_dir, r_service_url="http://r")))
 
 
-def runnable(outcome: str | None = None) -> list[dict[str, str]]:
-    """The map's runnable pathways, or those for one outcome: an example runs only with those for its own table."""
-    return [ref(p) for p in LOCK if p["status"] == "runnable" and outcome in (None, p["outcome"])]
+ARM, PRECOMPUTED_DATATYPE = "Arm-level summary data", "Precomputed estimate"
+
+
+def runnable(outcome: str | None = None, datatype: str = ARM, metric: str | None = None) -> list[dict[str, str]]:
+    """The map's runnable pathways, or those for one table: an example runs only with those for its own datatype and
+    outcome, and for a table of precomputed estimates its own metric (#199)."""
+    if outcome is None:
+        return [ref(p) for p in LOCK if p["status"] == "runnable"]
+    return [
+        ref(p)
+        for p in LOCK
+        if p["status"] == "runnable"
+        and (p["datatype"], p["outcome"]) == (datatype, outcome)
+        and metric in (None, p["metric"])
+    ]
 
 
 def keys(pathways: list[dict[str, str]]) -> set[tuple[str, ...]]:
@@ -34,12 +46,24 @@ def keys(pathways: list[dict[str, str]]) -> set[tuple[str, ...]]:
 
 def test_the_list_has_the_bcg_trials_with_what_they_run_with() -> None:
     body = client().get("/api/v1/examples").json()
-    assert body["count"] == len(body["examples"]) == 5
-    assert [e["id"] for e in body["examples"]] == ["bcg", "curtis1998", "normand1999", "rothman2008", "yusuf1985"]
-    bcg = body["examples"][0]
+    assert body["count"] == len(body["examples"]) == 10
+    assert [e["id"] for e in body["examples"]] == [
+        "bangertdrowns2004",
+        "bcg",
+        "curtis1998",
+        "hart1999_ird",
+        "hart1999_irr",
+        "michael2013",
+        "normand1999",
+        "rothman2008",
+        "steurer2006",
+        "yusuf1985",
+    ]
+    bcg = body["examples"][1]
     assert (bcg["id"], bcg["title"], bcg["count"]) == ("bcg", "BCG vaccine trials", 13)
     assert bcg["source"]["url"] == "https://doi.org/10.1001/jama.1994.03510330076038"
-    # not listed by hand: every runnable pathway whose table is the example's (the 12 binary ones today)
+    # not listed by hand: every runnable pathway whose table is the example's (the 12 arm-level binary ones today,
+    # not the 8 binary ones for precomputed estimates, #199)
     assert keys(bcg["runs_with"]) == keys(runnable("Binary"))
     assert len(bcg["runs_with"]) == 12
     assert {(p["model"], p["method"], p["metric"]) for p in bcg["published_for"]} == {
@@ -196,16 +220,18 @@ def test_the_continuous_examples_load_with_their_published_values() -> None:
 
 
 def test_an_example_with_no_runnable_pathway_is_not_listed_or_served(tmp_path: Path) -> None:
-    """On a copy of the map with the continuous pathways planned again, Casebook doesn't offer what can't be run."""
+    """On a copy of the map with the arm-level continuous pathways planned again, Casebook doesn't offer what can't be
+    run."""
     for name in ("map.json", "cards.json"):
         shutil.copy(DEFAULT_SPEC_DIR / name, tmp_path / name)
     data = json.loads((tmp_path / "map.json").read_text(encoding="utf-8"))
     for p in data["pathways"]:
-        if p["status"] == "runnable" and p["outcome"] == "Continuous":
+        if p["status"] == "runnable" and (p["datatype"], p["outcome"]) == (ARM, "Continuous"):
             p["status"] = "planned"
     (tmp_path / "map.json").write_text(json.dumps(data), encoding="utf-8")
     app = client(spec_dir=tmp_path)
-    assert {e["id"] for e in app.get("/api/v1/examples").json()["examples"]} == {"bcg", "rothman2008", "yusuf1985"}
+    listed = {e["id"] for e in app.get("/api/v1/examples").json()["examples"]}
+    assert listed == {"bcg", "rothman2008", "yusuf1985", *PRECOMPUTED}
     for url in ("/api/v1/examples/normand1999", "/api/v1/examples/curtis1998/studies.csv"):
         assert app.get(url).status_code == 404
 
@@ -214,7 +240,7 @@ def test_the_continuous_examples_are_listed_now_their_pathways_are_runnable() ->
     """The real map (#198): the 12 continuous pathways are runnable, so Casebook lists Normand's and Curtis's data."""
     app = client()
     found = {e["id"]: e for e in app.get("/api/v1/examples").json()["examples"]}
-    assert set(found) == {"bcg", "curtis1998", "normand1999", "rothman2008", "yusuf1985"}
+    assert set(found) == {"bcg", "curtis1998", "normand1999", "rothman2008", "yusuf1985", *PRECOMPUTED}
     continuous = {(p["model"], p["method"], p["metric"]) for p in CONTINUOUS_PATHWAYS}
     assert keys(runnable("Continuous")) == keys([ref(p) for p in CONTINUOUS_PATHWAYS])
     # every mean is above 0 in both, so both run with all 12, the ratio of means included
@@ -236,18 +262,19 @@ PRECOMPUTED = {
 }
 
 
-def test_the_precomputed_examples_load_but_wait_for_the_map() -> None:
-    """Checked now; not listed or served until the map PR makes the precomputed pathways runnable."""
-    by_id = Examples(DEFAULT_EXAMPLES_DIR, MapData(DEFAULT_SPEC_DIR)).by_id
+def test_the_precomputed_examples_are_listed_now_their_pathways_are_runnable() -> None:
+    """The real map (#199): each precomputed example is listed and served, and runs with its own metric's two
+    pathways only, the ones its published values are for among them."""
     app = client()
-    listed = {e["id"] for e in app.get("/api/v1/examples").json()["examples"]}
-    for example_id, (_, metric, count, model) in PRECOMPUTED.items():
-        example = by_id[example_id]
-        assert example.count == count
-        assert [(p.model, p.method, p.metric) for p in example.published_for] == [(model, "IV", metric)]
-        assert example.runs_with == []
-        assert example_id not in listed
-        assert app.get(f"/api/v1/examples/{example_id}").status_code == 404
+    found = {e["id"]: e for e in app.get("/api/v1/examples").json()["examples"]}
+    for example_id, (outcome, metric, count, model) in PRECOMPUTED.items():
+        summary = found[example_id]
+        assert summary["count"] == count
+        assert keys(summary["runs_with"]) == keys(runnable(outcome, PRECOMPUTED_DATATYPE, metric))
+        assert {p["model"] for p in summary["runs_with"]} == {"Common effect", "Random effects"}
+        assert [(p["model"], p["method"], p["metric"]) for p in summary["published_for"]] == [(model, "IV", metric)]
+        assert app.get(f"/api/v1/examples/{example_id}").status_code == 200
+        assert app.get(f"/api/v1/examples/{example_id}/studies.csv").status_code == 200
 
 
 def test_a_precomputed_example_runs_only_with_its_own_metric(runnable_spec: Path) -> None:

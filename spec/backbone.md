@@ -4,7 +4,7 @@ Edit the data in `spec/build_map.py` and run it again. The full tree is in `spec
 
 Status: OK = confirmed from the source and in taxonomy v11. NEW = confirmed or proposed, not in v11, and not yet accepted. accepted #n = not in v11, accepted by the methodologist in issue n. CHECK = not yet confirmed from a primary source.
 
-Counts: pathways in total 540; interventional 441; interventional, in v11's scope 208; of those, confirmed 201; not in v11 332; of those, new (not yet accepted) 3; still to check 10; status runnable 24; status planned 420; status specified 86; status to_check 10.
+Counts: pathways in total 540; interventional 441; interventional, in v11's scope 208; of those, confirmed 201; not in v11 332; of those, new (not yet accepted) 3; still to check 10; status runnable 54; status planned 390; status specified 86; status to_check 10.
 
 ## Branches: framework, group structure, datatype, outcome
 
