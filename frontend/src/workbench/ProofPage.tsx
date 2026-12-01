@@ -98,7 +98,8 @@ function Results({ proof }: { proof: Proof }) {
   const all = table.length > 0 && passing === table.length;
   const failed = failures(proof);
   const sets = datasets(proof);
-  const main = sets[0];
+  // the table names its data set in the heading when every analysis runs on one, and on each row otherwise
+  const oneSet = new Set(table.map((r) => r.data)).size === 1 ? table[0]?.data : undefined;
   const withPublished = table.filter((r) => r.publishedCheck !== "none").length;
   const elsewhere = publishedElsewhere(proof);
   const testsAt = proof.run.commit ? `${REPO}/blob/${proof.run.commit}/${TESTS}` : `${REPO}/blob/main/${TESTS}`;
@@ -148,7 +149,7 @@ function Results({ proof }: { proof: Proof }) {
       </section>
 
       <section aria-labelledby="pf-table" className="panel">
-        <h2 id="pf-table">Every analysis{main ? `, on the ${main.label}` : ""}</h2>
+        <h2 id="pf-table">Every analysis{oneSet ? `, on the ${oneSet}` : ""}</h2>
         <p className="muted pf-scale">
           Estimates on the scale metafor reports: log scale for ratios.{" "}
           <Link to="/workbench/casebook">The data, in Casebook</Link>
@@ -172,7 +173,7 @@ function Results({ proof }: { proof: Proof }) {
             </thead>
             <tbody>
               {table.map((r) => (
-                <AnalysisRow key={keyOf(r.pathway)} row={r} />
+                <AnalysisRow key={keyOf(r.pathway)} row={r} showData={oneSet === undefined} />
               ))}
             </tbody>
           </table>
@@ -228,7 +229,7 @@ function KindCard({ kind, proof, title, children }: { kind: Kind; proof: Proof; 
   );
 }
 
-const keyOf = (p: PathwayRef) => [p.model, p.method, p.metric].join("|");
+const keyOf = (p: PathwayRef) => [p.datatype, p.outcome, p.model, p.method, p.metric].join("|");
 
 const methodLine = (p: PathwayRef) => {
   const fn = map.methods[p.method]?.fn.replace(/^metafor::/, "").replace(/\(\)$/, "");
@@ -238,12 +239,13 @@ const methodLine = (p: PathwayRef) => {
 const ESTIMATE_PLACES = 4;
 const value = (v: number | null) => (v === null ? "none recorded" : num(v, ESTIMATE_PLACES));
 
-function AnalysisRow({ row }: { row: Row }) {
+function AnalysisRow({ row, showData }: { row: Row; showData: boolean }) {
   return (
     <tr>
       <th scope="row" className="pf-name">
         {pathwayShort(row.pathway)}
         <span className="th-label">{methodLine(row.pathway)}</span>
+        {showData && <span className="th-label">On the {row.data}</span>}
       </th>
       <td className="num">{value(row.ours)}</td>
       <td className={row.published === null ? "num muted" : "num"}>
@@ -284,7 +286,7 @@ function Elsewhere({ rows: found }: { rows: ElsewhereRow[] }) {
     <>
       <h3 id="pf-elsewhere">Published values on other data</h3>
       <p className="muted pf-scale">
-        Where metafor&apos;s pages print nothing for the BCG trials, or to check a method on the data its authors
+        Where nothing is printed for an analysis&apos;s own data set, or to check a method on the data its authors
         used, our result is compared with another published example. Each runs at the confidence level its source
         prints.
       </p>

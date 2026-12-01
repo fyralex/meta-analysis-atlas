@@ -130,6 +130,8 @@ function estimateIn(checks: readonly ProofCheck[], side: "ours" | "compared"): n
 
 export interface Row {
   pathway: PathwayRef;
+  /** The label of the data set its first check runs on: the one its estimate is shown for. */
+  data: string;
   passed: boolean;
   /** Our estimate on the first data set (the main example), as the checks recorded it. */
   ours: number | null;
@@ -156,6 +158,7 @@ export function rows(proof: Proof): Row[] {
     const publishedOnMain = published.filter((c) => c.dataset === main);
     return {
       pathway: p.pathway,
+      data: p.checks[0]?.dataset_label ?? "",
       passed: pathwayPassed(p),
       ours: estimateIn(onMain, "ours") ?? estimateIn(publishedOnMain, "ours"),
       published: estimateIn(publishedOnMain, "compared"),

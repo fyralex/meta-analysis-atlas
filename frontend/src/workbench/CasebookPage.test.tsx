@@ -6,6 +6,7 @@ import type { Example, ExampleList } from "../types/api";
 import bcg from "./fixtures/example-bcg.json";
 import listed from "./fixtures/examples.json";
 import normand from "./fixtures/example-normand1999.json";
+import steurer from "./fixtures/example-steurer2006.json";
 import { openHref, pathwayTitle, readPathway, RUNNABLE } from "./pathway";
 
 // Casebook (#166), with the API answered here by the backend's own answers for GET /api/v1/examples and
@@ -16,6 +17,8 @@ const EXAMPLE: Example = bcg;
 const LIST: ExampleList = listed;
 // the backend's answer for GET /api/v1/examples/normand1999 (#198), a continuous outcome
 const NORMAND: Example = normand;
+// the backend's answer for GET /api/v1/examples/steurer2006 (#199), a table of precomputed log hazard ratios
+const STEURER: Example = steurer;
 
 type Answer = { status: number; body: unknown } | "offline";
 
@@ -75,10 +78,13 @@ describe("Casebook", PAGE, () => {
     for (const p of EXAMPLE.published) {
       expect(within(card).getByRole("link", { name: p.where })).toHaveAttribute("href", p.url);
     }
-    // counted against the runnable analyses for its own outcome: all 12 binary ones, not 12 of the 24
-    const binary = RUNNABLE.filter((p) => p.outcome === "Binary").length;
+    // counted against the runnable analyses for its own datatype and outcome: all 12 arm-level binary ones, not 12
+    // of the 20 binary ones (#199 added 8 for precomputed estimates)
+    const binary = RUNNABLE.filter((p) => p.outcome === "Binary" && p.datatype === "Arm-level summary data").length;
     expect(binary).toBe(12);
-    expect(within(card).getByText(`All ${String(binary)} runnable analyses for a binary outcome`)).toBeInTheDocument();
+    expect(
+      within(card).getByText(`All ${String(binary)} runnable analyses for a binary outcome from arm-level summary data`),
+    ).toBeInTheDocument();
   });
 
   it("counts a continuous example against the runnable analyses for a continuous outcome (#198)", async () => {
@@ -94,9 +100,37 @@ describe("Casebook", PAGE, () => {
     });
     renderAt("/workbench/casebook");
     const card = await screen.findByRole("article", { name: NORMAND.title });
-    const continuous = RUNNABLE.filter((p) => p.outcome === "Continuous").length;
+    const continuous = RUNNABLE.filter((p) => p.outcome === "Continuous" && p.datatype === "Arm-level summary data").length;
     expect(continuous).toBe(12);
-    expect(within(card).getByText(`All ${String(continuous)} runnable analyses for a continuous outcome`)).toBeInTheDocument();
+    expect(
+      within(card).getByText(
+        `All ${String(continuous)} runnable analyses for a continuous outcome from arm-level summary data`,
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it("counts a table of precomputed estimates against its own metric's analyses (#199)", async () => {
+    const { id, title, summary, source, count, runs_with, published_for } = STEURER;
+    const both: ExampleList = {
+      count: 2,
+      examples: [...LIST.examples, { id, title, summary, source, count, runs_with, published_for }],
+    };
+    serve((url) => {
+      if (url === "/api/v1/examples") return { status: 200, body: both };
+      if (url === "/api/v1/examples/steurer2006") return { status: 200, body: STEURER };
+      return healthy(url);
+    });
+    renderAt("/workbench/casebook");
+    const card = await screen.findByRole("article", { name: STEURER.title });
+    // the two hazard ratio analyses, not 2 of the 30 for precomputed estimates
+    expect(RUNNABLE.filter((p) => p.datatype === "Precomputed estimate")).toHaveLength(30);
+    expect(STEURER.runs_with.map((p) => p.metric)).toEqual(["HR", "HR"]);
+    expect(within(card).getByText("Both runnable analyses for precomputed estimates of this metric")).toBeInTheDocument();
+    const select = within(card).getByRole("combobox", { name: "Analysis to run" });
+    expect(within(select).getAllByRole("option").map((o) => o.textContent)).toEqual([
+      "Hazard ratio from precomputed estimates, pooled with a common effect model (inverse variance)",
+      "Hazard ratio from precomputed estimates, pooled with random effects (inverse variance)",
+    ]);
   });
 
   it("offers every analysis the example runs with, starting with one that has published values", async () => {
