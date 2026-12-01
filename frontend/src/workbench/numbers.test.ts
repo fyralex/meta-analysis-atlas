@@ -4,7 +4,10 @@ import rrRandom from "./fixtures/run-bcg-rr-random.json";
 import {
   forestDomain,
   forestRows,
+  isRatio,
   labelsToSend,
+  measureName,
+  noEffect,
   num,
   pooled,
   pText,
@@ -18,6 +21,23 @@ import {
 // The fixtures are the backend's real answers to /run for the BCG trials (metadat's dat.bcg), with R 4.5 and
 // metafor 5.0.1: run-bcg-rr-random.json is the risk ratio with random effects (REML, Wald, 95%).
 const RR = rrRandom as unknown as RunResponse;
+
+describe("the scale of each metric", () => {
+  // the backend's plans.RATIOS: metafor pools these on the log scale and /run also gives them back-transformed
+  const ratios = ["OR", "RR", "PETO", "ROM", "IRR", "HR", "POR"];
+  const differences = ["RD", "AS", "MD", "SMD_G", "SMD_D", "SMDH", "SMD1", "IRD", "IRSD"];
+
+  it("draws ratios on a log axis around 1 and differences around 0", () => {
+    for (const m of ratios) expect([m, isRatio(m), noEffect(m)]).toEqual([m, true, 1]);
+    for (const m of differences) expect([m, isRatio(m), noEffect(m)]).toEqual([m, false, 0]);
+  });
+
+  it("names every runnable or supported metric in words", () => {
+    for (const m of [...ratios, ...differences]) expect(measureName(m)).not.toBe(m);
+    expect(measureName("HR")).toBe("hazard ratio");
+    expect(measureName("ROM")).toBe("ratio of means");
+  });
+});
 
 describe("qnorm", () => {
   it("gives R's qnorm() to 1e-12", () => {
