@@ -2,7 +2,7 @@
   "id": "hart1999_irr",
   "title": "Warfarin and stroke in atrial fibrillation: rate ratios",
   "summary": "6 trials · two groups · log rate ratios already computed (strokes per person-year)",
-  "description": "Each trial compares adjusted-dose warfarin with placebo or no treatment in people with atrial fibrillation, counting strokes over the person-years of follow-up. Each row gives the trial's log incidence rate ratio and its standard error, computed by metafor's escalc() from the strokes and person-years metadat holds, and written to 10 decimal places. metadat's reference page computes the same estimates, fits a random-effects model (REML), and gives the rate ratio back-transformed; those are the published values checked here. A rate assumes the same risk of stroke for everyone and over time (Cochrane Handbook 10.8).",
+  "description": "Each trial compares adjusted-dose warfarin with placebo or a control group in people with atrial fibrillation, counting strokes over the person-years of follow-up. Each row gives the trial's log incidence rate ratio and its standard error, computed by metafor's escalc() from the strokes and person-years metadat holds, and written to 10 decimal places. metadat's reference page computes the same estimates, fits a random-effects model (REML), and gives the rate ratio back-transformed; those are the published values checked here. Analysing rates assumes the risk of stroke is the same for every participant and over time (Cochrane Handbook 10.8).",
   "table": "two_group_precomputed_irr",
   "labels": {"outcome": "stroke", "treatment": "warfarin", "control": "placebo or control"},
   "source": {

@@ -222,6 +222,14 @@ def test_the_precomputed_checks_have_their_kind_and_data_set(test_id: str, kind:
     assert (proof.kind_of(test_id), proof.dataset_of(test_id)) == (kind, dataset)
 
 
+def test_a_precomputed_r_code_check_with_no_known_data_set_is_an_error() -> None:
+    """#212 audit: a precomputed R-code id that names no known data set is never placed on the BCG trials."""
+    with pytest.raises(ValueError, match="no data set"):
+        proof.dataset_of(
+            V + "test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Common effect-IV-HR]"
+        )
+
+
 def test_the_binary_r_code_checks_still_run_on_the_bcg_trials() -> None:
     assert proof.dataset_of(V + "test_every_pathway_equals_metafor_called_directly[Common effect-IV-OR]") == "bcg"
 

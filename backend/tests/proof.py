@@ -92,6 +92,8 @@ DATASETS = {
 }
 # the R-code checks for a continuous outcome run on the stroke-unit trials (#198); the others on the BCG trials
 R_CODE_ON = {"test_every_continuous_pathway_equals_metafor_called_directly": "normand1999"}
+# the R-code checks that run each pathway on its own data set, named last in the id (#199)
+R_CODE_BY_ID = {"test_every_precomputed_pathway_equals_metafor_called_directly"}
 # each published-value test, by its function's name, and the example it runs on (#185)
 PUBLISHED_ON = {
     "test_random_effects_risk_ratio_reproduces_the_rma_uni_reference_page": "bcg",
@@ -110,18 +112,17 @@ PUBLISHED_ON = {
 
 
 def dataset_of(test_id: str) -> str:
-    """A by-hand check names its data set last in its id ([...-bcg], [...-double zero], [...-normand1999]); an
-    R-code check does too when its pathways run on several data sets (the precomputed ones, #199), and otherwise runs
-    on the example `R_CODE_ON` gives it, or the BCG trials; each published-value check on the example `PUBLISHED_ON`
+    """A by-hand check names its data set last in its id ([...-bcg], [...-double zero], [...-normand1999]), and so
+    does an R-code check in `R_CODE_BY_ID` (the precomputed ones, #199); any other R-code check runs on the example
+    `R_CODE_ON` gives it, or the BCG trials; each published-value check on the example `PUBLISHED_ON`
     gives it.
 
     An id that names no known data set is an error, not a guess (#176 audit).
     """
     kind = kind_of(test_id)
     function = test_id.split("::", 1)[1].split("[", 1)[0]
-    if kind == "r_code":
-        named = [dataset for dataset in DATASETS if test_id.endswith(f"-{dataset}]")]
-        return named[0] if named else R_CODE_ON.get(function, "bcg")
+    if kind == "r_code" and function not in R_CODE_BY_ID:
+        return R_CODE_ON.get(function, "bcg")
     if kind == "published":
         if function in PUBLISHED_ON:
             return PUBLISHED_ON[function]

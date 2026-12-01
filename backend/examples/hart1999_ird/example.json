@@ -2,7 +2,7 @@
   "id": "hart1999_ird",
   "title": "Warfarin and stroke in atrial fibrillation: rate differences",
   "summary": "6 trials · two groups · rate differences already computed (strokes per person-year)",
-  "description": "The same six trials as the rate-ratio example, with each row giving the trial's incidence rate difference, warfarin minus control, in strokes per person-year, and its standard error, computed by metafor's escalc() from the strokes and person-years metadat holds and written to 10 decimal places. Every trial's person-time is in years, as a rate difference needs one unit for every study (Cochrane Handbook 6.7.1). metadat's reference page fits a random-effects model (REML) to these rate differences, and those are the published values checked here.",
+  "description": "The same six trials as the rate-ratio example, with each row giving the trial's incidence rate difference, warfarin minus control, in strokes per person-year, and its standard error, computed by metafor's escalc() from the strokes and person-years metadat holds and written to 10 decimal places. Cochrane Handbook 6.7.1 notes that the time unit cancels out of a rate ratio, and that units should be shown with results; a rate difference keeps its unit, so it is read in strokes per person-year, the unit all six trials use. metadat's reference page fits a random-effects model (REML) to these rate differences, and those are the published values checked here.",
   "table": "two_group_precomputed_ird",
   "labels": {"outcome": "stroke", "treatment": "warfarin", "control": "placebo or control"},
   "source": {
