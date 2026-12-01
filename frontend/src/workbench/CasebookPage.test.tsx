@@ -5,6 +5,7 @@ import { App } from "../App";
 import type { Example, ExampleList } from "../types/api";
 import bcg from "./fixtures/example-bcg.json";
 import listed from "./fixtures/examples.json";
+import normand from "./fixtures/example-normand1999.json";
 import { openHref, pathwayTitle, readPathway, RUNNABLE } from "./pathway";
 
 // Casebook (#166), with the API answered here by the backend's own answers for GET /api/v1/examples and
@@ -13,6 +14,8 @@ import { openHref, pathwayTitle, readPathway, RUNNABLE } from "./pathway";
 const PAGE = { timeout: 15_000 };
 const EXAMPLE: Example = bcg;
 const LIST: ExampleList = listed;
+// the backend's answer for GET /api/v1/examples/normand1999 (#198), a continuous outcome
+const NORMAND: Example = normand;
 
 type Answer = { status: number; body: unknown } | "offline";
 
@@ -72,7 +75,28 @@ describe("Casebook", PAGE, () => {
     for (const p of EXAMPLE.published) {
       expect(within(card).getByRole("link", { name: p.where })).toHaveAttribute("href", p.url);
     }
-    expect(within(card).getByText(`All ${String(RUNNABLE.length)} runnable analyses`)).toBeInTheDocument();
+    // counted against the runnable analyses for its own outcome: all 12 binary ones, not 12 of the 24
+    const binary = RUNNABLE.filter((p) => p.outcome === "Binary").length;
+    expect(binary).toBe(12);
+    expect(within(card).getByText(`All ${String(binary)} runnable analyses for a binary outcome`)).toBeInTheDocument();
+  });
+
+  it("counts a continuous example against the runnable analyses for a continuous outcome (#198)", async () => {
+    const { id, title, summary, source, count, runs_with, published_for } = NORMAND;
+    const both: ExampleList = {
+      count: 2,
+      examples: [...LIST.examples, { id, title, summary, source, count, runs_with, published_for }],
+    };
+    serve((url) => {
+      if (url === "/api/v1/examples") return { status: 200, body: both };
+      if (url === "/api/v1/examples/normand1999") return { status: 200, body: NORMAND };
+      return healthy(url);
+    });
+    renderAt("/workbench/casebook");
+    const card = await screen.findByRole("article", { name: NORMAND.title });
+    const continuous = RUNNABLE.filter((p) => p.outcome === "Continuous").length;
+    expect(continuous).toBe(12);
+    expect(within(card).getByText(`All ${String(continuous)} runnable analyses for a continuous outcome`)).toBeInTheDocument();
   });
 
   it("offers every analysis the example runs with, starting with one that has published values", async () => {

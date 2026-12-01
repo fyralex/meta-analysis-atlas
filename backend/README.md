@@ -24,9 +24,11 @@ A filter value the map doesn't have is `422 unknown_value`; a malformed request 
 
 `POST /api/v1/meta-analysis/run` takes a pathway (the seven tiers, written as in the
 map), an `analysis_type` (`standard`, `cumulative` or `leave-one-out`), `options` and
-the study table in `data`. For now it covers the 12 interventional, two-group,
-arm-level, binary pathways (decision 0019): inverse variance with OR, RR, RD and AS,
-Mantel-Haenszel with OR, RR and RD, and Peto.
+the study table in `data`. For now it covers the 24 interventional, two-group,
+arm-level pathways the map marks runnable: for a binary outcome (decision 0019), inverse
+variance with OR, RR, RD and AS, Mantel-Haenszel with OR, RR and RD, and Peto; for a
+continuous outcome (decision 0022), inverse variance with MD, Hedges' g (`SMD_G`), Cohen's d
+(`SMD_D`), SMDH, SMD1 and ROM, each with common or random effects.
 
 ```json
 {
@@ -39,10 +41,12 @@ Mantel-Haenszel with OR, RR and RD, and Peto.
 }
 ```
 
-- **Study table:** one row per study, with `study` (a unique label), `ai` and `n1i` (events and
-  people in the intervention arm), `ci` and `n2i` (the same in the control arm), metafor's own
-  argument names. Counts are whole numbers, `0 <= events <= total`, totals at least 1, and there
-  are 2 to 2000 studies. Other columns are ignored. A problem is `422 invalid_data`, with a path
+- **Study table:** one row per study, with `study` (a unique label) and metafor's own argument
+  names. For a binary outcome: `ai` and `n1i` (events and people in the intervention arm), `ci`
+  and `n2i` (the same in the control arm); counts are whole numbers, `0 <= events <= total`,
+  totals at least 1. For a continuous outcome: `m1i`, `sd1i`, `n1i` and `m2i`, `sd2i`, `n2i`
+  (mean, SD and number of people in each arm); SDs above 0, each arm at least 2 people, and for
+  ROM both means above 0. There are 2 to 2000 studies. Other columns are ignored. A problem is `422 invalid_data`, with a path
   for each (`data.3.ai`). These rules live in one place, `app/data_spec.py` (#158): `/run`'s check,
   `GET /spec` and `GET /template` all read it. Both GETs take the pathway's seven tiers as query
   parameters and answer `422 unknown_pathway` or `409 pathway_not_runnable` as `/run` does.
@@ -115,9 +119,9 @@ fail the upload check or carry extra columns, whose published values are for a p
 doesn't fit, or that names an estimator for a pathway without random effects.
 
 Published values may be for a pathway the plan builder supports that the map doesn't make
-runnable yet, so the validation tests check them first (#198). An example that runs with no
-runnable pathway is loaded and checked, but not listed or served (404) until the map makes one
-of its pathways runnable.
+runnable yet, so the validation tests can check them first (as they did for #198). An example
+that runs with no runnable pathway is loaded and checked, but not listed or served (404) until
+the map makes one of its pathways runnable. All five examples are listed today.
 
 The examples are the BCG vaccine trials (`metadat::dat.bcg`), the beta-blocker trials of
 Yusuf et al. 1985, table 6 (`dat.yusuf1985`), Rothman et al.'s Table 15-1 (from the metafor
@@ -137,7 +141,7 @@ release, from which Pages builds the Proof page (#167). For each runnable pathwa
 test `RUNNABLE` in `spec/build_map.py` names for it:
 
 ```json
-{"version": 1, "passed": 12, "total": 12,
+{"version": 1, "passed": 24, "total": 24,
  "run": {"date": "...", "r": "4.5.3", "metafor": "5.0.1", "python": "...", "commit": "...", "uncommitted_changes": false},
  "pathways": [{"pathway": {"framework": "...", "model": "Common effect", "method": "IV", "metric": "OR", ...},
    "status": "passed",
@@ -151,10 +155,10 @@ test `RUNNABLE` in `spec/build_map.py` names for it:
   analysis pages), `by_hand` (metafor called directly in the
   test) or `r_code` (the R code `/run` shows).
 - `dataset` is `bcg` (the BCG example), `double zero` (the same with one study that has no
-  events in either group; the by-hand checks run on both), or, for a published-value check, the
+  events in either group; the binary by-hand checks run on both), or, for a published-value check, the
   example it runs on (`yusuf1985`, `rothman2008`, `normand1999`, `curtis1998`; `PUBLISHED_ON` in
   `backend/tests/proof.py`, #185, #198). The continuous pathways' checks run on `normand1999`
-  (by hand, and the R code: `R_CODE_ON`). They are listed once `RUNNABLE` names them. A test the
+  (by hand, and the R code: `R_CODE_ON`). A test the
   file can't place on a data set stops the run rather than being guessed.
 - `level` is the confidence level (%) a published-value check ran at, as its source prints
   (Rothman's Table 15-1 at 90); it is `null` for the other kinds, and for a check that didn't run.

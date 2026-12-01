@@ -81,8 +81,8 @@ DATASETS = {
     "double zero": "BCG vaccine trials plus one study with no events in either group",
     "yusuf1985": "beta-blocker trials (Yusuf et al. 1985, table 6)",
     "rothman2008": "tolbutamide trial by age (Rothman et al. 2008, Table 15-1)",
-    "normand1999": "stroke-unit trials, length of stay (Normand 1999)",
-    "curtis1998": "elevated CO2 and woody plant mass (Hedges, Gurevitch & Curtis 1999)",
+    "normand1999": "stroke-unit trials and length of stay (Normand 1999)",
+    "curtis1998": "experiments on elevated CO2 and woody plant mass (Hedges, Gurevitch & Curtis 1999)",
 }
 # the R-code checks for a continuous outcome run on the stroke-unit trials (#198); the others on the BCG trials
 R_CODE_ON = {"test_every_continuous_pathway_equals_metafor_called_directly": "normand1999"}
@@ -134,8 +134,8 @@ def build(
     """The file's contents, from the outcomes, values and levels one run recorded."""
     found_levels = found_levels or {}
     pathways = []
-    for (model, method, metric), tests in bm.RUNNABLE.items():
-        framework, group, datatype, outcome = bm.RUNNABLE_PREFIX
+    framework, group, datatype = bm.RUNNABLE_PREFIX
+    for (outcome, model, method, metric), tests in bm.RUNNABLE.items():
         checks = []
         for test_id in tests:
             kind = kind_of(test_id)

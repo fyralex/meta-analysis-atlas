@@ -1458,7 +1458,7 @@ for _model in (COMMON, RANDOM):
 # --------------------------------------------------------------------------
 # Status (docs/decisions/0001-pathway-status.md)
 #
-#   runnable   has a passing validation test (the 12 in RUNNABLE, from v0.2)
+#   runnable   has a passing validation test (the 24 in RUNNABLE, from v0.2)
 #   planned    confirmed, and its engine is on the roadmap (v0.2 to v0.4)
 #   specified  confirmed, its engine not planned yet ("Later")
 #   to_check   not yet confirmed from a primary source (verified = False)
@@ -1498,41 +1498,46 @@ def milestone_of(framework: str, method: str) -> str:
 
 
 # The pathways that have a passing validation test (CLAUDE.md, rule 6), each with the node ids of its tests. They
-# are the interventional, two-group, arm-level, binary pathways that POST /run runs (#148, decision 0019). Each has:
+# are the interventional, two-group, arm-level pathways that POST /run runs, keyed by outcome, model, method and
+# metric. The binary ones (#148, decision 0019) each have:
 # - the comparison of /run with the R code it shows, run through Rscript on the BCG trials (1e-10);
 # - where published values exist, the comparison with them: metafor's reference pages on the BCG trials, and for
 #   Peto and Mantel-Haenszel the metafor project's analysis pages for Yusuf et al. (1985) table 6 and Rothman et al.
 #   (2008) Table 15-1 (#174, #185);
 # - the comparison with metafor called by hand, on the BCG trials and with a double-zero study (#156, added below).
+# The continuous inverse-variance ones (#198, decision 0022) each have:
+# - the comparison of /run with the R code it shows, and with metafor called by hand, on dat.normand1999 (1e-10);
+# - where published values exist, the comparison with them: metafor's dat.normand1999 reference page for random
+#   effects MD, Hedges' g and ROM, and its dat.curtis1998 page for random effects ROM (DerSimonian-Laird).
 # A test in tests/test_map.py checks that these tests exist.
 VALIDATION = "backend/tests/test_validation.py::"
 DIRECT = VALIDATION + "test_every_pathway_equals_metafor_called_directly"
-RUNNABLE: dict[tuple[str, str, str], list[str]] = {
-    (COMMON, "IV", "OR"): [f"{DIRECT}[Common effect-IV-OR]"],
-    (RANDOM, "IV", "OR"): [f"{DIRECT}[Random effects-IV-OR]"],
-    (COMMON, "IV", "RR"): [f"{DIRECT}[Common effect-IV-RR]"],
-    (RANDOM, "IV", "RR"): [
+RUNNABLE: dict[tuple[str, str, str, str], list[str]] = {
+    ("Binary", COMMON, "IV", "OR"): [f"{DIRECT}[Common effect-IV-OR]"],
+    ("Binary", RANDOM, "IV", "OR"): [f"{DIRECT}[Random effects-IV-OR]"],
+    ("Binary", COMMON, "IV", "RR"): [f"{DIRECT}[Common effect-IV-RR]"],
+    ("Binary", RANDOM, "IV", "RR"): [
         f"{DIRECT}[Random effects-IV-RR]",
         VALIDATION + "test_random_effects_risk_ratio_reproduces_the_rma_uni_reference_page",
     ],
-    (COMMON, "IV", "RD"): [f"{DIRECT}[Common effect-IV-RD]"],
-    (RANDOM, "IV", "RD"): [f"{DIRECT}[Random effects-IV-RD]"],
-    (COMMON, "IV", "AS"): [f"{DIRECT}[Common effect-IV-AS]"],
-    (RANDOM, "IV", "AS"): [f"{DIRECT}[Random effects-IV-AS]"],
-    (COMMON, "MH", "OR"): [
+    ("Binary", COMMON, "IV", "RD"): [f"{DIRECT}[Common effect-IV-RD]"],
+    ("Binary", RANDOM, "IV", "RD"): [f"{DIRECT}[Random effects-IV-RD]"],
+    ("Binary", COMMON, "IV", "AS"): [f"{DIRECT}[Common effect-IV-AS]"],
+    ("Binary", RANDOM, "IV", "AS"): [f"{DIRECT}[Random effects-IV-AS]"],
+    ("Binary", COMMON, "MH", "OR"): [
         f"{DIRECT}[Common effect-MH-OR]",
         VALIDATION + "test_mantel_haenszel_reproduces_the_rma_mh_reference_page[OR-published0]",
     ],
-    (COMMON, "MH", "RR"): [
+    ("Binary", COMMON, "MH", "RR"): [
         f"{DIRECT}[Common effect-MH-RR]",
         VALIDATION + "test_mantel_haenszel_reproduces_the_rma_mh_reference_page[RR-published1]",
         VALIDATION + "test_mantel_haenszel_reproduces_rothman_table_15_1[RR]",
     ],
-    (COMMON, "MH", "RD"): [
+    ("Binary", COMMON, "MH", "RD"): [
         f"{DIRECT}[Common effect-MH-RD]",
         VALIDATION + "test_mantel_haenszel_reproduces_rothman_table_15_1[RD]",
     ],
-    (COMMON, "PETO", "PETO"): [
+    ("Binary", COMMON, "PETO", "PETO"): [
         f"{DIRECT}[Common effect-PETO-PETO]",
         VALIDATION + "test_peto_reproduces_the_rma_peto_reference_page",
         VALIDATION + "test_peto_reproduces_yusuf_table_6",
@@ -1540,17 +1545,50 @@ RUNNABLE: dict[tuple[str, str, str], list[str]] = {
 }
 BY_HAND = VALIDATION + "test_every_pathway_equals_metafor_called_by_hand"
 RUNNABLE = {
-    key: [*tests, *(f"{BY_HAND}[{'-'.join(key)}-{data}]" for data in ("bcg", "double zero"))]
+    key: [*tests, *(f"{BY_HAND}[{'-'.join(key[1:])}-{data}]" for data in ("bcg", "double zero"))]
     for key, tests in RUNNABLE.items()
 }
-RUNNABLE_PREFIX = (F1, G2, ARM, "Binary")
+DIRECT_CONTINUOUS = VALIDATION + "test_every_continuous_pathway_equals_metafor_called_directly"
+NORMAND = VALIDATION + "test_random_effects_reproduces_the_normand_reference_page"
+CURTIS = VALIDATION + "test_ratio_of_means_reproduces_the_curtis_reference_page"
+RUNNABLE |= {
+    ("Continuous", COMMON, "IV", "MD"): [f"{DIRECT_CONTINUOUS}[Common effect-IV-MD]"],
+    ("Continuous", COMMON, "IV", "SMD_G"): [f"{DIRECT_CONTINUOUS}[Common effect-IV-SMD_G]"],
+    ("Continuous", COMMON, "IV", "SMD_D"): [f"{DIRECT_CONTINUOUS}[Common effect-IV-SMD_D]"],
+    ("Continuous", COMMON, "IV", "SMDH"): [f"{DIRECT_CONTINUOUS}[Common effect-IV-SMDH]"],
+    ("Continuous", COMMON, "IV", "SMD1"): [f"{DIRECT_CONTINUOUS}[Common effect-IV-SMD1]"],
+    ("Continuous", COMMON, "IV", "ROM"): [f"{DIRECT_CONTINUOUS}[Common effect-IV-ROM]"],
+    ("Continuous", RANDOM, "IV", "MD"): [
+        f"{DIRECT_CONTINUOUS}[Random effects-IV-MD]",
+        f"{NORMAND}[MD]",
+    ],
+    ("Continuous", RANDOM, "IV", "SMD_G"): [
+        f"{DIRECT_CONTINUOUS}[Random effects-IV-SMD_G]",
+        f"{NORMAND}[SMD_G]",
+    ],
+    ("Continuous", RANDOM, "IV", "SMD_D"): [f"{DIRECT_CONTINUOUS}[Random effects-IV-SMD_D]"],
+    ("Continuous", RANDOM, "IV", "SMDH"): [f"{DIRECT_CONTINUOUS}[Random effects-IV-SMDH]"],
+    ("Continuous", RANDOM, "IV", "SMD1"): [f"{DIRECT_CONTINUOUS}[Random effects-IV-SMD1]"],
+    ("Continuous", RANDOM, "IV", "ROM"): [
+        f"{DIRECT_CONTINUOUS}[Random effects-IV-ROM]",
+        f"{NORMAND}[ROM]",
+        CURTIS,
+    ],
+}
+BY_HAND_CONTINUOUS = VALIDATION + "test_every_continuous_pathway_equals_metafor_called_by_hand"
+RUNNABLE |= {
+    key: [*tests, f"{BY_HAND_CONTINUOUS}[{'-'.join(key[1:])}-normand1999]"]
+    for key, tests in RUNNABLE.items()
+    if key[0] == "Continuous"
+}
+RUNNABLE_PREFIX = (F1, G2, ARM)
 
 
 def status_of(verified: bool, milestone: str, key: tuple[str, ...] = ()) -> str:
     """`key` is the pathway's seven tiers. A pathway in RUNNABLE is runnable once it is also confirmed."""
     if not verified:
         return "to_check"
-    if key[:4] == RUNNABLE_PREFIX and key[4:] in RUNNABLE:
+    if key[:3] == RUNNABLE_PREFIX and key[3:] in RUNNABLE:
         return "runnable"
     return "planned" if milestone in ROADMAP else "specified"
 

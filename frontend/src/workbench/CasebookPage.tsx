@@ -92,7 +92,11 @@ function ExampleCard({ example }: { example: Example }) {
   const [chosen, setChosen] = useState(() => firstChoice(example));
   const pathway = example.runs_with[chosen];
   const heading = `cb-${example.id}`;
-  const all = RUNNABLE.length > 0 && RUNNABLE.every((r) => example.runs_with.some((p) => same(p, r)));
+  // an example's table fits one outcome, so it is counted against the runnable analyses for that outcome (#198)
+  const outcome = example.runs_with[0]?.outcome ?? "";
+  const ofOutcome = RUNNABLE.filter((r) => r.outcome === outcome);
+  const all = ofOutcome.length > 0 && ofOutcome.every((r) => example.runs_with.some((p) => same(p, r)));
+  const forOutcome = `runnable analyses for a ${outcome.toLowerCase()} outcome`;
   const columns = example.studies.length > 0 ? Object.keys(example.studies[0] ?? {}) : [];
   return (
     <article aria-labelledby={heading} className="panel cb-example">
@@ -126,8 +130,8 @@ function ExampleCard({ example }: { example: Example }) {
         <dt>Runs with</dt>
         <dd>
           {all
-            ? `All ${String(RUNNABLE.length)} runnable analyses`
-            : `${String(example.runs_with.length)} of the ${String(RUNNABLE.length)} runnable analyses`}
+            ? `All ${String(ofOutcome.length)} ${forOutcome}`
+            : `${String(example.runs_with.length)} of the ${String(ofOutcome.length)} ${forOutcome}`}
         </dd>
       </dl>
 

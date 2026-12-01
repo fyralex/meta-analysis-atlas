@@ -234,7 +234,7 @@ shows up as a diff in the PR, and the PR explains each difference.
 
 | Status | Meaning |
 |---|---|
-| `runnable` | Has a passing validation test. From v0.2: the 12 interventional, two-group, arm-level, binary pathways with inverse variance, Mantel-Haenszel and Peto (`RUNNABLE` in `spec/build_map.py`) |
+| `runnable` | Has a passing validation test. From v0.2: the 24 interventional, two-group, arm-level pathways in `RUNNABLE` in `spec/build_map.py`: binary with inverse variance, Mantel-Haenszel and Peto (12), and continuous with inverse variance (12: MD, SMD_G, SMD_D, SMDH, SMD1, ROM × common and random effects) |
 | `planned` | Confirmed, and its engine is on the roadmap |
 | `specified` | Confirmed, not yet planned |
 | `to_check` | Not yet confirmed from a primary source (`verified = False`) |

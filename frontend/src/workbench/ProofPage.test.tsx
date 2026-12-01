@@ -6,12 +6,21 @@ import recorded from "./fixtures/proof.json";
 import { pathwayShort, RUNNABLE } from "./pathway";
 import { checkPassed, loadProof, PROOF_URL, publishedElsewhere, rows, type Proof } from "./proof";
 
-// Proof (#167), read from a results file the validation run wrote (2026-11-30, with #185's checks: 12 of 12 pass),
+// Proof (#167), read from a results file the validation run wrote (2026-12-01, with #185's checks and #198's
+// continuous pathways: 24 of 24 pass),
 // with "uncommitted_changes" set to false, as in a release's run.
 
 const PAGE = { timeout: 15_000 };
 const RUN = recorded as Proof;
 const copy = (): Proof => structuredClone(RUN);
+// Curtis's data (#198): the random-effects ratio of means (DerSimonian-Laird), on the log scale as metadat prints it
+const CURTIS_LINE = [
+  "experiments on elevated CO2 and woody plant mass (Hedges, Gurevitch & Curtis 1999)",
+  "95%",
+  "0.2519",
+  "0.2519",
+  "Pass",
+];
 
 function serve(body: unknown, status = 200, type = "application/json") {
   const fetcher = vi.fn((input: string) => {
@@ -61,8 +70,8 @@ describe("Proof", PAGE, () => {
   it("says all pass, with the run's date and versions, when every check passes", async () => {
     serve(RUN);
     renderProof();
-    expect(await screen.findByRole("heading", { name: "All 12 runnable analyses pass" })).toHaveClass("pf-pass");
-    expect(screen.getByText("Checked on 30 November 2026, with R 4.5.3 and metafor 5.0.1.")).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "All 24 runnable analyses pass" })).toHaveClass("pf-pass");
+    expect(screen.getByText("Checked on 1 December 2026, with R 4.5.3 and metafor 5.0.1.")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /The test code/ })).toHaveAttribute(
       "href",
       `https://github.com/fyralex/meta-analysis-atlas/blob/${String(RUN.run.commit)}/backend/tests/test_validation.py`,
@@ -85,10 +94,13 @@ describe("Proof", PAGE, () => {
       "Pass · 2 data sets",
       "Pass",
     ]);
+    // a continuous pathway (#198): checked by hand on the stroke-unit trials only, published on Normand's and Curtis's
+    const rom = await rowFor("Random effects", "IV", "ROM");
+    expect(rom.getAllByRole("cell").slice(2).map((c) => c.textContent)).toEqual(["Pass · 2 data sets", "Pass", "Pass"]);
     expect(screen.queryByRole("heading", { name: "Checks that don't pass" })).not.toBeInTheDocument();
   });
 
-  it("lists the published checks on Yusuf table 6 and Rothman Table 15-1 under their pathways (#185)", async () => {
+  it("lists the published checks on Yusuf table 6, Rothman Table 15-1 and Curtis's data under their pathways", async () => {
     serve(RUN);
     renderProof();
     // Peto: the rma.peto page on the BCG trials, and Yusuf table 6
@@ -107,8 +119,9 @@ describe("Proof", PAGE, () => {
       ["tolbutamide trial by age (Rothman et al. 2008, Table 15-1)", "90%", "0.2818", "0.28", "Pass"],
       ["tolbutamide trial by age (Rothman et al. 2008, Table 15-1)", "90%", "0.0349", "0.035", "Pass"],
       ["beta-blocker trials (Yusuf et al. 1985, table 6)", "95%", "−0.0692", "−0.0692", "Pass"],
+      CURTIS_LINE,
     ]);
-    expect(publishedElsewhere(RUN).map((r) => r.pathway.metric)).toEqual(["RR", "RD", "PETO"]);
+    expect(publishedElsewhere(RUN).map((r) => r.pathway.metric)).toEqual(["RR", "RD", "PETO", "ROM"]);
   });
 
   it("shows a published check on other data that didn't run as missing, never a pass", async () => {
@@ -122,7 +135,7 @@ describe("Proof", PAGE, () => {
     rd.status = "not passed";
     serve(run);
     renderProof();
-    expect(await screen.findByRole("heading", { name: "11 of 12 runnable analyses pass" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "23 of 24 runnable analyses pass" })).toBeInTheDocument();
     const row = await rowFor("Common effect", "MH", "RD");
     expect(row.getAllByRole("cell")[2]?.textContent).toBe("Fails · other data");
     const other = screen.getByRole("table", { name: "Published values on other data" });
@@ -150,9 +163,11 @@ describe("Proof", PAGE, () => {
     serve(RUN);
     renderProof();
     const fold = (await screen.findByText("What these checks don't cover")).closest("details") as HTMLElement;
-    expect(fold).toHaveTextContent("Published values exist for 5 of the 12 analyses; the other 7 are checked against metafor only.");
+    expect(fold).toHaveTextContent("Published values exist for 8 of the 24 analyses; the other 16 are checked against metafor only.");
     expect(fold).toHaveTextContent(
-      "The checks use the BCG vaccine trials, the BCG vaccine trials plus one study with no events in either group, the tolbutamide trial by age (Rothman et al. 2008, Table 15-1) and the beta-blocker trials (Yusuf et al. 1985, table 6).",
+      "The checks use the BCG vaccine trials, the BCG vaccine trials plus one study with no events in either group, the tolbutamide trial by age (Rothman et al. 2008, Table 15-1), the beta-blocker trials (Yusuf et al. 1985, table 6), " +
+        "the stroke-unit trials and length of stay (Normand 1999) and the experiments on elevated CO2 and woody plant mass " +
+        "(Hedges, Gurevitch & Curtis 1999).",
     );
   });
 
@@ -165,10 +180,10 @@ describe("Proof", PAGE, () => {
     check.values[0].passed = false;
     check.values[0].ours = -0.4;
     target.status = "failed";
-    run.passed = 11;
+    run.passed = 23;
     serve(run);
     renderProof();
-    expect(await screen.findByRole("heading", { name: "11 of 12 runnable analyses pass" })).toHaveClass("pf-fail");
+    expect(await screen.findByRole("heading", { name: "23 of 24 runnable analyses pass" })).toHaveClass("pf-fail");
     const mh = await rowFor("Common effect", "MH", "OR");
     expect(mh.getByText("Fails")).toHaveClass("pf-fail");
     expect(screen.getByRole("heading", { name: "Checks that don't pass" })).toBeInTheDocument();
@@ -186,10 +201,10 @@ describe("Proof", PAGE, () => {
     missing.values = [];
     empty.values = []; // the file still says "passed": the page doesn't take its word for it
     expect(checkPassed(empty)).toBe(false);
-    expect(rows(run).filter((r) => r.passed)).toHaveLength(10);
+    expect(rows(run).filter((r) => r.passed)).toHaveLength(22);
     serve(run);
     renderProof();
-    expect(await screen.findByRole("heading", { name: "10 of 12 runnable analyses pass" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "22 of 24 runnable analyses pass" })).toBeInTheDocument();
     expect(screen.getByText(/the test didn't run/)).toBeInTheDocument();
     expect(screen.getByText(/it compared no values/)).toBeInTheDocument();
   });
