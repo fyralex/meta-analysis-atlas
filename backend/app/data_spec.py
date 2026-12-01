@@ -247,16 +247,15 @@ _ESTIMATES: dict[str, tuple[str, str, str, str, str]] = {
     ),
     "SMDH": (
         "SMD, unequal variances",
-        "The study's standardized mean difference divided by the square root of the average of the two groups'"
-        " variances, treatment minus control",
+        "The study's mean difference, treatment minus control, divided by the square root of the average of the two"
+        " groups' variances",
         "Edinburgh",
         "-0.3553",
         "0.1147",
     ),
     "SMD1": (
         "SMD, control group's SD",
-        "The study's standardized mean difference divided by the control group's standard deviation alone,"
-        " treatment minus control",
+        "The study's mean difference, treatment minus control, divided by the control group's standard deviation alone",
         "Edinburgh",
         "-0.3110",
         "0.1148",

@@ -54,8 +54,10 @@ the same options.
   follow-up.
 - **Handbook 10.8** says log rate ratios, and rate differences, can be
   pooled by inverse variance, and that a rate assumes the same risk of an
-  event for every participant and over time; **6.7.1** defines both, and
-  notes that the time unit cancels in the ratio but not in the difference.
+  event for every participant and over time; **6.7.1** defines both, notes
+  that the time unit cancels in the rate ratio, and says units should be
+  shown with results. A rate difference is in events per unit of
+  person-time, so the column asks for one unit for every study.
 - **Handbook 10.7** says log odds ratios and standard errors from a
   proportional odds model can be pooled by generic inverse variance;
   **6.6.1** states its assumption, one odds ratio for every cut-point of the
@@ -74,6 +76,10 @@ the same options.
   decisions (0019 and 0022: `drop00`, the variance types, the bias
   corrections) apply to precomputed estimates only through how the user
   computed them.
+- The funnel caption's caveat that an estimate and its standard error are
+  related stays with what Handbook Table 13.3.b names: odds ratios (a
+  precomputed OR included) and SMDs, not the proportional odds ratio (owner,
+  PR #211 audit).
 - The sentences for the new metrics (IRR, IRD, IRSD, HR, POR) state the
   assumption their source names: constant rates, proportional hazards,
   proportional odds.

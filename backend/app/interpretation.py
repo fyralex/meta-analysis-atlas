@@ -25,10 +25,12 @@ response. Sources (Cochrane Handbook, current version, read 2026-11-20; metafor'
 - Rate ratio: one group's event rate (events over person-time) divided by the other's (6.7.1); its log is pooled
   by inverse variance, and a rate assumes the risk of an event is the same for every participant and over time
   (10.8).
-- Rate difference: the difference between the two rates, also pooled by inverse variance (6.7.1, 10.8); it is in
-  events per unit of person-time, and the unit matters for it though it cancels in the ratio (6.7.1).
+- Rate difference: the difference between the two rates, also pooled by inverse variance (6.7.1, 10.8). The time
+  unit cancels in the rate ratio, and units should be shown with results (6.7.1); a difference of rates is in events
+  per unit of person-time, so it is read in the unit the studies used.
 - Square-root rate difference: the difference between the square roots of the two rates (escalc(), measure
-  "IRSD").
+  "IRSD"); escalc() describes it only as a transformation, so the sentence says it has no direct reading as a
+  rate. It cites no Handbook section, which doesn't discuss it.
 - Hazard ratio: how many times more or less likely a participant is to have the event at a given time in one group
   than in the other, assumed constant over follow-up (proportional hazards) (6.8.1); log hazard ratios and their
   standard errors are pooled by inverse variance (10.9).
@@ -244,10 +246,10 @@ def sentence(
         body = (
             f" the square-root rate difference{of} between the {treatment} and {control} groups was"
             f" {_num(estimate, 3)} ({_interval(level, lower, upper, 3)})."
-            " It is the difference between the square roots of the two groups' rates: positive means a higher rate"
-            f" in the {treatment} groups. It has no direct reading as a rate."
+            " It is the difference between the square roots of the two groups' rates, a transformed scale:"
+            f" positive means a higher rate in the {treatment} groups, but the value itself is not a rate."
         )
-        sources = [SourceRef(key="MF-escalc", section='measure "IRSD"'), SourceRef(key="CH-10", section="10.8")]
+        sources = [SourceRef(key="MF-escalc", section='measure "IRSD"')]
     elif metric == "HR":
         body = (
             f" the hazard{of} in the {treatment} groups was {_num(estimate, 2)} times the hazard in the {control}"

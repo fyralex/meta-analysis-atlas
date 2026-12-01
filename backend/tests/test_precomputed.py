@@ -6,6 +6,7 @@ The numbers are tested against R in test_validation.py.
 """
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -90,6 +91,12 @@ def test_each_difference_says_what_it_holds() -> None:
     for metric in ("RD", "AS", "MD", "SMD_G", "SMD_D", "SMDH", "SMD1", "IRD", "IRSD"):
         assert "treatment minus control" in SPECS[metric].columns[1].description
         assert SPECS[metric].columns[2].description == "The standard error of the study's estimate, on the same scale"
+
+
+def test_smdh_and_smd1_divide_the_mean_difference() -> None:
+    # #211 audit, finding 1: each divides the difference in means by a standard deviation, once
+    for metric in ("SMDH", "SMD1"):
+        assert SPECS[metric].columns[1].description.startswith("The study's mean difference, treatment minus control,")
 
 
 def test_the_templates_are_first_studies_of_published_data() -> None:
@@ -236,6 +243,22 @@ def test_a_difference_stays_on_its_own_scale(runnable_spec: Path, metric: str) -
     assert out["funnel"]["log_scale"] is False
 
 
+def test_the_odds_caveat_is_for_odds_ratios_only(runnable_spec: Path) -> None:
+    # Cochrane Handbook Table 13.3.b names odds ratios, not proportional odds ratios (owner, #211 audit finding 4)
+    for metric, caveat in (("OR", True), ("POR", False), ("HR", False)):
+        body = {"pathway": estimates(plans.COMMON, metric), "data": PRECOMPUTED_DATA}
+        caption = client(runnable_spec).post(RUN, json=body).json()["funnel"]["caption"]
+        assert ("For odds ratios" in caption) == caveat, metric
+
+
+def test_the_workbench_reads_the_same_metrics_as_ratios() -> None:
+    # frontend/src/workbench/numbers.ts keeps its own copy of plans.RATIOS (#210; #211 audit finding 5)
+    numbers = Path(__file__).parents[2] / "frontend" / "src" / "workbench" / "numbers.ts"
+    found = re.search(r"^const RATIOS = \[([^\]]*)\];$", numbers.read_text(encoding="utf-8"), re.MULTILINE)
+    assert found is not None
+    assert tuple(json.loads(f"[{found.group(1)}]")) == plans.RATIOS
+
+
 def test_an_estimator_is_refused_for_a_common_effect(runnable_spec: Path) -> None:
     body = {"pathway": estimates(plans.COMMON, "HR"), "data": PRECOMPUTED_DATA, "options": {"estimator": "DL"}}
     response = client(runnable_spec).post(RUN, json=body)
@@ -293,8 +316,8 @@ def test_the_rate_difference_is_in_the_units_entered() -> None:
 def test_the_square_root_rate_difference_has_no_direct_reading() -> None:
     out = say("IRSD", (-0.051, -0.083, -0.019))
     assert "was −0.051 (95% CI −0.083 to −0.019)" in out.text
-    assert "It has no direct reading as a rate." in out.text
-    assert sources(out)[:2] == [("MF-escalc", 'measure "IRSD"'), ("CH-10", "10.8")]
+    assert "the value itself is not a rate." in out.text
+    assert sources(out) == [("MF-escalc", 'measure "IRSD"'), ("CH-10", "10.3.1")]
 
 
 def test_the_proportional_odds_ratio_states_its_assumption() -> None:
