@@ -1,0 +1,32 @@
+{
+  "id": "steurer2006",
+  "title": "Purine analogues for chronic lymphocytic leukaemia",
+  "summary": "4 trials · two groups · hazard ratios already computed (overall survival)",
+  "description": "Each trial compares a single-agent purine analogue with alkylator-based therapy in chronic lymphocytic leukaemia, and gives the log hazard ratio for death (overall survival) with its standard error, as the Cochrane review reports them. Nothing is recomputed from the patients: these are estimates already computed, pooled by the generic inverse-variance method (Cochrane Handbook 10.9). metadat's reference page pools them with the meta package under RevMan 5's settings, a common-effect inverse-variance model, and those are the published values checked here. A hazard ratio below 1 means a lower chance of death at any given time with the purine analogue, assumed the same throughout follow-up (Cochrane Handbook 6.8.1).",
+  "table": "two_group_precomputed_hr",
+  "labels": {"outcome": "death", "treatment": "purine analogue", "control": "alkylator-based therapy"},
+  "source": {
+    "citation": "Steurer M, Pall G, Richards S, Schwarzer G, Bohlius J, Greil R. Purine antagonists for chronic lymphocytic leukaemia. Cochrane Database of Systematic Reviews 2006;(3):CD004270.",
+    "url": "https://doi.org/10.1002/14651858.cd004270.pub2"
+  },
+  "data_from": {
+    "citation": "metadat, dat.steurer2006: each trial's log hazard ratio and its standard error as printed, with first author and year as the study label.",
+    "url": "https://wviechtb.github.io/metadat/reference/dat.steurer2006.html"
+  },
+  "published": [
+    {
+      "pathway": {"model": "Common effect", "method": "IV", "metric": "HR"},
+      "where": "metadat, dat.steurer2006 reference page, examples: metagen(lnHR, selnHR) with RevMan 5 settings, common-effect model",
+      "url": "https://wviechtb.github.io/metadat/reference/dat.steurer2006.html",
+      "values": [
+        {"quantity": "ratio_scale.estimate", "value": 0.89, "places": 2},
+        {"quantity": "ratio_scale.ci_lower", "value": 0.78, "places": 2},
+        {"quantity": "ratio_scale.ci_upper", "value": 1.01, "places": 2},
+        {"quantity": "summary.zval", "value": -1.82, "places": 2},
+        {"quantity": "summary.pval", "value": 0.0688, "places": 4},
+        {"quantity": "summary.q", "value": 3.62, "places": 2},
+        {"quantity": "summary.i2", "value": 17, "places": 0}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "michael2013",
+  "title": "Does a brain image make an article more persuasive?",
+  "summary": "12 experiments · two groups · mean differences already computed (agreement, 1 to 4)",
+  "description": "In each experiment, people read an article claiming that brain imaging can detect lies, with or without a superfluous brain image, and rated their agreement with its conclusion from 1 (strongly disagree) to 4 (strongly agree). Each row gives the mean difference, image minus no image, with its sampling variance. The rows are the original experiment by McCabe and Castel (2008), entered as two rows for its two critique conditions, and ten replications by Michael and colleagues. The table takes standard errors, so each one here is the square root of metadat's variance, written to 10 decimal places. metadat's reference page fits a random-effects model (REML) and prints the results to 2 decimal places, and those are the published values checked here.",
+  "table": "two_group_precomputed_md",
+  "labels": {"outcome": "agreement with the article", "treatment": "brain image", "control": "no brain image"},
+  "source": {
+    "citation": "Michael RB, Newman EJ, Vuorre M, Cumming G, Garry M. On the (non)persuasive power of a brain image. Psychonomic Bulletin & Review 2013;20(4):720-725.",
+    "url": "https://doi.org/10.3758/s13423-013-0391-6"
+  },
+  "data_from": {
+    "citation": "metadat, dat.michael2013: each experiment's mean difference, and the square root of its sampling variance, labelled by citation, experiment and subgroup.",
+    "url": "https://wviechtb.github.io/metadat/reference/dat.michael2013.html"
+  },
+  "published": [
+    {
+      "pathway": {"model": "Random effects", "method": "IV", "metric": "MD"},
+      "where": "metadat, dat.michael2013 reference page, examples: print(rma(yi, vi), digits=2), random-effects model (REML)",
+      "url": "https://wviechtb.github.io/metadat/reference/dat.michael2013.html",
+      "values": [
+        {"quantity": "summary.estimate", "value": 0.07, "places": 2},
+        {"quantity": "summary.se", "value": 0.03, "places": 2},
+        {"quantity": "summary.zval", "value": 1.94, "places": 2},
+        {"quantity": "summary.pval", "value": 0.05, "places": 2},
+        {"quantity": "summary.ci_lower", "value": -0.00, "places": 2},
+        {"quantity": "summary.ci_upper", "value": 0.14, "places": 2},
+        {"quantity": "summary.tau2", "value": 0.00, "places": 2},
+        {"quantity": "summary.i2", "value": 28.92, "places": 2},
+        {"quantity": "summary.h2", "value": 1.41, "places": 2},
+        {"quantity": "summary.q", "value": 15.73, "places": 2}
+      ]
+    }
+  ]
+}

@@ -83,3 +83,14 @@ the same options.
 - The sentences for the new metrics (IRR, IRD, IRSD, HR, POR) state the
   assumption their source names: constant rates, proportional hazards,
   proportional odds.
+- **Published examples** (owner, 2026-11-30, second PR of #199): Casebook
+  takes data sets that come as estimates, dat.steurer2006 (HR, common
+  effect, as its page pools them with the meta package under RevMan 5's
+  settings), dat.bangertdrowns2004 (Hedges' g) and dat.michael2013 (MD),
+  and dat.hart1999's log rate ratios and rate differences from `escalc`.
+  Where a data set gives variances, the example holds `sqrt(vi)` to 10
+  decimals, since at 6 a printed Q is missed by more than half a unit and the
+  tolerance is not widened. dat.raudenbush1985 is not used (its page does not
+  say whether its SMDs are g or d), nor dat.baskerville2012 (SMDs of change
+  scores, from randomized and cohort studies together). The other metrics
+  are checked against metafor only.

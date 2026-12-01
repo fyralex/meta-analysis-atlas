@@ -189,6 +189,39 @@ def test_the_continuous_checks_have_their_kind_and_data_set(test_id: str, kind: 
     assert (proof.kind_of(test_id), proof.dataset_of(test_id)) == (kind, dataset)
 
 
+# The precomputed pathways' checks (#199): the data set is last in the id of both the R-code and the by-hand checks,
+# since one test runs every metric on its own data; each published check is on its Casebook example
+@pytest.mark.parametrize(
+    ("test_id", "kind", "dataset"),
+    [
+        (
+            V + "test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Random effects-IV-HR-"
+            "steurer2006]",
+            "r_code",
+            "steurer2006",
+        ),
+        (
+            V + "test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Common effect-IV-IRD-"
+            "hart1999]",
+            "r_code",
+            "hart1999",
+        ),
+        (
+            V + "test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Common effect-IV-OR-bcg]",
+            "by_hand",
+            "bcg",
+        ),
+        (V + "test_hazard_ratio_reproduces_the_steurer_reference_page", "published", "steurer2006"),
+        (V + "test_hedges_g_reproduces_the_bangertdrowns_reference_page", "published", "bangertdrowns2004"),
+        (V + "test_mean_difference_reproduces_the_michael_reference_page", "published", "michael2013"),
+        (V + "test_rate_ratio_reproduces_the_hart_reference_page", "published", "hart1999_irr"),
+        (V + "test_rate_difference_reproduces_the_hart_reference_page", "published", "hart1999_ird"),
+    ],
+)
+def test_the_precomputed_checks_have_their_kind_and_data_set(test_id: str, kind: str, dataset: str) -> None:
+    assert (proof.kind_of(test_id), proof.dataset_of(test_id)) == (kind, dataset)
+
+
 def test_the_binary_r_code_checks_still_run_on_the_bcg_trials() -> None:
     assert proof.dataset_of(V + "test_every_pathway_equals_metafor_called_directly[Common effect-IV-OR]") == "bcg"
 

@@ -1,0 +1,34 @@
+{
+  "id": "bangertdrowns2004",
+  "title": "Writing-to-learn and academic achievement",
+  "summary": "48 studies · two groups · standardized mean differences already computed (Hedges' g)",
+  "description": "Each study compares students taught with more writing tasks against students given conventional instruction, on a measure of academic achievement in the subject taught, and gives a standardized mean difference with its sampling variance; positive values favour writing-to-learn. metadat's values are bias-corrected, so they are Hedges' g. The article gives only each study's total size, so metadat computed the variances assuming two groups of equal size. The table takes standard errors, so each one here is the square root of metadat's variance, written to 10 decimal places so that no value printed on the page is lost to rounding. metadat's reference page fits a random-effects model (REML) to these estimates, and those are the published values checked here.",
+  "table": "two_group_precomputed_smd_g",
+  "labels": {"outcome": "academic achievement", "treatment": "writing-to-learn", "control": "conventional instruction"},
+  "source": {
+    "citation": "Bangert-Drowns RL, Hurley MM, Wilkinson B. The effects of school-based writing-to-learn interventions on academic achievement: a meta-analysis. Review of Educational Research 2004;74(1):29-58.",
+    "url": "https://doi.org/10.3102/00346543074001029"
+  },
+  "data_from": {
+    "citation": "metadat, dat.bangertdrowns2004: each study's standardized mean difference, and the square root of its sampling variance, labelled by study number, author and year.",
+    "url": "https://wviechtb.github.io/metadat/reference/dat.bangertdrowns2004.html"
+  },
+  "published": [
+    {
+      "pathway": {"model": "Random effects", "method": "IV", "metric": "SMD_G"},
+      "where": "metadat, dat.bangertdrowns2004 reference page, examples: rma(yi, vi), random-effects model (REML)",
+      "url": "https://wviechtb.github.io/metadat/reference/dat.bangertdrowns2004.html",
+      "values": [
+        {"quantity": "summary.estimate", "value": 0.2219, "places": 4},
+        {"quantity": "summary.se", "value": 0.0460, "places": 4},
+        {"quantity": "summary.zval", "value": 4.8209, "places": 4},
+        {"quantity": "summary.ci_lower", "value": 0.1317, "places": 4},
+        {"quantity": "summary.ci_upper", "value": 0.3122, "places": 4},
+        {"quantity": "summary.tau2", "value": 0.0499, "places": 4},
+        {"quantity": "summary.i2", "value": 58.37, "places": 2},
+        {"quantity": "summary.h2", "value": 2.40, "places": 2},
+        {"quantity": "summary.q", "value": 107.1061, "places": 4}
+      ]
+    }
+  ]
+}

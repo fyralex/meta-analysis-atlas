@@ -317,7 +317,14 @@ def test_mantel_haenszel_reproduces_rothman_table_15_1(client: TestClient, metri
 
 
 def test_every_published_value_in_the_other_examples_is_checked() -> None:
-    assert set(EXAMPLES.by_id) == {"bcg", "yusuf1985", "rothman2008", "normand1999", "curtis1998"}
+    assert set(EXAMPLES.by_id) == {
+        "bcg",
+        "yusuf1985",
+        "rothman2008",
+        "normand1999",
+        "curtis1998",
+        *PRECOMPUTED_EXAMPLES,
+    }
     assert [(e.pathway.method, e.pathway.metric) for e in YUSUF.published] == [("PETO", "PETO")]
     assert [(e.pathway.method, e.pathway.metric) for e in ROTHMAN.published] == [("MH", "RD"), ("MH", "RR")]
 
@@ -612,13 +619,15 @@ def test_the_curtis_example_is_metadats_dat_curtis1998(tmp_path: Path) -> None:
     assert len(CURTIS.studies) == 102
 
 
-def run_published(client: TestClient, studies: list[dict[str, Any]], entry: Published) -> dict[str, Any]:
+def run_published(
+    client: TestClient, studies: list[dict[str, Any]], entry: Published, datatype: str = plans.ARM
+) -> dict[str, Any]:
     """/run with the options the source printed its values at: its level, and its estimator if not the default."""
     options: dict[str, Any] = {"level": entry.level}
     if entry.estimator is not None:
         options["estimator"] = entry.estimator
     p = entry.pathway
-    return run(client, pathway(p.model, p.method, p.metric), studies, options=options)
+    return run(client, pathway(p.model, p.method, p.metric, datatype), studies, options=options)
 
 
 @pytest.mark.parametrize("metric", ["MD", "SMD_G", "ROM"])
@@ -827,6 +836,108 @@ def test_precomputed_estimators_and_intervals_equal_metafor(
     out = run(client, pathway(plans.RANDOM, "IV", "IRD", plans.PRECOMPUTED), estimates["IRD"], options=options)
     assert out["options"] == options
     assert_matches_r(out, tmp_path)
+
+
+# ---- published values for the precomputed pathways (#199): five Casebook examples ------------------------------------
+#
+# Owner's choice (#199): data sets that come as estimates, plus dat.hart1999's rates through escalc(). Each page prints
+# its results rounded (2 or 4 decimals, as each entry's `places` says), compared to half a unit in the last place.
+# Where metadat gives variances, the CSV holds sqrt(vi) to 10 decimals: at 6, Bangert-Drowns' Q is 107.1060 against
+# the printed 107.1061, and the tolerance is not loosened for it (owner, #199). dat.steurer2006's page pools with the
+# meta package under RevMan 5's settings, a common-effect inverse-variance model, which is rma(method = "EE").
+# The other metrics have no such page and are checked against metafor only (above).
+
+PRECOMPUTED_EXAMPLES = {
+    "steurer2006": "HR",
+    "bangertdrowns2004": "SMD_G",
+    "michael2013": "MD",
+    "hart1999_irr": "IRR",
+    "hart1999_ird": "IRD",
+}
+# each example's rows as R builds them from metadat: the printed log HRs and SEs, or each estimate with the square
+# root of its variance to 10 decimals
+PRECOMPUTED_EXAMPLES_R = {
+    "steurer2006": "local({ s <- metadat::dat.steurer2006; data.frame(study = paste(s$author, s$year), yi = s$lnHR,"
+    " sei = s$selnHR) })",
+    "bangertdrowns2004": "local({ s <- metadat::dat.bangertdrowns2004; data.frame(study = paste(s$id, s$author,"
+    " s$year), yi = s$yi, sei = round(sqrt(s$vi), 10)) })",
+    "michael2013": "local({ s <- metadat::dat.michael2013; data.frame(study = s$Study, yi = s$yi,"
+    " sei = round(sqrt(s$vi), 10)) })",
+    **{
+        f"hart1999_{measure.lower()}": f"local({{ s <- metadat::dat.hart1999; {ESTIMATES_R[measure]} -> e;"
+        " data.frame(study = s$study, yi = round(as.numeric(e$yi), 10), sei = round(sqrt(as.numeric(e$vi)), 10)) })"
+        for measure in ("IRR", "IRD")
+    },
+}
+
+
+@pytest.fixture(scope="module")
+def precomputed_examples(tmp_path_factory: pytest.TempPathFactory) -> dict[str, list[dict[str, Any]]]:
+    """Each precomputed example's rows as R builds them from metadat, from one Rscript run."""
+    parts = ",\n".join(f"  {json.dumps(key)} = {code}" for key, code in PRECOMPUTED_EXAMPLES_R.items())
+    code = (
+        "suppressPackageStartupMessages(library(metafor))\nout <- list(\n"
+        + parts
+        + "\n)\ncat(jsonlite::toJSON(out, dataframe = 'rows', digits = NA))\n"
+    )
+    found: dict[str, list[dict[str, Any]]] = rscript(code, tmp_path_factory.mktemp("precomputed_examples"))
+    return found
+
+
+@pytest.mark.parametrize("example_id", list(PRECOMPUTED_EXAMPLES))
+def test_each_precomputed_example_is_its_metadat_data_set(
+    precomputed_examples: dict[str, list[dict[str, Any]]], example_id: str
+) -> None:
+    """The example file holds exactly the rows R builds from metadat: same labels, same order, same numbers."""
+    studies, want = EXAMPLES.by_id[example_id].studies, precomputed_examples[example_id]
+    assert [s["study"] for s in studies] == [w["study"] for w in want]
+    for column in ("yi", "sei"):
+        assert [s[column] for s in studies] == pytest.approx([w[column] for w in want], rel=1e-12, abs=1e-12)
+
+
+def run_precomputed_example(client: TestClient, example_id: str) -> tuple[dict[str, Any], Published]:
+    example = EXAMPLES.by_id[example_id]
+    entry = published_in(example, "IV", PRECOMPUTED_EXAMPLES[example_id])
+    out = run_published(client, list(example.studies), entry, plans.PRECOMPUTED)
+    assert out["summary"]["k"] == example.count
+    return out, entry
+
+
+def test_hazard_ratio_reproduces_the_steurer_reference_page(client: TestClient) -> None:
+    out, entry = run_precomputed_example(client, "steurer2006")
+    assert entry.pathway.model == plans.COMMON
+    assert_published(out, entry)
+
+
+def test_hedges_g_reproduces_the_bangertdrowns_reference_page(client: TestClient) -> None:
+    out, entry = run_precomputed_example(client, "bangertdrowns2004")
+    assert (entry.pathway.model, entry.estimator) == (plans.RANDOM, None)
+    assert_published(out, entry)
+
+
+def test_mean_difference_reproduces_the_michael_reference_page(client: TestClient) -> None:
+    out, entry = run_precomputed_example(client, "michael2013")
+    assert (entry.pathway.model, entry.estimator) == (plans.RANDOM, None)
+    assert_published(out, entry)
+
+
+def test_rate_ratio_reproduces_the_hart_reference_page(client: TestClient) -> None:
+    out, entry = run_precomputed_example(client, "hart1999_irr")
+    assert (entry.pathway.model, entry.estimator) == (plans.RANDOM, None)
+    assert_published(out, entry)
+
+
+def test_rate_difference_reproduces_the_hart_reference_page(client: TestClient) -> None:
+    out, entry = run_precomputed_example(client, "hart1999_ird")
+    assert (entry.pathway.model, entry.estimator) == (plans.RANDOM, None)
+    assert_published(out, entry)
+
+
+def test_every_published_value_in_the_precomputed_examples_is_checked() -> None:
+    for example_id, metric in PRECOMPUTED_EXAMPLES.items():
+        example = EXAMPLES.by_id[example_id]
+        assert [(e.pathway.method, e.pathway.metric) for e in example.published] == [("IV", metric)], example_id
+        assert all(e.level == 95 for e in example.published)
 
 
 # ---- failures --------------------------------------------------------------------------------------------------------

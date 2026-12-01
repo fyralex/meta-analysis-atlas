@@ -225,6 +225,41 @@ def test_the_continuous_examples_are_listed_now_their_pathways_are_runnable() ->
     assert keys(found["bcg"]["runs_with"]) == keys(runnable("Binary"))
 
 
+# ---- the precomputed examples (#199): each fits only its own metric's pathways ----------------------------------------
+
+PRECOMPUTED = {
+    "steurer2006": ("Time-to-event", "HR", 4, "Common effect"),
+    "bangertdrowns2004": ("Continuous", "SMD_G", 48, "Random effects"),
+    "michael2013": ("Continuous", "MD", 12, "Random effects"),
+    "hart1999_irr": ("Count / person-time", "IRR", 6, "Random effects"),
+    "hart1999_ird": ("Count / person-time", "IRD", 6, "Random effects"),
+}
+
+
+def test_the_precomputed_examples_load_but_wait_for_the_map() -> None:
+    """Checked now; not listed or served until the map PR makes the precomputed pathways runnable."""
+    by_id = Examples(DEFAULT_EXAMPLES_DIR, MapData(DEFAULT_SPEC_DIR)).by_id
+    app = client()
+    listed = {e["id"] for e in app.get("/api/v1/examples").json()["examples"]}
+    for example_id, (_, metric, count, model) in PRECOMPUTED.items():
+        example = by_id[example_id]
+        assert example.count == count
+        assert [(p.model, p.method, p.metric) for p in example.published_for] == [(model, "IV", metric)]
+        assert example.runs_with == []
+        assert example_id not in listed
+        assert app.get(f"/api/v1/examples/{example_id}").status_code == 404
+
+
+def test_a_precomputed_example_runs_only_with_its_own_metric(runnable_spec: Path) -> None:
+    """Every metric's table has the same columns; the example's table names its metric, so a log hazard ratio is
+    never offered as, say, a log odds ratio, and a mean difference never as Hedges' g."""
+    by_id = Examples(DEFAULT_EXAMPLES_DIR, MapData(runnable_spec)).by_id
+    for example_id, (outcome, metric, _, _) in PRECOMPUTED.items():
+        runs_with = by_id[example_id].runs_with
+        assert {(p.datatype, p.outcome, p.metric) for p in runs_with} == {("Precomputed estimate", outcome, metric)}
+        assert {p.model for p in runs_with} == {"Common effect", "Random effects"}
+
+
 def test_an_example_with_a_mean_of_0_does_not_run_with_the_ratio_of_means(tmp_path: Path, runnable_spec: Path) -> None:
     folder = tmp_path / "normand1999"
     shutil.copytree(DEFAULT_EXAMPLES_DIR / "normand1999", folder)
