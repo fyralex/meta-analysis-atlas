@@ -127,14 +127,23 @@ doesn't fit, or that names an estimator for a pathway without random effects.
 Published values may be for a pathway the plan builder supports that the map doesn't make
 runnable yet, so the validation tests can check them first (as they did for #198). An example
 that runs with no runnable pathway is loaded and checked, but not listed or served (404) until
-the map makes one of its pathways runnable. All five examples are listed today.
+the map makes one of its pathways runnable. Five examples are listed today; the five with
+estimates already computed (#199) wait for the map PR that makes their pathways runnable.
 
 The examples are the BCG vaccine trials (`metadat::dat.bcg`), the beta-blocker trials of
 Yusuf et al. 1985, table 6 (`dat.yusuf1985`), Rothman et al.'s Table 15-1 (from the metafor
 project's analysis page), and, for a continuous outcome (#198), the stroke-unit trials of
 Normand 1999 (`dat.normand1999`; REML values for MD, Hedges' g and ROM) and the elevated-CO2
 comparisons of Hedges, Gurevitch & Curtis 1999 (`dat.curtis1998`; ROM with
-DerSimonian-Laird). The files from metadat were written by R, and a validation test checks
+DerSimonian-Laird). With each study's estimate already computed (#199), each example fits
+only its own metric's table: the purine-analogue trials of Steurer et al. 2006
+(`dat.steurer2006`; log HRs as printed, common effect, the page's meta package output under
+RevMan 5 settings), the writing-to-learn studies of Bangert-Drowns et al. 2004
+(`dat.bangertdrowns2004`; Hedges' g, REML), the brain-image experiments of Michael et al. 2013
+(`dat.michael2013`; MD, REML, printed to 2 decimals), and Hart et al.'s warfarin trials 1999
+as escalc() estimates (`hart1999_irr` and `hart1999_ird`; log rate ratio and rate difference,
+REML). Where metadat gives variances, the CSV holds their square roots to 10 decimals: at 6,
+Bangert-Drowns' Q misses the printed value by more than half a unit (owner, #199). The files from metadat were written by R, and a validation test checks
 each still equals its source. metadat's pages are built with metafor 5, so their ROM values
 include escalc's default bias correction (decision 0022).
 
@@ -162,9 +171,12 @@ test `RUNNABLE` in `spec/build_map.py` names for it:
   test) or `r_code` (the R code `/run` shows).
 - `dataset` is `bcg` (the BCG example), `double zero` (the same with one study that has no
   events in either group; the binary by-hand checks run on both), or, for a published-value check, the
-  example it runs on (`yusuf1985`, `rothman2008`, `normand1999`, `curtis1998`; `PUBLISHED_ON` in
-  `backend/tests/proof.py`, #185, #198). The continuous pathways' checks run on `normand1999`
-  (by hand, and the R code: `R_CODE_ON`). A test the
+  example it runs on (`yusuf1985`, `rothman2008`, `normand1999`, `curtis1998`, and for #199
+  `steurer2006`, `bangertdrowns2004`, `michael2013`, `hart1999_irr`, `hart1999_ird`;
+  `PUBLISHED_ON` in `backend/tests/proof.py`, #185, #198). The continuous pathways' checks run on
+  `normand1999` (by hand, and the R code: `R_CODE_ON`). The precomputed pathways' by-hand and
+  R-code checks name their data set last in their id (`bcg`, `normand1999`, `hart1999`,
+  `steurer2006`). A test the
   file can't place on a data set stops the run rather than being guessed.
 - `level` is the confidence level (%) a published-value check ran at, as its source prints
   (Rothman's Table 15-1 at 90); it is `null` for the other kinds, and for a check that didn't run.

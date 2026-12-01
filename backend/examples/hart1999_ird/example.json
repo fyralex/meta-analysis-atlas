@@ -1,0 +1,34 @@
+{
+  "id": "hart1999_ird",
+  "title": "Warfarin and stroke in atrial fibrillation: rate differences",
+  "summary": "6 trials · two groups · rate differences already computed (strokes per person-year)",
+  "description": "The same six trials as the rate-ratio example, with each row giving the trial's incidence rate difference, warfarin minus control, in strokes per person-year, and its standard error, computed by metafor's escalc() from the strokes and person-years metadat holds and written to 10 decimal places. Cochrane Handbook 6.7.1 notes that the time unit cancels out of a rate ratio, and that units should be shown with results; a rate difference keeps its unit, so it is read in strokes per person-year, the unit all six trials use. metadat's reference page fits a random-effects model (REML) to these rate differences, and those are the published values checked here.",
+  "table": "two_group_precomputed_ird",
+  "labels": {"outcome": "stroke", "treatment": "warfarin", "control": "placebo or control"},
+  "source": {
+    "citation": "Hart RG, Benavente O, McBride R, Pearce LA. Antithrombotic therapy to prevent stroke in patients with atrial fibrillation: a meta-analysis. Annals of Internal Medicine 1999;131(7):492-501.",
+    "url": "https://doi.org/10.7326/0003-4819-131-7-199910050-00003"
+  },
+  "data_from": {
+    "citation": "metadat, dat.hart1999: escalc(measure=\"IRD\") on the strokes and person-years of each group, labelled by trial name.",
+    "url": "https://wviechtb.github.io/metadat/reference/dat.hart1999.html"
+  },
+  "published": [
+    {
+      "pathway": {"model": "Random effects", "method": "IV", "metric": "IRD"},
+      "where": "metadat, dat.hart1999 reference page, examples: incidence rate differences, random-effects model (REML)",
+      "url": "https://wviechtb.github.io/metadat/reference/dat.hart1999.html",
+      "values": [
+        {"quantity": "summary.estimate", "value": -0.0339, "places": 4},
+        {"quantity": "summary.se", "value": 0.0081, "places": 4},
+        {"quantity": "summary.zval", "value": -4.1546, "places": 4},
+        {"quantity": "summary.ci_lower", "value": -0.0498, "places": 4},
+        {"quantity": "summary.ci_upper", "value": -0.0179, "places": 4},
+        {"quantity": "summary.tau2", "value": 0.0002, "places": 4},
+        {"quantity": "summary.i2", "value": 50.75, "places": 2},
+        {"quantity": "summary.h2", "value": 2.03, "places": 2},
+        {"quantity": "summary.q", "value": 10.1606, "places": 4}
+      ]
+    }
+  ]
+}

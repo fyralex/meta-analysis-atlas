@@ -1,0 +1,39 @@
+{
+  "id": "hart1999_irr",
+  "title": "Warfarin and stroke in atrial fibrillation: rate ratios",
+  "summary": "6 trials · two groups · log rate ratios already computed (strokes per person-year)",
+  "description": "Each trial compares adjusted-dose warfarin with placebo or a control group in people with atrial fibrillation, counting strokes over the person-years of follow-up. Each row gives the trial's log incidence rate ratio and its standard error, computed by metafor's escalc() from the strokes and person-years metadat holds, and written to 10 decimal places. metadat's reference page computes the same estimates, fits a random-effects model (REML), and gives the rate ratio back-transformed; those are the published values checked here. Analysing rates assumes the risk of stroke is the same for every participant and over time (Cochrane Handbook 10.8).",
+  "table": "two_group_precomputed_irr",
+  "labels": {"outcome": "stroke", "treatment": "warfarin", "control": "placebo or control"},
+  "source": {
+    "citation": "Hart RG, Benavente O, McBride R, Pearce LA. Antithrombotic therapy to prevent stroke in patients with atrial fibrillation: a meta-analysis. Annals of Internal Medicine 1999;131(7):492-501.",
+    "url": "https://doi.org/10.7326/0003-4819-131-7-199910050-00003"
+  },
+  "data_from": {
+    "citation": "metadat, dat.hart1999: escalc(measure=\"IRR\") on the strokes and person-years of each group, labelled by trial name.",
+    "url": "https://wviechtb.github.io/metadat/reference/dat.hart1999.html"
+  },
+  "published": [
+    {
+      "pathway": {"model": "Random effects", "method": "IV", "metric": "IRR"},
+      "where": "metadat, dat.hart1999 reference page, examples: log incidence rate ratios, random-effects model (REML), and predict(res, transf=exp)",
+      "url": "https://wviechtb.github.io/metadat/reference/dat.hart1999.html",
+      "values": [
+        {"quantity": "summary.estimate", "value": -1.0168, "places": 4},
+        {"quantity": "summary.se", "value": 0.1635, "places": 4},
+        {"quantity": "summary.zval", "value": -6.2206, "places": 4},
+        {"quantity": "summary.ci_lower", "value": -1.3372, "places": 4},
+        {"quantity": "summary.ci_upper", "value": -0.6964, "places": 4},
+        {"quantity": "summary.tau2", "value": 0, "places": 4},
+        {"quantity": "summary.i2", "value": 0.0, "places": 2},
+        {"quantity": "summary.h2", "value": 1.0, "places": 2},
+        {"quantity": "summary.q", "value": 2.9625, "places": 4},
+        {"quantity": "ratio_scale.estimate", "value": 0.3617, "places": 4},
+        {"quantity": "ratio_scale.ci_lower", "value": 0.2626, "places": 4},
+        {"quantity": "ratio_scale.ci_upper", "value": 0.4984, "places": 4},
+        {"quantity": "ratio_scale.pi_lower", "value": 0.2626, "places": 4},
+        {"quantity": "ratio_scale.pi_upper", "value": 0.4984, "places": 4}
+      ]
+    }
+  ]
+}

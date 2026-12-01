@@ -83,9 +83,17 @@ DATASETS = {
     "rothman2008": "tolbutamide trial by age (Rothman et al. 2008, Table 15-1)",
     "normand1999": "stroke-unit trials and length of stay (Normand 1999)",
     "curtis1998": "experiments on elevated CO2 and woody plant mass (Hedges, Gurevitch & Curtis 1999)",
+    "hart1999": "warfarin trials, strokes per person-year (Hart et al. 1999), as escalc() estimates",
+    "steurer2006": "purine analogue trials, log hazard ratios (Steurer et al. 2006)",
+    "bangertdrowns2004": "writing-to-learn studies, Hedges' g (Bangert-Drowns et al. 2004)",
+    "michael2013": "brain-image experiments, mean differences (Michael et al. 2013)",
+    "hart1999_irr": "warfarin trials, log rate ratios (Hart et al. 1999)",
+    "hart1999_ird": "warfarin trials, rate differences (Hart et al. 1999)",
 }
 # the R-code checks for a continuous outcome run on the stroke-unit trials (#198); the others on the BCG trials
 R_CODE_ON = {"test_every_continuous_pathway_equals_metafor_called_directly": "normand1999"}
+# the R-code checks that run each pathway on its own data set, named last in the id (#199)
+R_CODE_BY_ID = {"test_every_precomputed_pathway_equals_metafor_called_directly"}
 # each published-value test, by its function's name, and the example it runs on (#185)
 PUBLISHED_ON = {
     "test_random_effects_risk_ratio_reproduces_the_rma_uni_reference_page": "bcg",
@@ -95,19 +103,25 @@ PUBLISHED_ON = {
     "test_mantel_haenszel_reproduces_rothman_table_15_1": "rothman2008",
     "test_random_effects_reproduces_the_normand_reference_page": "normand1999",
     "test_ratio_of_means_reproduces_the_curtis_reference_page": "curtis1998",
+    "test_hazard_ratio_reproduces_the_steurer_reference_page": "steurer2006",
+    "test_hedges_g_reproduces_the_bangertdrowns_reference_page": "bangertdrowns2004",
+    "test_mean_difference_reproduces_the_michael_reference_page": "michael2013",
+    "test_rate_ratio_reproduces_the_hart_reference_page": "hart1999_irr",
+    "test_rate_difference_reproduces_the_hart_reference_page": "hart1999_ird",
 }
 
 
 def dataset_of(test_id: str) -> str:
-    """A by-hand check names its data set last in its id ([...-bcg], [...-double zero], [...-normand1999]); an
-    R-code check runs on the example `R_CODE_ON` gives it, or the BCG trials; each published-value check on the
-    example `PUBLISHED_ON` gives it.
+    """A by-hand check names its data set last in its id ([...-bcg], [...-double zero], [...-normand1999]), and so
+    does an R-code check in `R_CODE_BY_ID` (the precomputed ones, #199); any other R-code check runs on the example
+    `R_CODE_ON` gives it, or the BCG trials; each published-value check on the example `PUBLISHED_ON`
+    gives it.
 
     An id that names no known data set is an error, not a guess (#176 audit).
     """
     kind = kind_of(test_id)
     function = test_id.split("::", 1)[1].split("[", 1)[0]
-    if kind == "r_code":
+    if kind == "r_code" and function not in R_CODE_BY_ID:
         return R_CODE_ON.get(function, "bcg")
     if kind == "published":
         if function in PUBLISHED_ON:
