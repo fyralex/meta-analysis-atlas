@@ -1,0 +1,446 @@
+{
+ "id": "normand1999",
+ "title": "Stroke units and length of hospital stay",
+ "summary": "9 trials of specialist stroke care · two groups · measured outcome (days)",
+ "source": {
+  "citation": "Normand SLT. Meta-analysis: formulating, evaluating, combining, and reporting. Statistics in Medicine 1999;18(3):321-359.",
+  "url": "https://doi.org/10.1002/(sici)1097-0258(19990215)18:3<321::aid-sim28>3.0.co;2-p"
+ },
+ "count": 9,
+ "runs_with": [
+  {
+   "framework": "1. Interventional (effect of an intervention)",
+   "group": "Two groups (pairwise)",
+   "datatype": "Arm-level summary data",
+   "outcome": "Continuous",
+   "model": "Common effect",
+   "method": "IV",
+   "metric": "MD"
+  },
+  {
+   "framework": "1. Interventional (effect of an intervention)",
+   "group": "Two groups (pairwise)",
+   "datatype": "Arm-level summary data",
+   "outcome": "Continuous",
+   "model": "Random effects",
+   "method": "IV",
+   "metric": "MD"
+  },
+  {
+   "framework": "1. Interventional (effect of an intervention)",
+   "group": "Two groups (pairwise)",
+   "datatype": "Arm-level summary data",
+   "outcome": "Continuous",
+   "model": "Common effect",
+   "method": "IV",
+   "metric": "SMD_G"
+  },
+  {
+   "framework": "1. Interventional (effect of an intervention)",
+   "group": "Two groups (pairwise)",
+   "datatype": "Arm-level summary data",
+   "outcome": "Continuous",
+   "model": "Random effects",
+   "method": "IV",
+   "metric": "SMD_G"
+  },
+  {
+   "framework": "1. Interventional (effect of an intervention)",
+   "group": "Two groups (pairwise)",
+   "datatype": "Arm-level summary data",
+   "outcome": "Continuous",
+   "model": "Common effect",
+   "method": "IV",
+   "metric": "SMD_D"
+  },
+  {
+   "framework": "1. Interventional (effect of an intervention)",
+   "group": "Two groups (pairwise)",
+   "datatype": "Arm-level summary data",
+   "outcome": "Continuous",
+   "model": "Random effects",
+   "method": "IV",
+   "metric": "SMD_D"
+  },
+  {
+   "framework": "1. Interventional (effect of an intervention)",
+   "group": "Two groups (pairwise)",
+   "datatype": "Arm-level summary data",
+   "outcome": "Continuous",
+   "model": "Common effect",
+   "method": "IV",
+   "metric": "SMDH"
+  },
+  {
+   "framework": "1. Interventional (effect of an intervention)",
+   "group": "Two groups (pairwise)",
+   "datatype": "Arm-level summary data",
+   "outcome": "Continuous",
+   "model": "Random effects",
+   "method": "IV",
+   "metric": "SMDH"
+  },
+  {
+   "framework": "1. Interventional (effect of an intervention)",
+   "group": "Two groups (pairwise)",
+   "datatype": "Arm-level summary data",
+   "outcome": "Continuous",
+   "model": "Common effect",
+   "method": "IV",
+   "metric": "SMD1"
+  },
+  {
+   "framework": "1. Interventional (effect of an intervention)",
+   "group": "Two groups (pairwise)",
+   "datatype": "Arm-level summary data",
+   "outcome": "Continuous",
+   "model": "Random effects",
+   "method": "IV",
+   "metric": "SMD1"
+  },
+  {
+   "framework": "1. Interventional (effect of an intervention)",
+   "group": "Two groups (pairwise)",
+   "datatype": "Arm-level summary data",
+   "outcome": "Continuous",
+   "model": "Common effect",
+   "method": "IV",
+   "metric": "ROM"
+  },
+  {
+   "framework": "1. Interventional (effect of an intervention)",
+   "group": "Two groups (pairwise)",
+   "datatype": "Arm-level summary data",
+   "outcome": "Continuous",
+   "model": "Random effects",
+   "method": "IV",
+   "metric": "ROM"
+  }
+ ],
+ "published_for": [
+  {
+   "model": "Random effects",
+   "method": "IV",
+   "metric": "MD"
+  },
+  {
+   "model": "Random effects",
+   "method": "IV",
+   "metric": "SMD_G"
+  },
+  {
+   "model": "Random effects",
+   "method": "IV",
+   "metric": "ROM"
+  }
+ ],
+ "description": "Each trial gives the mean and standard deviation of the length of hospital stay, in days, for stroke patients under specialist stroke-unit care and under routine care. metadat's reference page for these data fits random-effects models (REML) to the mean difference, the standardized mean difference (Hedges' g) and the ratio of means, and those are the published values checked here. Every mean is above 0, so the ratio of means can be used.",
+ "data_from": {
+  "citation": "metadat, dat.normand1999: the mean, standard deviation and size of each group, with the trial's source as the study label.",
+  "url": "https://wviechtb.github.io/metadat/reference/dat.normand1999.html"
+ },
+ "labels": {
+  "outcome": "length of hospital stay",
+  "treatment": "specialist care",
+  "control": "routine care"
+ },
+ "published": [
+  {
+   "pathway": {
+    "model": "Random effects",
+    "method": "IV",
+    "metric": "MD"
+   },
+   "where": "metadat, dat.normand1999 reference page, examples: mean differences, random-effects model (REML)",
+   "url": "https://wviechtb.github.io/metadat/reference/dat.normand1999.html",
+   "level": 95.0,
+   "estimator": null,
+   "values": [
+    {
+     "quantity": "summary.estimate",
+     "value": -15.106,
+     "places": 4
+    },
+    {
+     "quantity": "summary.se",
+     "value": 8.9466,
+     "places": 4
+    },
+    {
+     "quantity": "summary.zval",
+     "value": -1.6885,
+     "places": 4
+    },
+    {
+     "quantity": "summary.pval",
+     "value": 0.0913,
+     "places": 4
+    },
+    {
+     "quantity": "summary.ci_lower",
+     "value": -32.6409,
+     "places": 4
+    },
+    {
+     "quantity": "summary.ci_upper",
+     "value": 2.4289,
+     "places": 4
+    },
+    {
+     "quantity": "summary.tau2",
+     "value": 684.6462,
+     "places": 4
+    },
+    {
+     "quantity": "summary.i2",
+     "value": 98.97,
+     "places": 2
+    },
+    {
+     "quantity": "summary.h2",
+     "value": 97.21,
+     "places": 2
+    },
+    {
+     "quantity": "summary.q",
+     "value": 238.9158,
+     "places": 4
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "model": "Random effects",
+    "method": "IV",
+    "metric": "SMD_G"
+   },
+   "where": "metadat, dat.normand1999 reference page, examples: standardized mean differences (measure \"SMD\", Hedges' g), random-effects model (REML)",
+   "url": "https://wviechtb.github.io/metadat/reference/dat.normand1999.html",
+   "level": 95.0,
+   "estimator": null,
+   "values": [
+    {
+     "quantity": "summary.estimate",
+     "value": -0.5371,
+     "places": 4
+    },
+    {
+     "quantity": "summary.se",
+     "value": 0.3087,
+     "places": 4
+    },
+    {
+     "quantity": "summary.zval",
+     "value": -1.7401,
+     "places": 4
+    },
+    {
+     "quantity": "summary.pval",
+     "value": 0.0818,
+     "places": 4
+    },
+    {
+     "quantity": "summary.ci_lower",
+     "value": -1.1421,
+     "places": 4
+    },
+    {
+     "quantity": "summary.ci_upper",
+     "value": 0.0679,
+     "places": 4
+    },
+    {
+     "quantity": "summary.tau2",
+     "value": 0.7908,
+     "places": 4
+    },
+    {
+     "quantity": "summary.i2",
+     "value": 95.49,
+     "places": 2
+    },
+    {
+     "quantity": "summary.h2",
+     "value": 22.2,
+     "places": 2
+    },
+    {
+     "quantity": "summary.q",
+     "value": 123.7293,
+     "places": 4
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "model": "Random effects",
+    "method": "IV",
+    "metric": "ROM"
+   },
+   "where": "metadat, dat.normand1999 reference page, examples: log ratios of means, random-effects model (REML), and predict(res, transf=exp)",
+   "url": "https://wviechtb.github.io/metadat/reference/dat.normand1999.html",
+   "level": 95.0,
+   "estimator": null,
+   "values": [
+    {
+     "quantity": "summary.estimate",
+     "value": -0.2177,
+     "places": 4
+    },
+    {
+     "quantity": "summary.se",
+     "value": 0.1179,
+     "places": 4
+    },
+    {
+     "quantity": "summary.zval",
+     "value": -1.8472,
+     "places": 4
+    },
+    {
+     "quantity": "summary.pval",
+     "value": 0.0647,
+     "places": 4
+    },
+    {
+     "quantity": "summary.ci_lower",
+     "value": -0.4487,
+     "places": 4
+    },
+    {
+     "quantity": "summary.ci_upper",
+     "value": 0.0133,
+     "places": 4
+    },
+    {
+     "quantity": "summary.tau2",
+     "value": 0.1082,
+     "places": 4
+    },
+    {
+     "quantity": "summary.i2",
+     "value": 94.36,
+     "places": 2
+    },
+    {
+     "quantity": "summary.h2",
+     "value": 17.74,
+     "places": 2
+    },
+    {
+     "quantity": "summary.q",
+     "value": 149.1398,
+     "places": 4
+    },
+    {
+     "quantity": "ratio_scale.estimate",
+     "value": 0.8,
+     "places": 2
+    },
+    {
+     "quantity": "ratio_scale.ci_lower",
+     "value": 0.64,
+     "places": 2
+    },
+    {
+     "quantity": "ratio_scale.ci_upper",
+     "value": 1.01,
+     "places": 2
+    },
+    {
+     "quantity": "ratio_scale.pi_lower",
+     "value": 0.41,
+     "places": 2
+    },
+    {
+     "quantity": "ratio_scale.pi_upper",
+     "value": 1.6,
+     "places": 2
+    }
+   ]
+  }
+ ],
+ "studies": [
+  {
+   "study": "Edinburgh",
+   "m1i": 55,
+   "sd1i": 47,
+   "n1i": 155,
+   "m2i": 75,
+   "sd2i": 64,
+   "n2i": 156
+  },
+  {
+   "study": "Orpington-Mild",
+   "m1i": 27,
+   "sd1i": 7,
+   "n1i": 31,
+   "m2i": 29,
+   "sd2i": 4,
+   "n2i": 32
+  },
+  {
+   "study": "Orpington-Moderate",
+   "m1i": 64,
+   "sd1i": 17,
+   "n1i": 75,
+   "m2i": 119,
+   "sd2i": 29,
+   "n2i": 71
+  },
+  {
+   "study": "Orpington-Severe",
+   "m1i": 66,
+   "sd1i": 20,
+   "n1i": 18,
+   "m2i": 137,
+   "sd2i": 48,
+   "n2i": 18
+  },
+  {
+   "study": "Montreal-Home",
+   "m1i": 14,
+   "sd1i": 8,
+   "n1i": 8,
+   "m2i": 18,
+   "sd2i": 11,
+   "n2i": 13
+  },
+  {
+   "study": "Montreal-Transfer",
+   "m1i": 19,
+   "sd1i": 7,
+   "n1i": 57,
+   "m2i": 18,
+   "sd2i": 4,
+   "n2i": 52
+  },
+  {
+   "study": "Newcastle",
+   "m1i": 52,
+   "sd1i": 45,
+   "n1i": 34,
+   "m2i": 41,
+   "sd2i": 34,
+   "n2i": 33
+  },
+  {
+   "study": "Umea",
+   "m1i": 21,
+   "sd1i": 16,
+   "n1i": 110,
+   "m2i": 31,
+   "sd2i": 27,
+   "n2i": 183
+  },
+  {
+   "study": "Uppsala",
+   "m1i": 30,
+   "sd1i": 27,
+   "n1i": 60,
+   "m2i": 23,
+   "sd2i": 20,
+   "n2i": 52
+  }
+ ]
+}

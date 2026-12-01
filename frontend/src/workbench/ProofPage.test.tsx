@@ -4,20 +4,39 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { App } from "../App";
 import recorded from "./fixtures/proof.json";
 import { pathwayShort, RUNNABLE } from "./pathway";
-import { checkPassed, loadProof, PROOF_URL, publishedElsewhere, rows, type Proof } from "./proof";
+import {
+  checkPassed,
+  loadProof,
+  PROOF_URL,
+  publishedElsewhere,
+  rows,
+  type Proof,
+} from "./proof";
 
-// Proof (#167), read from a results file the validation run wrote (2026-11-30, with #185's checks: 12 of 12 pass),
+// Proof (#167), read from a results file the validation run wrote (2026-12-01, with #185's checks and #198's
+// continuous pathways: 24 of 24 pass),
 // with "uncommitted_changes" set to false, as in a release's run.
 
 const PAGE = { timeout: 15_000 };
 const RUN = recorded as Proof;
 const copy = (): Proof => structuredClone(RUN);
+// Curtis's data (#198): the random-effects ratio of means (DerSimonian-Laird), on the log scale as metadat prints it
+const CURTIS_LINE = [
+  "experiments on elevated CO2 and woody plant mass (Hedges, Gurevitch & Curtis 1999)",
+  "95%",
+  "0.2519",
+  "0.2519",
+  "Pass",
+];
 
 function serve(body: unknown, status = 200, type = "application/json") {
   const fetcher = vi.fn((input: string) => {
-    if (input !== PROOF_URL) return Promise.reject(new TypeError("Failed to fetch"));
+    if (input !== PROOF_URL)
+      return Promise.reject(new TypeError("Failed to fetch"));
     const text = typeof body === "string" ? body : JSON.stringify(body);
-    return Promise.resolve(new Response(text, { status, headers: { "Content-Type": type } }));
+    return Promise.resolve(
+      new Response(text, { status, headers: { "Content-Type": type } }),
+    );
   });
   vi.stubGlobal("fetch", fetcher);
   return fetcher;
@@ -35,12 +54,23 @@ const MAIN_TABLE = { name: /Each runnable analysis/ };
 
 /** The table row for a pathway, by its name. */
 async function rowFor(model: string, method: string, metric: string) {
-  const p = RUN.pathways.find((x) => x.pathway.model === model && x.pathway.method === method && x.pathway.metric === metric);
+  const p = RUN.pathways.find(
+    (x) =>
+      x.pathway.model === model &&
+      x.pathway.method === method &&
+      x.pathway.metric === metric,
+  );
   if (!p) throw new Error("no such pathway in the fixture");
   const table = await screen.findByRole("table", MAIN_TABLE);
   const header = within(table)
     .getAllByRole("rowheader")
-    .find((h) => h.textContent.startsWith(pathwayShort(p.pathway)) && h.textContent.includes(method === "IV" ? "Inverse" : method === "MH" ? "Mantel" : "Peto"));
+    .find(
+      (h) =>
+        h.textContent.startsWith(pathwayShort(p.pathway)) &&
+        h.textContent.includes(
+          method === "IV" ? "Inverse" : method === "MH" ? "Mantel" : "Peto",
+        ),
+    );
   if (!header) throw new Error("no row");
   return within(header.closest("tr") as HTMLElement);
 }
@@ -54,15 +84,29 @@ describe("Proof", PAGE, () => {
     serve(RUN);
     renderProof();
     const inside = screen.getByRole("navigation", { name: "Workbench" });
-    expect(within(inside).getByRole("link", { name: "Proof: how each analysis is checked" })).toHaveClass("active");
-    expect(await screen.findByRole("heading", { name: /runnable analyses pass/ })).toBeInTheDocument();
+    expect(
+      within(inside).getByRole("link", {
+        name: "Proof: how each analysis is checked",
+      }),
+    ).toHaveClass("active");
+    expect(
+      await screen.findByRole("heading", { name: /runnable analyses pass/ }),
+    ).toBeInTheDocument();
   });
 
   it("says all pass, with the run's date and versions, when every check passes", async () => {
     serve(RUN);
     renderProof();
-    expect(await screen.findByRole("heading", { name: "All 12 runnable analyses pass" })).toHaveClass("pf-pass");
-    expect(screen.getByText("Checked on 30 November 2026, with R 4.5.3 and metafor 5.0.1.")).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", {
+        name: "All 24 runnable analyses pass",
+      }),
+    ).toHaveClass("pf-pass");
+    expect(
+      screen.getByText(
+        "Checked on 1 December 2026, with R 4.5.3 and metafor 5.0.1.",
+      ),
+    ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /The test code/ })).toHaveAttribute(
       "href",
       `https://github.com/fyralex/meta-analysis-atlas/blob/${String(RUN.run.commit)}/backend/tests/test_validation.py`,
@@ -73,10 +117,18 @@ describe("Proof", PAGE, () => {
     serve(RUN);
     renderProof();
     const table = await screen.findByRole("table", MAIN_TABLE);
-    expect(within(table).getAllByRole("rowheader")).toHaveLength(RUNNABLE.length);
+    expect(within(table).getAllByRole("rowheader")).toHaveLength(
+      RUNNABLE.length,
+    );
     // metafor's rma.uni reference page: random-effects log risk ratio on dat.bcg
     const rr = await rowFor("Random effects", "IV", "RR");
-    expect(rr.getAllByRole("cell").map((c) => c.textContent)).toEqual(["−0.7145", "−0.7145", "Pass", "Pass · 2 data sets", "Pass"]);
+    expect(rr.getAllByRole("cell").map((c) => c.textContent)).toEqual([
+      "−0.7145",
+      "−0.7145",
+      "Pass",
+      "Pass · 2 data sets",
+      "Pass",
+    ]);
     const or = await rowFor("Common effect", "IV", "OR");
     expect(or.getAllByRole("cell").map((c) => c.textContent)).toEqual([
       "−0.4361",
@@ -85,35 +137,84 @@ describe("Proof", PAGE, () => {
       "Pass · 2 data sets",
       "Pass",
     ]);
-    expect(screen.queryByRole("heading", { name: "Checks that don't pass" })).not.toBeInTheDocument();
+    // a continuous pathway (#198): checked by hand on the stroke-unit trials only, published on Normand's and Curtis's
+    const rom = await rowFor("Random effects", "IV", "ROM");
+    expect(
+      rom
+        .getAllByRole("cell")
+        .slice(2)
+        .map((c) => c.textContent),
+    ).toEqual(["Pass · 2 data sets", "Pass", "Pass"]);
+    expect(
+      screen.queryByRole("heading", { name: "Checks that don't pass" }),
+    ).not.toBeInTheDocument();
   });
 
-  it("lists the published checks on Yusuf table 6 and Rothman Table 15-1 under their pathways (#185)", async () => {
+  it("lists the published checks on Yusuf table 6, Rothman Table 15-1 and Curtis's data under their pathways (#185, #198)", async () => {
     serve(RUN);
     renderProof();
     // Peto: the rma.peto page on the BCG trials, and Yusuf table 6
     const peto = await rowFor("Common effect", "PETO", "PETO");
-    expect(peto.getAllByRole("cell")[2]?.textContent).toBe("Pass · 2 data sets");
+    expect(peto.getAllByRole("cell")[2]?.textContent).toBe(
+      "Pass · 2 data sets",
+    );
     // MH RD: no published value on the BCG trials, its only one is Rothman's
     const rd = await rowFor("Common effect", "MH", "RD");
-    expect(rd.getAllByRole("cell").slice(1, 3).map((c) => c.textContent)).toEqual(["none printed", "Pass · other data"]);
+    expect(
+      rd
+        .getAllByRole("cell")
+        .slice(1, 3)
+        .map((c) => c.textContent),
+    ).toEqual(["none printed", "Pass · other data"]);
 
-    const other = screen.getByRole("table", { name: "Published values on other data" });
+    const other = screen.getByRole("table", {
+      name: "Published values on other data",
+    });
     const lines = within(other)
       .getAllByRole("row")
       .slice(1)
-      .map((r) => within(r).getAllByRole("cell").map((c) => c.textContent));
+      .map((r) =>
+        within(r)
+          .getAllByRole("cell")
+          .map((c) => c.textContent),
+      );
     expect(lines).toEqual([
-      ["tolbutamide trial by age (Rothman et al. 2008, Table 15-1)", "90%", "0.2818", "0.28", "Pass"],
-      ["tolbutamide trial by age (Rothman et al. 2008, Table 15-1)", "90%", "0.0349", "0.035", "Pass"],
-      ["beta-blocker trials (Yusuf et al. 1985, table 6)", "95%", "−0.0692", "−0.0692", "Pass"],
+      [
+        "tolbutamide trial by age (Rothman et al. 2008, Table 15-1)",
+        "90%",
+        "0.2818",
+        "0.28",
+        "Pass",
+      ],
+      [
+        "tolbutamide trial by age (Rothman et al. 2008, Table 15-1)",
+        "90%",
+        "0.0349",
+        "0.035",
+        "Pass",
+      ],
+      [
+        "beta-blocker trials (Yusuf et al. 1985, table 6)",
+        "95%",
+        "−0.0692",
+        "−0.0692",
+        "Pass",
+      ],
+      CURTIS_LINE,
     ]);
-    expect(publishedElsewhere(RUN).map((r) => r.pathway.metric)).toEqual(["RR", "RD", "PETO"]);
+    expect(publishedElsewhere(RUN).map((r) => r.pathway.metric)).toEqual([
+      "RR",
+      "RD",
+      "PETO",
+      "ROM",
+    ]);
   });
 
   it("shows a published check on other data that didn't run as missing, never a pass", async () => {
     const run = copy();
-    const rd = run.pathways.find((p) => p.pathway.method === "MH" && p.pathway.metric === "RD");
+    const rd = run.pathways.find(
+      (p) => p.pathway.method === "MH" && p.pathway.metric === "RD",
+    );
     const rothman = rd?.checks.find((c) => c.dataset === "rothman2008");
     if (!rd || !rothman) throw new Error("fixture changed");
     rothman.outcome = "missing";
@@ -122,57 +223,93 @@ describe("Proof", PAGE, () => {
     rd.status = "not passed";
     serve(run);
     renderProof();
-    expect(await screen.findByRole("heading", { name: "11 of 12 runnable analyses pass" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", {
+        name: "23 of 24 runnable analyses pass",
+      }),
+    ).toBeInTheDocument();
     const row = await rowFor("Common effect", "MH", "RD");
     expect(row.getAllByRole("cell")[2]?.textContent).toBe("Fails · other data");
-    const other = screen.getByRole("table", { name: "Published values on other data" });
+    const other = screen.getByRole("table", {
+      name: "Published values on other data",
+    });
     const line = within(other).getAllByRole("row")[2];
     if (!line) throw new Error("no row");
-    expect(within(line).getAllByRole("cell").map((c) => c.textContent)).toEqual([
+    expect(
+      within(line)
+        .getAllByRole("cell")
+        .map((c) => c.textContent),
+    ).toEqual([
       "tolbutamide trial by age (Rothman et al. 2008, Table 15-1)",
       "not recorded",
       "none recorded",
       "none printed",
       "Fails",
     ]);
-    expect(screen.getByText(/Published values, on the tolbutamide trial/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Published values, on the tolbutamide trial/),
+    ).toBeInTheDocument();
     expect(screen.getByText(/the test didn't run/)).toBeInTheDocument();
   });
 
   it("explains the three kinds of check with the file's tolerances", async () => {
     serve(RUN);
     renderProof();
-    expect(await screen.findByText("How close: within half a unit in the last printed place.")).toBeInTheDocument();
-    expect(screen.getAllByText("How close: relative difference under 1e-10 (absolute 1e-12 near zero).")).toHaveLength(2);
+    expect(
+      await screen.findByText(
+        "How close: within half a unit in the last printed place.",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getAllByText(
+        "How close: relative difference under 1e-10 (absolute 1e-12 near zero).",
+      ),
+    ).toHaveLength(2);
   });
 
   it("says what the checks don't cover, from the file", async () => {
     serve(RUN);
     renderProof();
-    const fold = (await screen.findByText("What these checks don't cover")).closest("details") as HTMLElement;
-    expect(fold).toHaveTextContent("Published values exist for 5 of the 12 analyses; the other 7 are checked against metafor only.");
+    const fold = (
+      await screen.findByText("What these checks don't cover")
+    ).closest("details") as HTMLElement;
     expect(fold).toHaveTextContent(
-      "The checks use the BCG vaccine trials, the BCG vaccine trials plus one study with no events in either group, the tolbutamide trial by age (Rothman et al. 2008, Table 15-1) and the beta-blocker trials (Yusuf et al. 1985, table 6).",
+      "Published values exist for 8 of the 24 analyses; the other 16 are checked against metafor only.",
+    );
+    expect(fold).toHaveTextContent(
+      "The checks use the BCG vaccine trials, the BCG vaccine trials plus one study with no events in either group, the tolbutamide trial by age (Rothman et al. 2008, Table 15-1), the beta-blocker trials (Yusuf et al. 1985, table 6), " +
+        "the stroke-unit trials and length of stay (Normand 1999) and the experiments on elevated CO2 and woody plant mass " +
+        "(Hedges, Gurevitch & Curtis 1999).",
     );
   });
 
   it("shows a failing check as failing, with the value that differs", async () => {
     const run = copy();
-    const target = run.pathways.find((p) => p.pathway.method === "MH" && p.pathway.metric === "OR");
+    const target = run.pathways.find(
+      (p) => p.pathway.method === "MH" && p.pathway.metric === "OR",
+    );
     const check = target?.checks.find((c) => c.kind === "published");
     if (!target || !check?.values[0]) throw new Error("fixture changed");
     check.outcome = "failed";
     check.values[0].passed = false;
     check.values[0].ours = -0.4;
     target.status = "failed";
-    run.passed = 11;
+    run.passed = 23;
     serve(run);
     renderProof();
-    expect(await screen.findByRole("heading", { name: "11 of 12 runnable analyses pass" })).toHaveClass("pf-fail");
+    expect(
+      await screen.findByRole("heading", {
+        name: "23 of 24 runnable analyses pass",
+      }),
+    ).toHaveClass("pf-fail");
     const mh = await rowFor("Common effect", "MH", "OR");
     expect(mh.getByText("Fails")).toHaveClass("pf-fail");
-    expect(screen.getByRole("heading", { name: "Checks that don't pass" })).toBeInTheDocument();
-    expect(screen.getByText(/a value differs by more than the tolerance/)).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Checks that don't pass" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/a value differs by more than the tolerance/),
+    ).toBeInTheDocument();
     expect(screen.getByText(/ours -0\.4, compared with/)).toBeInTheDocument();
   });
 
@@ -186,10 +323,14 @@ describe("Proof", PAGE, () => {
     missing.values = [];
     empty.values = []; // the file still says "passed": the page doesn't take its word for it
     expect(checkPassed(empty)).toBe(false);
-    expect(rows(run).filter((r) => r.passed)).toHaveLength(10);
+    expect(rows(run).filter((r) => r.passed)).toHaveLength(22);
     serve(run);
     renderProof();
-    expect(await screen.findByRole("heading", { name: "10 of 12 runnable analyses pass" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", {
+        name: "22 of 24 runnable analyses pass",
+      }),
+    ).toBeInTheDocument();
     expect(screen.getByText(/the test didn't run/)).toBeInTheDocument();
     expect(screen.getByText(/it compared no values/)).toBeInTheDocument();
   });
@@ -200,14 +341,18 @@ describe("Proof", PAGE, () => {
     run.run.uncommitted_changes = true;
     serve(run);
     renderProof();
-    expect(await screen.findByText(/the R and metafor versions weren't recorded/)).toBeInTheDocument();
+    expect(
+      await screen.findByText(/the R and metafor versions weren't recorded/),
+    ).toBeInTheDocument();
     expect(screen.getByText(/it isn't a release's run/)).toBeInTheDocument();
   });
 
   it("says plainly when there is no results file", async () => {
     serve({ detail: "Not Found" }, 404);
     renderProof();
-    expect(await screen.findByRole("heading", { name: "No results file here" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "No results file here" }),
+    ).toBeInTheDocument();
     expect(screen.queryByRole("table")).not.toBeInTheDocument();
   });
 
@@ -217,7 +362,9 @@ describe("Proof", PAGE, () => {
     serve({ version: 2, pathways: [] });
     expect(await loadProof()).toBeNull();
     // a damaged check, deep in the file
-    const damaged = copy() as unknown as { pathways: { checks: { values: unknown }[] }[] };
+    const damaged = copy() as unknown as {
+      pathways: { checks: { values: unknown }[] }[];
+    };
     const check = damaged.pathways[0]?.checks[0];
     if (!check) throw new Error("fixture changed");
     check.values = "not a list";
@@ -225,7 +372,10 @@ describe("Proof", PAGE, () => {
     expect(await loadProof()).toBeNull();
     serve(RUN);
     expect(await loadProof()).toEqual(RUN);
-    vi.stubGlobal("fetch", vi.fn(() => Promise.reject(new TypeError("Failed to fetch"))));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => Promise.reject(new TypeError("Failed to fetch"))),
+    );
     expect(await loadProof()).toBeNull();
   });
 });

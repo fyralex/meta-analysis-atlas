@@ -127,7 +127,7 @@ describe("the Workbench", PAGE, () => {
     const list = screen.getAllByRole("list").find((l) => l.classList.contains("runnable-list"));
     expect(list).toBeDefined();
     const links = within(list as HTMLElement).getAllByRole("link");
-    expect(links).toHaveLength(12);
+    expect(links).toHaveLength(24);
     expect(links.map((a) => a.textContent)).toContain("Risk ratio, pooled with random effects (inverse variance)");
   });
 

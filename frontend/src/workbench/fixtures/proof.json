@@ -1,15 +1,15 @@
 {
  "version": 1,
  "run": {
-  "date": "2026-11-30T17:54:24+00:00",
+  "date": "2026-12-01T00:32:57+00:00",
   "python": "3.14.7",
   "r": "4.5.3",
   "metafor": "5.0.1",
-  "commit": "9a360e8eb6fc50e5b849dec61a1080b99083a201",
+  "commit": "fed7f76650a57bdaa3b0b5b3acc836ff1ac99ccb",
   "uncommitted_changes": false
  },
- "passed": 12,
- "total": 12,
+ "passed": 24,
+ "total": 24,
  "pathways": [
   {
    "pathway": {
@@ -3586,6 +3586,2492 @@
        "quantity": "k",
        "ours": 14.0,
        "compared": 14,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Arm-level summary data",
+    "outcome": "Continuous",
+    "model": "Common effect",
+    "method": "IV",
+    "metric": "MD"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_continuous_pathway_equals_metafor_called_directly[Common effect-IV-MD]",
+     "kind": "r_code",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -3.463612627776723,
+       "compared": -3.46361262777672,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.7648275211610469,
+       "compared": 0.764827521161047,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -4.9626470236374205,
+       "compared": -4.96264702363742,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -1.9645782319160252,
+       "compared": -1.96457823191603,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -4.528619240216125,
+       "compared": -4.52861924021613,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 5.937037398625193e-06,
+       "compared": 5.93703739862519e-06,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 96.65154015084394,
+       "compared": 96.6515401508439,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 29.8644763577512,
+       "compared": 29.8644763577512,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 238.9158108620096,
+       "compared": 238.91581086201,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 3.8418092854003323e-47,
+       "compared": 3.84180928540033e-47,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 8.0,
+       "compared": 8,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -3.463612627776723,
+       "compared": -3.46361262777672,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_continuous_pathway_equals_metafor_called_by_hand[Common effect-IV-MD-normand1999]",
+     "kind": "by_hand",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -3.463612627776723,
+       "compared": -3.46361262777672,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.7648275211610469,
+       "compared": 0.764827521161047,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -4.9626470236374205,
+       "compared": -4.96264702363742,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -1.9645782319160252,
+       "compared": -1.96457823191603,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -4.528619240216125,
+       "compared": -4.52861924021613,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 96.65154015084394,
+       "compared": 96.6515401508439,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 238.9158108620096,
+       "compared": 238.91581086201,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Arm-level summary data",
+    "outcome": "Continuous",
+    "model": "Common effect",
+    "method": "IV",
+    "metric": "SMD_G"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_continuous_pathway_equals_metafor_called_directly[Common effect-IV-SMD_G]",
+     "kind": "r_code",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.41061141942098134,
+       "compared": -0.410611419420981,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.061602751535678645,
+       "compared": 0.0616027515356786,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.531350593779481,
+       "compared": -0.531350593779481,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.2898722450624817,
+       "compared": -0.289872245062482,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -6.6654720639088065,
+       "compared": -6.66547206390881,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 2.6381599063615513e-11,
+       "compared": 2.63815990636155e-11,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 93.53427065551068,
+       "compared": 93.5342706555107,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 15.466159294964779,
+       "compared": 15.4661592949648,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 123.72927435971823,
+       "compared": 123.729274359718,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 5.622513232043043e-23,
+       "compared": 5.62251323204304e-23,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 8.0,
+       "compared": 8,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.41061141942098134,
+       "compared": -0.410611419420981,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_continuous_pathway_equals_metafor_called_by_hand[Common effect-IV-SMD_G-normand1999]",
+     "kind": "by_hand",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.41061141942098134,
+       "compared": -0.410611419420981,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.061602751535678645,
+       "compared": 0.0616027515356786,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.531350593779481,
+       "compared": -0.531350593779481,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.2898722450624817,
+       "compared": -0.289872245062482,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -6.6654720639088065,
+       "compared": -6.66547206390881,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 93.53427065551068,
+       "compared": 93.5342706555107,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 123.72927435971823,
+       "compared": 123.729274359718,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Arm-level summary data",
+    "outcome": "Continuous",
+    "model": "Common effect",
+    "method": "IV",
+    "metric": "SMD_D"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_continuous_pathway_equals_metafor_called_directly[Common effect-IV-SMD_D]",
+     "kind": "r_code",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.4120383607190956,
+       "compared": -0.412038360719096,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.061627751677381534,
+       "compared": 0.0616277516773815,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.5328265344549413,
+       "compared": -0.532826534454941,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.2912501869832499,
+       "compared": -0.29125018698325,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -6.6859223240220995,
+       "compared": -6.6859223240221,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 2.2947472612878556e-11,
+       "compared": 2.29474726128786e-11,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 93.60890769224856,
+       "compared": 93.6089076922486,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 15.646777606187129,
+       "compared": 15.6467776061871,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 125.17422084949703,
+       "compared": 125.174220849497,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 2.825171463919591e-23,
+       "compared": 2.82517146391959e-23,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 8.0,
+       "compared": 8,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.4120383607190956,
+       "compared": -0.412038360719096,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_continuous_pathway_equals_metafor_called_by_hand[Common effect-IV-SMD_D-normand1999]",
+     "kind": "by_hand",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.4120383607190956,
+       "compared": -0.412038360719096,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.061627751677381534,
+       "compared": 0.0616277516773815,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.5328265344549413,
+       "compared": -0.532826534454941,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.2912501869832499,
+       "compared": -0.29125018698325,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -6.6859223240220995,
+       "compared": -6.6859223240221,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 93.60890769224856,
+       "compared": 93.6089076922486,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 125.17422084949703,
+       "compared": 125.174220849497,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Arm-level summary data",
+    "outcome": "Continuous",
+    "model": "Common effect",
+    "method": "IV",
+    "metric": "SMDH"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_continuous_pathway_equals_metafor_called_directly[Common effect-IV-SMDH]",
+     "kind": "r_code",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.3941352547121566,
+       "compared": -0.394135254712157,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.061260601430563506,
+       "compared": 0.0612606014305635,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.5142038271873239,
+       "compared": -0.514203827187324,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.2740666822369892,
+       "compared": -0.274066682236989,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -6.433747718897169,
+       "compared": -6.43374771889717,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 1.2449543133245194e-10,
+       "compared": 1.24495431332452e-10,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.82211915722526,
+       "compared": 92.8221191572253,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 13.931688501162583,
+       "compared": 13.9316885011626,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 111.45350800930066,
+       "compared": 111.453508009301,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 1.9133756340995098e-20,
+       "compared": 1.91337563409951e-20,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 8.0,
+       "compared": 8,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.3941352547121566,
+       "compared": -0.394135254712157,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_continuous_pathway_equals_metafor_called_by_hand[Common effect-IV-SMDH-normand1999]",
+     "kind": "by_hand",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.3941352547121566,
+       "compared": -0.394135254712157,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.061260601430563506,
+       "compared": 0.0612606014305635,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.5142038271873239,
+       "compared": -0.514203827187324,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.2740666822369892,
+       "compared": -0.274066682236989,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -6.433747718897169,
+       "compared": -6.43374771889717,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.82211915722526,
+       "compared": 92.8221191572253,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 111.45350800930066,
+       "compared": 111.453508009301,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Arm-level summary data",
+    "outcome": "Continuous",
+    "model": "Common effect",
+    "method": "IV",
+    "metric": "SMD1"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_continuous_pathway_equals_metafor_called_directly[Common effect-IV-SMD1]",
+     "kind": "r_code",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.31246976821786604,
+       "compared": -0.312469768217866,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.06227060517692915,
+       "compared": 0.0622706051769292,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.4345179116601606,
+       "compared": -0.434517911660161,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.19042162477557148,
+       "compared": -0.190421624775571,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -5.01793369969743,
+       "compared": -5.01793369969743,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 5.223019440806036e-07,
+       "compared": 5.22301944080604e-07,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 90.15362343905049,
+       "compared": 90.1536234390505,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 10.156020276189473,
+       "compared": 10.1560202761895,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 81.24816220951578,
+       "compared": 81.2481622095158,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 2.7405128387125923e-14,
+       "compared": 2.74051283871259e-14,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 8.0,
+       "compared": 8,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.31246976821786604,
+       "compared": -0.312469768217866,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_continuous_pathway_equals_metafor_called_by_hand[Common effect-IV-SMD1-normand1999]",
+     "kind": "by_hand",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.31246976821786604,
+       "compared": -0.312469768217866,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.06227060517692915,
+       "compared": 0.0622706051769292,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.4345179116601606,
+       "compared": -0.434517911660161,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.19042162477557148,
+       "compared": -0.190421624775571,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -5.01793369969743,
+       "compared": -5.01793369969743,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 90.15362343905049,
+       "compared": 90.1536234390505,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 81.24816220951578,
+       "compared": 81.2481622095158,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Arm-level summary data",
+    "outcome": "Continuous",
+    "model": "Common effect",
+    "method": "IV",
+    "metric": "ROM"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_continuous_pathway_equals_metafor_called_directly[Common effect-IV-ROM]",
+     "kind": "r_code",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.30240211634826425,
+       "compared": -0.302402116348264,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.025040327735080654,
+       "compared": 0.0250403277350807,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.35148025687010176,
+       "compared": -0.351480256870102,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.25332397582642674,
+       "compared": -0.253323975826427,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -12.07660377082881,
+       "compared": -12.0766037708288,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 1.403998877116448e-33,
+       "compared": 1.40399887711645e-33,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 94.63590634427415,
+       "compared": 94.6359063442741,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 18.64247837903721,
+       "compared": 18.6424783790372,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 149.1398270322977,
+       "compared": 149.139827032298,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 2.9636278283416007e-28,
+       "compared": 2.9636278283416e-28,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 8.0,
+       "compared": 8,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_estimate",
+       "ours": 0.739040824733314,
+       "compared": 0.739040824733314,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_lower",
+       "ours": 0.7036457419941479,
+       "compared": 0.703645741994148,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_upper",
+       "ours": 0.7762163657447949,
+       "compared": 0.776216365744795,
+       "passed": true
+      },
+      {
+       "quantity": "pi_lower",
+       "ours": null,
+       "compared": null,
+       "passed": true
+      },
+      {
+       "quantity": "pi_upper",
+       "ours": null,
+       "compared": null,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.30240211634826425,
+       "compared": -0.302402116348264,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_continuous_pathway_equals_metafor_called_by_hand[Common effect-IV-ROM-normand1999]",
+     "kind": "by_hand",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.30240211634826425,
+       "compared": -0.302402116348264,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.025040327735080654,
+       "compared": 0.0250403277350807,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.35148025687010176,
+       "compared": -0.351480256870102,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.25332397582642674,
+       "compared": -0.253323975826427,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -12.07660377082881,
+       "compared": -12.0766037708288,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 94.63590634427415,
+       "compared": 94.6359063442741,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 149.1398270322977,
+       "compared": 149.139827032298,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Arm-level summary data",
+    "outcome": "Continuous",
+    "model": "Random effects",
+    "method": "IV",
+    "metric": "MD"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_continuous_pathway_equals_metafor_called_directly[Random effects-IV-MD]",
+     "kind": "r_code",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -15.106027474390494,
+       "compared": -15.1060274743905,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 8.94655284568962,
+       "compared": 8.94655284568962,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -32.640948837726484,
+       "compared": -32.6409488377265,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": 2.428893888945492,
+       "compared": 2.42889388894549,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -1.688474626477891,
+       "compared": -1.68847462647789,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 0.09132015568599147,
+       "compared": 0.0913201556859915,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 684.6461528818469,
+       "compared": 684.646152881847,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 98.97127434880659,
+       "compared": 98.9712743488066,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 97.20764703785692,
+       "compared": 97.2076470378569,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 238.9158108620096,
+       "compared": 238.91581086201,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 3.8418092854003323e-47,
+       "compared": 3.84180928540033e-47,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 8.0,
+       "compared": 8,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -3.463612627776723,
+       "compared": -3.46361262777672,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_random_effects_reproduces_the_normand_reference_page[MD]",
+     "kind": "published",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "within half a unit in the last printed place",
+     "level": 95.0,
+     "values": [
+      {
+       "quantity": "summary.estimate",
+       "ours": -15.106027474390494,
+       "compared": -15.106,
+       "passed": true
+      },
+      {
+       "quantity": "summary.se",
+       "ours": 8.94655284568962,
+       "compared": 8.9466,
+       "passed": true
+      },
+      {
+       "quantity": "summary.zval",
+       "ours": -1.688474626477891,
+       "compared": -1.6885,
+       "passed": true
+      },
+      {
+       "quantity": "summary.pval",
+       "ours": 0.09132015568599147,
+       "compared": 0.0913,
+       "passed": true
+      },
+      {
+       "quantity": "summary.ci_lower",
+       "ours": -32.640948837726484,
+       "compared": -32.6409,
+       "passed": true
+      },
+      {
+       "quantity": "summary.ci_upper",
+       "ours": 2.428893888945492,
+       "compared": 2.4289,
+       "passed": true
+      },
+      {
+       "quantity": "summary.tau2",
+       "ours": 684.6461528818469,
+       "compared": 684.6462,
+       "passed": true
+      },
+      {
+       "quantity": "summary.i2",
+       "ours": 98.97127434880659,
+       "compared": 98.97,
+       "passed": true
+      },
+      {
+       "quantity": "summary.h2",
+       "ours": 97.20764703785692,
+       "compared": 97.21,
+       "passed": true
+      },
+      {
+       "quantity": "summary.q",
+       "ours": 238.9158108620096,
+       "compared": 238.9158,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_continuous_pathway_equals_metafor_called_by_hand[Random effects-IV-MD-normand1999]",
+     "kind": "by_hand",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -15.106027474390494,
+       "compared": -15.1060274743905,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 8.94655284568962,
+       "compared": 8.94655284568962,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -32.640948837726484,
+       "compared": -32.6409488377265,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": 2.428893888945492,
+       "compared": 2.42889388894549,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -1.688474626477891,
+       "compared": -1.68847462647789,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 684.6461528818469,
+       "compared": 684.646152881847,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 98.97127434880659,
+       "compared": 98.9712743488066,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 238.9158108620096,
+       "compared": 238.91581086201,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Arm-level summary data",
+    "outcome": "Continuous",
+    "model": "Random effects",
+    "method": "IV",
+    "metric": "SMD_G"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_continuous_pathway_equals_metafor_called_directly[Random effects-IV-SMD_G]",
+     "kind": "r_code",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.5371082585667861,
+       "compared": -0.537108258566786,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.3086614915981705,
+       "compared": 0.308661491598171,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -1.1420736655136128,
+       "compared": -1.14207366551361,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": 0.06785714838004053,
+       "compared": 0.0678571483800405,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -1.7401207250887583,
+       "compared": -1.74012072508876,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 0.08183782180715915,
+       "compared": 0.0818378218071592,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.7908429210483969,
+       "compared": 0.790842921048397,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 95.49493711311945,
+       "compared": 95.4949371131194,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 22.19724840938749,
+       "compared": 22.1972484093875,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 123.72927435971823,
+       "compared": 123.729274359718,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 5.622513232043043e-23,
+       "compared": 5.62251323204304e-23,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 8.0,
+       "compared": 8,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.41061141942098134,
+       "compared": -0.410611419420981,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_random_effects_reproduces_the_normand_reference_page[SMD_G]",
+     "kind": "published",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "within half a unit in the last printed place",
+     "level": 95.0,
+     "values": [
+      {
+       "quantity": "summary.estimate",
+       "ours": -0.5371082585667861,
+       "compared": -0.5371,
+       "passed": true
+      },
+      {
+       "quantity": "summary.se",
+       "ours": 0.3086614915981705,
+       "compared": 0.3087,
+       "passed": true
+      },
+      {
+       "quantity": "summary.zval",
+       "ours": -1.7401207250887583,
+       "compared": -1.7401,
+       "passed": true
+      },
+      {
+       "quantity": "summary.pval",
+       "ours": 0.08183782180715915,
+       "compared": 0.0818,
+       "passed": true
+      },
+      {
+       "quantity": "summary.ci_lower",
+       "ours": -1.1420736655136128,
+       "compared": -1.1421,
+       "passed": true
+      },
+      {
+       "quantity": "summary.ci_upper",
+       "ours": 0.06785714838004053,
+       "compared": 0.0679,
+       "passed": true
+      },
+      {
+       "quantity": "summary.tau2",
+       "ours": 0.7908429210483969,
+       "compared": 0.7908,
+       "passed": true
+      },
+      {
+       "quantity": "summary.i2",
+       "ours": 95.49493711311945,
+       "compared": 95.49,
+       "passed": true
+      },
+      {
+       "quantity": "summary.h2",
+       "ours": 22.19724840938749,
+       "compared": 22.2,
+       "passed": true
+      },
+      {
+       "quantity": "summary.q",
+       "ours": 123.72927435971823,
+       "compared": 123.7293,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_continuous_pathway_equals_metafor_called_by_hand[Random effects-IV-SMD_G-normand1999]",
+     "kind": "by_hand",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.5371082585667861,
+       "compared": -0.537108258566786,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.3086614915981705,
+       "compared": 0.308661491598171,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -1.1420736655136128,
+       "compared": -1.14207366551361,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": 0.06785714838004053,
+       "compared": 0.0678571483800405,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -1.7401207250887583,
+       "compared": -1.74012072508876,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.7908429210483969,
+       "compared": 0.790842921048397,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 95.49493711311945,
+       "compared": 95.4949371131194,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 123.72927435971823,
+       "compared": 123.729274359718,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Arm-level summary data",
+    "outcome": "Continuous",
+    "model": "Random effects",
+    "method": "IV",
+    "metric": "SMD_D"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_continuous_pathway_equals_metafor_called_directly[Random effects-IV-SMD_D]",
+     "kind": "r_code",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.5442862887917356,
+       "compared": -0.544286288791736,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.31191077636882,
+       "compared": 0.31191077636882,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -1.1556201768645495,
+       "compared": -1.15562017686455,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": 0.06704759928107851,
+       "compared": 0.0670475992810785,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -1.7450063608836084,
+       "compared": -1.74500636088361,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 0.08098376173739878,
+       "compared": 0.0809837617373988,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.808652191955337,
+       "compared": 0.808652191955337,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 95.58535514345303,
+       "compared": 95.585355143453,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 22.651878746644584,
+       "compared": 22.6518787466446,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 125.17422084949703,
+       "compared": 125.174220849497,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 2.825171463919591e-23,
+       "compared": 2.82517146391959e-23,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 8.0,
+       "compared": 8,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.4120383607190956,
+       "compared": -0.412038360719096,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_continuous_pathway_equals_metafor_called_by_hand[Random effects-IV-SMD_D-normand1999]",
+     "kind": "by_hand",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.5442862887917356,
+       "compared": -0.544286288791736,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.31191077636882,
+       "compared": 0.31191077636882,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -1.1556201768645495,
+       "compared": -1.15562017686455,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": 0.06704759928107851,
+       "compared": 0.0670475992810785,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -1.7450063608836084,
+       "compared": -1.74500636088361,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.808652191955337,
+       "compared": 0.808652191955337,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 95.58535514345303,
+       "compared": 95.585355143453,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 125.17422084949703,
+       "compared": 125.174220849497,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Arm-level summary data",
+    "outcome": "Continuous",
+    "model": "Random effects",
+    "method": "IV",
+    "metric": "SMDH"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_continuous_pathway_equals_metafor_called_directly[Random effects-IV-SMDH]",
+     "kind": "r_code",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.532424402320336,
+       "compared": -0.532424402320336,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.3054464159671493,
+       "compared": 0.305446415967149,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -1.1310883768227886,
+       "compared": -1.13108837682279,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": 0.06623957218211651,
+       "compared": 0.0662395721821165,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -1.7431024706395581,
+       "compared": -1.74310247063956,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 0.08131571713718969,
+       "compared": 0.0813157171371897,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.7686040830941718,
+       "compared": 0.768604083094172,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 95.37032002081845,
+       "compared": 95.3703200208185,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 21.599765091685377,
+       "compared": 21.5997650916854,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 111.45350800930066,
+       "compared": 111.453508009301,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 1.9133756340995098e-20,
+       "compared": 1.91337563409951e-20,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 8.0,
+       "compared": 8,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.3941352547121566,
+       "compared": -0.394135254712157,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_continuous_pathway_equals_metafor_called_by_hand[Random effects-IV-SMDH-normand1999]",
+     "kind": "by_hand",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.532424402320336,
+       "compared": -0.532424402320336,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.3054464159671493,
+       "compared": 0.305446415967149,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -1.1310883768227886,
+       "compared": -1.13108837682279,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": 0.06623957218211651,
+       "compared": 0.0662395721821165,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -1.7431024706395581,
+       "compared": -1.74310247063956,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.7686040830941718,
+       "compared": 0.768604083094172,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 95.37032002081845,
+       "compared": 95.3703200208185,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 111.45350800930066,
+       "compared": 111.453508009301,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Arm-level summary data",
+    "outcome": "Continuous",
+    "model": "Random effects",
+    "method": "IV",
+    "metric": "SMD1"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_continuous_pathway_equals_metafor_called_directly[Random effects-IV-SMD1]",
+     "kind": "r_code",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.4108980395077582,
+       "compared": -0.410898039507758,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.2546743865931256,
+       "compared": 0.254674386593126,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.9100506650151147,
+       "compared": -0.910050665015115,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": 0.08825458599959823,
+       "compared": 0.0882545859995982,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -1.61342506800348,
+       "compared": -1.61342506800348,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 0.1066521905878721,
+       "compared": 0.106652190587872,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.5170063662923501,
+       "compared": 0.51700636629235,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 93.10626347892756,
+       "compared": 93.1062634789276,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 14.505921381579476,
+       "compared": 14.5059213815795,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 81.24816220951578,
+       "compared": 81.2481622095158,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 2.7405128387125923e-14,
+       "compared": 2.74051283871259e-14,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 8.0,
+       "compared": 8,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.31246976821786604,
+       "compared": -0.312469768217866,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_continuous_pathway_equals_metafor_called_by_hand[Random effects-IV-SMD1-normand1999]",
+     "kind": "by_hand",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.4108980395077582,
+       "compared": -0.410898039507758,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.2546743865931256,
+       "compared": 0.254674386593126,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.9100506650151147,
+       "compared": -0.910050665015115,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": 0.08825458599959823,
+       "compared": 0.0882545859995982,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -1.61342506800348,
+       "compared": -1.61342506800348,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.5170063662923501,
+       "compared": 0.51700636629235,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 93.10626347892756,
+       "compared": 93.1062634789276,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 81.24816220951578,
+       "compared": 81.2481622095158,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Arm-level summary data",
+    "outcome": "Continuous",
+    "model": "Random effects",
+    "method": "IV",
+    "metric": "ROM"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_continuous_pathway_equals_metafor_called_directly[Random effects-IV-ROM]",
+     "kind": "r_code",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.21770624692775342,
+       "compared": -0.217706246927753,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.1178589427721299,
+       "compared": 0.11785894277213,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.44870553001709534,
+       "compared": -0.448705530017095,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": 0.013293036161588473,
+       "compared": 0.0132930361615885,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -1.8471763092994113,
+       "compared": -1.84717630929941,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 0.0647215917237216,
+       "compared": 0.0647215917237216,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.10819617768610269,
+       "compared": 0.108196177686103,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 94.36324059910586,
+       "compared": 94.3632405991059,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 17.740689798492646,
+       "compared": 17.7406897984926,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 149.1398270322977,
+       "compared": 149.139827032298,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 2.9636278283416007e-28,
+       "compared": 2.9636278283416e-28,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 8.0,
+       "compared": 8,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_estimate",
+       "ours": 0.8043616906832592,
+       "compared": 0.804361690683259,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_lower",
+       "ours": 0.6384540765765034,
+       "compared": 0.638454076576503,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_upper",
+       "ours": 1.0133817813618486,
+       "compared": 1.01338178136185,
+       "passed": true
+      },
+      {
+       "quantity": "pi_lower",
+       "ours": 0.4055398937476685,
+       "compared": 0.405539893747669,
+       "passed": true
+      },
+      {
+       "quantity": "pi_upper",
+       "ours": 1.595398478457462,
+       "compared": 1.59539847845746,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.30240211634826425,
+       "compared": -0.302402116348264,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_random_effects_reproduces_the_normand_reference_page[ROM]",
+     "kind": "published",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "within half a unit in the last printed place",
+     "level": 95.0,
+     "values": [
+      {
+       "quantity": "summary.estimate",
+       "ours": -0.21770624692775342,
+       "compared": -0.2177,
+       "passed": true
+      },
+      {
+       "quantity": "summary.se",
+       "ours": 0.1178589427721299,
+       "compared": 0.1179,
+       "passed": true
+      },
+      {
+       "quantity": "summary.zval",
+       "ours": -1.8471763092994113,
+       "compared": -1.8472,
+       "passed": true
+      },
+      {
+       "quantity": "summary.pval",
+       "ours": 0.0647215917237216,
+       "compared": 0.0647,
+       "passed": true
+      },
+      {
+       "quantity": "summary.ci_lower",
+       "ours": -0.44870553001709534,
+       "compared": -0.4487,
+       "passed": true
+      },
+      {
+       "quantity": "summary.ci_upper",
+       "ours": 0.013293036161588473,
+       "compared": 0.0133,
+       "passed": true
+      },
+      {
+       "quantity": "summary.tau2",
+       "ours": 0.10819617768610269,
+       "compared": 0.1082,
+       "passed": true
+      },
+      {
+       "quantity": "summary.i2",
+       "ours": 94.36324059910586,
+       "compared": 94.36,
+       "passed": true
+      },
+      {
+       "quantity": "summary.h2",
+       "ours": 17.740689798492646,
+       "compared": 17.74,
+       "passed": true
+      },
+      {
+       "quantity": "summary.q",
+       "ours": 149.1398270322977,
+       "compared": 149.1398,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.estimate",
+       "ours": 0.8043616906832592,
+       "compared": 0.8,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.ci_lower",
+       "ours": 0.6384540765765034,
+       "compared": 0.64,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.ci_upper",
+       "ours": 1.0133817813618486,
+       "compared": 1.01,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.pi_lower",
+       "ours": 0.4055398937476685,
+       "compared": 0.41,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.pi_upper",
+       "ours": 1.595398478457462,
+       "compared": 1.6,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_ratio_of_means_reproduces_the_curtis_reference_page",
+     "kind": "published",
+     "dataset": "curtis1998",
+     "dataset_label": "experiments on elevated CO2 and woody plant mass (Hedges, Gurevitch & Curtis 1999)",
+     "outcome": "passed",
+     "tolerance": "within half a unit in the last printed place",
+     "level": 95.0,
+     "values": [
+      {
+       "quantity": "summary.estimate",
+       "ours": 0.2519334295939714,
+       "compared": 0.2519,
+       "passed": true
+      },
+      {
+       "quantity": "summary.se",
+       "ours": 0.018445507919308404,
+       "compared": 0.0184,
+       "passed": true
+      },
+      {
+       "quantity": "summary.zval",
+       "ours": 13.658253852161605,
+       "compared": 13.6583,
+       "passed": true
+      },
+      {
+       "quantity": "summary.ci_lower",
+       "ours": 0.2157808983955786,
+       "compared": 0.2158,
+       "passed": true
+      },
+      {
+       "quantity": "summary.ci_upper",
+       "ours": 0.28808596079236426,
+       "compared": 0.2881,
+       "passed": true
+      },
+      {
+       "quantity": "summary.tau2",
+       "ours": 0.021547242852282187,
+       "compared": 0.0215,
+       "passed": true
+      },
+      {
+       "quantity": "summary.i2",
+       "ours": 86.81351706227731,
+       "compared": 86.81,
+       "passed": true
+      },
+      {
+       "quantity": "summary.h2",
+       "ours": 7.583523254250695,
+       "compared": 7.58,
+       "passed": true
+      },
+      {
+       "quantity": "summary.q",
+       "ours": 765.9358486793201,
+       "compared": 765.9358,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.estimate",
+       "ours": 1.2865103909150322,
+       "compared": 1.29,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.ci_lower",
+       "ours": 1.2408304812658841,
+       "compared": 1.24,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.ci_upper",
+       "ours": 1.333871959885948,
+       "compared": 1.33,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.pi_lower",
+       "ours": 0.9626822984630367,
+       "compared": 0.96,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.pi_upper",
+       "ours": 1.7192681205157725,
+       "compared": 1.72,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_continuous_pathway_equals_metafor_called_by_hand[Random effects-IV-ROM-normand1999]",
+     "kind": "by_hand",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.21770624692775342,
+       "compared": -0.217706246927753,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.1178589427721299,
+       "compared": 0.11785894277213,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.44870553001709534,
+       "compared": -0.448705530017095,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": 0.013293036161588473,
+       "compared": 0.0132930361615885,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -1.8471763092994113,
+       "compared": -1.84717630929941,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.10819617768610269,
+       "compared": 0.108196177686103,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 94.36324059910586,
+       "compared": 94.3632405991059,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 149.1398270322977,
+       "compared": 149.139827032298,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
        "passed": true
       }
      ]

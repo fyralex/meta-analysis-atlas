@@ -234,9 +234,9 @@ describe("the Atlas's 2D view", PAGE, () => {
     expect(box).toBeEnabled();
     expect(box).toBeChecked();
     expect(screen.queryByText(/No pathway is runnable yet/)).toBeNull();
-    // Only runnable pathways count, out of all the runnable ones (#149: the 12 two-group binary ones).
+    // Only runnable pathways count, out of all the runnable ones (#149 and #198: 12 two-group binary, 12 continuous).
     const runnable = lock.filter((p) => p.status === "runnable");
-    expect(runnable).toHaveLength(12);
+    expect(runnable).toHaveLength(24);
     const inFramework = runnable.filter((p) => p.framework === F1).length;
     expect(summary()).toContain(`${String(inFramework)} of ${String(runnable.length)} pathways match`);
   });
