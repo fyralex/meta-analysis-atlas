@@ -6,13 +6,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { api, ApiError } from "../api/client";
 import type { Example, PathwayRef } from "../types/api";
-import {
-  openHref,
-  pathwayTitle,
-  publishedFor,
-  RUNNABLE,
-  TIERS,
-} from "./pathway";
+import { openHref, pathwayTitle, publishedFor, RUNNABLE, TIERS } from "./pathway";
 import { NeedsServer } from "./WorkbenchPage";
 
 type State =
@@ -38,19 +32,11 @@ export function CasebookPage() {
       try {
         const listed = await api.examples();
         // each example in full: its description, where its data and published values come from, and its rows
-        const examples = await Promise.all(
-          listed.examples.map((e) => api.example(e.id)),
-        );
+        const examples = await Promise.all(listed.examples.map((e) => api.example(e.id)));
         if (!gone()) setState({ state: "ready", examples });
       } catch (error) {
         if (!gone())
-          setState({
-            state: "failed",
-            message:
-              error instanceof ApiError
-                ? error.message
-                : "The examples could not be read.",
-          });
+          setState({ state: "failed", message: error instanceof ApiError ? error.message : "The examples could not be read." });
       }
     })();
     return () => {
@@ -61,9 +47,8 @@ export function CasebookPage() {
   return (
     <>
       <p className="lead">
-        Published datasets you can run in one click. Each one is also a test:
-        the app&apos;s results on it are checked against the published values
-        and against metafor (see <Link to="/workbench/proof">Proof</Link>).
+        Published datasets you can run in one click. Each one is also a test: the app&apos;s results on it are checked
+        against the published values and against metafor (see <Link to="/workbench/proof">Proof</Link>).
       </p>
       {state.state === "loading" && (
         <p className="muted" role="status">
@@ -79,8 +64,7 @@ export function CasebookPage() {
       {state.state === "ready" && (
         <>
           <p className="cb-count">
-            <strong>{examplesCount(state.examples.length)}</strong> so far. More
-            come as more analyses become runnable.
+            <strong>{examplesCount(state.examples.length)}</strong> so far. More come as more analyses become runnable.
           </p>
           {state.examples.map((e) => (
             <ExampleCard key={e.id} example={e} />
@@ -91,22 +75,17 @@ export function CasebookPage() {
   );
 }
 
-const examplesCount = (n: number) =>
-  `${String(n)} ${n === 1 ? "example" : "examples"}`;
+const examplesCount = (n: number) => `${String(n)} ${n === 1 ? "example" : "examples"}`;
 
 /** A study's value as text: the examples hold names and counts. */
 const cell = (value: unknown): string =>
   typeof value === "string" || typeof value === "number" ? String(value) : "";
 
-const same = (a: PathwayRef, b: PathwayRef) =>
-  TIERS.every((t) => a[t] === b[t]);
+const same = (a: PathwayRef, b: PathwayRef) => TIERS.every((t) => a[t] === b[t]);
 
 /** The pathway to offer first: the first with published values, else the first it runs with. */
 function firstChoice(example: Example): number {
-  return Math.max(
-    example.runs_with.findIndex((p) => publishedFor(example, p) !== undefined),
-    0,
-  );
+  return Math.max(example.runs_with.findIndex((p) => publishedFor(example, p) !== undefined), 0);
 }
 
 function ExampleCard({ example }: { example: Example }) {
@@ -116,12 +95,9 @@ function ExampleCard({ example }: { example: Example }) {
   // an example's table fits one outcome, so it is counted against the runnable analyses for that outcome (#198)
   const outcome = example.runs_with[0]?.outcome ?? "";
   const ofOutcome = RUNNABLE.filter((r) => r.outcome === outcome);
-  const all =
-    ofOutcome.length > 0 &&
-    ofOutcome.every((r) => example.runs_with.some((p) => same(p, r)));
+  const all = ofOutcome.length > 0 && ofOutcome.every((r) => example.runs_with.some((p) => same(p, r)));
   const forOutcome = `runnable analyses for a ${outcome.toLowerCase()} outcome`;
-  const columns =
-    example.studies.length > 0 ? Object.keys(example.studies[0] ?? {}) : [];
+  const columns = example.studies.length > 0 ? Object.keys(example.studies[0] ?? {}) : [];
   return (
     <article aria-labelledby={heading} className="panel cb-example">
       <h2 id={heading}>{example.title}</h2>
@@ -144,9 +120,7 @@ function ExampleCard({ example }: { example: Example }) {
           ) : (
             <ul className="cb-list">
               {example.published.map((p) => (
-                <li
-                  key={`${p.pathway.model}|${p.pathway.method}|${p.pathway.metric}`}
-                >
+                <li key={`${p.pathway.model}|${p.pathway.method}|${p.pathway.metric}`}>
                   <a href={p.url}>{p.where}</a>
                 </li>
               ))}
@@ -165,12 +139,7 @@ function ExampleCard({ example }: { example: Example }) {
         <div className="cb-actions">
           <label className="cb-choose">
             Analysis to run
-            <select
-              value={chosen}
-              onChange={(e) => {
-                setChosen(Number(e.currentTarget.value));
-              }}
-            >
+            <select value={chosen} onChange={(e) => { setChosen(Number(e.currentTarget.value)); }}>
               {example.runs_with.map((p, i) => (
                 <option key={TIERS.map((t) => p[t]).join("|")} value={i}>
                   {pathwayTitle(p)}
@@ -178,10 +147,7 @@ function ExampleCard({ example }: { example: Example }) {
               ))}
             </select>
           </label>
-          <Link
-            className="button button-primary"
-            to={openHref(example, pathway)}
-          >
+          <Link className="button button-primary" to={openHref(example, pathway)}>
             Open in Workbench
           </Link>
           <Link to="/workbench/proof">See its checks in Proof</Link>
@@ -190,22 +156,15 @@ function ExampleCard({ example }: { example: Example }) {
 
       <details className="about cb-data">
         <summary>
-          The data, {String(example.studies.length)}{" "}
-          {example.studies.length === 1 ? "row" : "rows"}
+          The data, {String(example.studies.length)} {example.studies.length === 1 ? "row" : "rows"}
         </summary>
         <div className="table-wrap">
           <table className="wb-table">
-            <caption className="sr-only">
-              The {example.title} as the Workbench reads them
-            </caption>
+            <caption className="sr-only">The {example.title} as the Workbench reads them</caption>
             <thead>
               <tr>
                 {columns.map((c) => (
-                  <th
-                    key={c}
-                    scope="col"
-                    className={c === "study" ? undefined : "num"}
-                  >
+                  <th key={c} scope="col" className={c === "study" ? undefined : "num"}>
                     {c}
                   </th>
                 ))}
