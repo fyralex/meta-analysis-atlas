@@ -26,6 +26,8 @@ export interface DataSpec {
   min_count?: number;
   /** Mean columns that must be above 0 (a ratio of means). */
   positive?: Array<string>;
+  /** For a table of precomputed estimates, the metric they are on: such a table fits only that metric's pathways, though every metric's table has the same columns (#199). */
+  metric?: string | null;
   min_studies: number;
   max_studies: number;
   /** The checks, in plain words. */
@@ -252,10 +254,10 @@ export interface SpecColumn {
   label: string;
   /** What the column holds, in plain words. */
   description: string;
-  /** A real value, from the first study of the table's Casebook example. */
+  /** A real value from the first study of a published dataset: the table's Casebook example where it has one. */
   example: string;
-  /** label: text; count: a whole number; mean: any number; sd: a number above 0. */
-  kind: "label" | "count" | "mean" | "sd";
+  /** label: text; count: a whole number; mean: any number; sd: a number above 0; estimate: any number; se: a standard error, above 0. */
+  kind: "label" | "count" | "mean" | "sd" | "estimate" | "se";
 }
 
 export interface StudyRow {

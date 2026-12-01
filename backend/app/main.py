@@ -173,9 +173,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         response_class=Response,
     )
     def template(pathway: Annotated[plans.PathwayRef, Query()], data: Annotated[MapData, Depends(get_map)]) -> Response:
-        """A CSV template for a **runnable** pathway: its header and one example row (the first BCG vaccine trial)."""
+        """A CSV template for a **runnable** pathway: its header and one example row, from a published dataset."""
         found = runnable_pathway(data, pathway)
-        filename = f"atlas-template-{found.method}-{found.metric}.csv".lower()
+        # precomputed estimates have other columns than arm-level data on the same metric (#199)
+        estimates = "-estimates" if found.datatype == plans.PRECOMPUTED else ""
+        filename = f"atlas-template-{found.method}-{found.metric}{estimates}.csv".lower()
         return Response(
             content=template_csv(plans.data_spec(pathway)),
             media_type="text/csv; charset=utf-8",

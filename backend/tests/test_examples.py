@@ -16,7 +16,7 @@ from app.examples import Examples
 from app.main import create_app
 from app.map_data import MapData
 
-from .support import LOCK, SUPPORTED_PATHWAYS, TIERS, ref
+from .support import CONTINUOUS_PATHWAYS, LOCK, TIERS, ref
 
 
 def client(examples_dir: Path = DEFAULT_EXAMPLES_DIR, spec_dir: Path = DEFAULT_SPEC_DIR) -> TestClient:
@@ -215,8 +215,8 @@ def test_the_continuous_examples_are_listed_now_their_pathways_are_runnable() ->
     app = client()
     found = {e["id"]: e for e in app.get("/api/v1/examples").json()["examples"]}
     assert set(found) == {"bcg", "curtis1998", "normand1999", "rothman2008", "yusuf1985"}
-    continuous = {(p["model"], p["method"], p["metric"]) for p in SUPPORTED_PATHWAYS if p["outcome"] == "Continuous"}
-    assert keys(runnable("Continuous")) == keys([ref(p) for p in SUPPORTED_PATHWAYS if p["outcome"] == "Continuous"])
+    continuous = {(p["model"], p["method"], p["metric"]) for p in CONTINUOUS_PATHWAYS}
+    assert keys(runnable("Continuous")) == keys([ref(p) for p in CONTINUOUS_PATHWAYS])
     # every mean is above 0 in both, so both run with all 12, the ratio of means included
     for example_id in ("normand1999", "curtis1998"):
         assert {(p["model"], p["method"], p["metric"]) for p in found[example_id]["runs_with"]} == continuous

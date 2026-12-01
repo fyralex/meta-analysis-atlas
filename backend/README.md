@@ -28,7 +28,11 @@ the study table in `data`. For now it covers the 24 interventional, two-group,
 arm-level pathways the map marks runnable: for a binary outcome (decision 0019), inverse
 variance with OR, RR, RD and AS, Mantel-Haenszel with OR, RR and RD, and Peto; for a
 continuous outcome (decision 0022), inverse variance with MD, Hedges' g (`SMD_G`), Cohen's d
-(`SMD_D`), SMDH, SMD1 and ROM, each with common or random effects.
+(`SMD_D`), SMDH, SMD1 and ROM, each with common or random effects. The plan builder also has
+plans for the 30 two-group pathways with each study's estimate already computed (`Precomputed
+estimate`, decision 0023: OR, RR, RD, AS, MD, the four SMDs, ROM, IRR, IRD, IRSD, HR and POR,
+common or random effects, all pooled by `rma.uni(yi, sei = sei)`); `/run` refuses them with
+`409 pathway_not_runnable` until the map marks them runnable (#199).
 
 ```json
 {
@@ -46,7 +50,9 @@ continuous outcome (decision 0022), inverse variance with MD, Hedges' g (`SMD_G`
   and `n2i` (the same in the control arm); counts are whole numbers, `0 <= events <= total`,
   totals at least 1. For a continuous outcome: `m1i`, `sd1i`, `n1i` and `m2i`, `sd2i`, `n2i`
   (mean, SD and number of people in each arm); SDs above 0, each arm at least 2 people, and for
-  ROM both means above 0. There are 2 to 2000 studies. Other columns are ignored. A problem is `422 invalid_data`, with a path
+  ROM both means above 0. For precomputed estimates: `yi` (the study's estimate; for a ratio,
+  its natural log) and `sei` (its standard error, above 0; for a ratio, of the log), one table per
+  metric whose column descriptions say what `yi` holds. There are 2 to 2000 studies. Other columns are ignored. A problem is `422 invalid_data`, with a path
   for each (`data.3.ai`). These rules live in one place, `app/data_spec.py` (#158): `/run`'s check,
   `GET /spec` and `GET /template` all read it. Both GETs take the pathway's seven tiers as query
   parameters and answer `422 unknown_pathway` or `409 pathway_not_runnable` as `/run` does.
@@ -55,8 +61,8 @@ continuous outcome (decision 0022), inverse variance with MD, Hedges' g (`SMD_G`
   random-effects inverse variance only; `level` is a percentage. `GENQ` and `GENQM` aren't offered:
   metafor needs study weights for them. Zero-cell handling can't be changed (decision 0019).
 - **Result:** `summary` (estimate, se, interval, z, p, tau2, I2, H2, Q, k, and the prediction
-  interval for inverse variance), `ratio_scale` (for OR, RR and Peto: the estimate and intervals
-  back-transformed from the log scale), `studies` (estimate, variance and weight of each),
+  interval for inverse variance), `ratio_scale` (for OR, RR, Peto, ROM, IRR, HR and POR: the
+  estimate and intervals back-transformed from the log scale), `studies` (estimate, variance and weight of each),
   `left_out` (studies the model didn't use, such as studies with no events in either arm for a
   ratio), `steps` (cumulative or leave-one-out rows, on the log scale for ratios) and `r_code`.
 - **Interpretation** (`interpretation`, #160): one fixed sentence saying what the pooled result

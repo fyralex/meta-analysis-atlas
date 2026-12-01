@@ -147,7 +147,7 @@ def _separated(cell: str, i: int, name: str, problems: list[FieldError]) -> Any:
 
 
 def _decimal(cell: str, i: int, name: str, problems: list[FieldError]) -> Any:
-    """A mean or an SD: a dot for decimals. A comma is refused, since it may be a decimal comma or a thousands
+    """A mean, an SD, an estimate or a standard error: a dot for decimals. A comma is refused, since it may be a decimal comma or a thousands
     separator, and reading it as either could give a different number."""
     if "," in cell and NUMBER.fullmatch(cell.strip().replace(",", ".").replace(" ", "")):
         message = "Must be a number written with a dot for decimals and without thousands separators."

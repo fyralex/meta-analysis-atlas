@@ -1,8 +1,9 @@
 """From a pathway, an analysis type and options to an R service plan (decision 0018; defaults in decision 0019).
 
-Scope: the interventional, two-group, arm-level pathways with a binary outcome (#148; 12 pathways) or a continuous
-one (#198; 12 pathways, decision 0022). The map decides which pathways exist and which are runnable; this module only
-knows how to build a plan for these, and says so for any other.
+Scope: the interventional, two-group pathways with arm-level data and a binary outcome (#148; 12 pathways) or a
+continuous one (#198; 12 pathways, decision 0022), and those with each study's estimate and standard error already
+computed (#199; 30 pathways, decision 0023). The map decides which pathways exist and which are runnable; this module
+only knows how to build a plan for these, and says so for any other.
 
 The R code shown with a result is rendered from the same plan the service runs, so it can't differ from what ran.
 It is only shown: nothing here or in the service evaluates it.
@@ -15,7 +16,14 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from .data_spec import TWO_GROUP_BINARY, TWO_GROUP_CONTINUOUS, TWO_GROUP_CONTINUOUS_POSITIVE, DataSpec, check_data
+from .data_spec import (
+    TWO_GROUP_BINARY,
+    TWO_GROUP_CONTINUOUS,
+    TWO_GROUP_CONTINUOUS_POSITIVE,
+    TWO_GROUP_PRECOMPUTED,
+    DataSpec,
+    check_data,
+)
 from .errors import ApiError, FieldError
 from .funnel import Funnel, funnel
 from .interpretation import Interpretation, Labels, sentence
@@ -29,9 +37,13 @@ Interval = Literal["z", "knha"]
 # the tiers every supported pathway shares
 FRAMEWORK = "1. Interventional (effect of an intervention)"
 GROUP = "Two groups (pairwise)"
-DATATYPE = "Arm-level summary data"
+ARM = "Arm-level summary data"
+PRECOMPUTED = "Precomputed estimate"
 BINARY = "Binary"
 CONTINUOUS = "Continuous"
+COUNT = "Count / person-time"
+TIME_TO_EVENT = "Time-to-event"
+ORDINAL = "Ordinal"
 COMMON = "Common effect"
 RANDOM = "Random effects"
 
@@ -45,17 +57,31 @@ CONTINUOUS_MEASURES: dict[str, dict[str, Any]] = {
     "SMD1": {"measure": "SMD1"},
     "ROM": {"measure": "ROM"},
 }
-# (outcome, model, method) -> the metrics that have a plan; the map's own list is checked against this in the tests
-SUPPORTED: dict[tuple[str, str, str], tuple[str, ...]] = {
-    (BINARY, COMMON, "IV"): ("OR", "RR", "RD", "AS"),
-    (BINARY, RANDOM, "IV"): ("OR", "RR", "RD", "AS"),
-    (BINARY, COMMON, "MH"): ("OR", "RR", "RD"),
-    (BINARY, COMMON, "PETO"): ("PETO",),
-    (CONTINUOUS, COMMON, "IV"): tuple(CONTINUOUS_MEASURES),
-    (CONTINUOUS, RANDOM, "IV"): tuple(CONTINUOUS_MEASURES),
+# Precomputed estimates (decision 0023): each outcome's metrics, all pooled by rma.uni from yi and sei
+PRECOMPUTED_METRICS: dict[str, tuple[str, ...]] = {
+    BINARY: ("OR", "RR", "RD", "AS"),
+    CONTINUOUS: tuple(CONTINUOUS_MEASURES),
+    COUNT: ("IRR", "IRD", "IRSD"),
+    TIME_TO_EVENT: ("HR",),
+    ORDINAL: ("POR",),
+}
+# (datatype, outcome, model, method) -> the metrics that have a plan; the map's own list is checked against this in
+# the tests
+SUPPORTED: dict[tuple[str, str, str, str], tuple[str, ...]] = {
+    (ARM, BINARY, COMMON, "IV"): ("OR", "RR", "RD", "AS"),
+    (ARM, BINARY, RANDOM, "IV"): ("OR", "RR", "RD", "AS"),
+    (ARM, BINARY, COMMON, "MH"): ("OR", "RR", "RD"),
+    (ARM, BINARY, COMMON, "PETO"): ("PETO",),
+    (ARM, CONTINUOUS, COMMON, "IV"): tuple(CONTINUOUS_MEASURES),
+    (ARM, CONTINUOUS, RANDOM, "IV"): tuple(CONTINUOUS_MEASURES),
+    **{
+        (PRECOMPUTED, outcome, model, "IV"): metrics
+        for outcome, metrics in PRECOMPUTED_METRICS.items()
+        for model in (COMMON, RANDOM)
+    },
 }
 # metrics on the ratio scale: the estimate is a log ratio, and the result also gives it back-transformed
-RATIOS = ("OR", "RR", "PETO", "ROM")
+RATIOS = ("OR", "RR", "PETO", "ROM", "IRR", "HR", "POR")
 # metrics whose estimates are correlated with their standard errors (Cochrane Handbook Table 13.3.b), for the funnel
 ODDS = ("OR", "PETO")
 STANDARDIZED = ("SMD_G", "SMD_D", "SMDH", "SMD1")
@@ -166,8 +192,9 @@ def _col(name: str) -> dict[str, str]:
 
 def check_pathway(pathway: PathwayRef) -> None:
     """The pathway must be one this builder knows. (Whether it is in the map and runnable is the endpoint's check.)"""
-    shared = (pathway.framework, pathway.group, pathway.datatype) == (FRAMEWORK, GROUP, DATATYPE)
-    if not shared or pathway.metric not in SUPPORTED.get((pathway.outcome, pathway.model, pathway.method), ()):
+    shared = (pathway.framework, pathway.group) == (FRAMEWORK, GROUP)
+    key = (pathway.datatype, pathway.outcome, pathway.model, pathway.method)
+    if not shared or pathway.metric not in SUPPORTED.get(key, ()):
         raise ApiError(
             501,
             "pathway_not_implemented",
@@ -200,8 +227,11 @@ def check_options(pathway: PathwayRef, analysis_type: str, options: Options, all
 
 def data_spec(pathway: PathwayRef) -> DataSpec:
     """The study table a supported pathway reads (#158): counts for a binary outcome; means, SDs and sizes for a
-    continuous one, whose means must be above 0 for a ratio of means (#198)."""
+    continuous one, whose means must be above 0 for a ratio of means (#198); each study's estimate and standard
+    error, on the metric's scale, for precomputed estimates (#199)."""
     check_pathway(pathway)
+    if pathway.datatype == PRECOMPUTED:
+        return TWO_GROUP_PRECOMPUTED[pathway.metric]
     if pathway.outcome == BINARY:
         return TWO_GROUP_BINARY
     return TWO_GROUP_CONTINUOUS_POSITIVE if pathway.metric == "ROM" else TWO_GROUP_CONTINUOUS
@@ -214,21 +244,25 @@ def build_plan(pathway: PathwayRef, analysis_type: AnalysisType, options: Option
     study = _col("study")
     plan: dict[str, Any] = {}
     if pathway.method == "IV":
-        effect_args: dict[str, Any]
-        if pathway.outcome == CONTINUOUS:
-            effect_args = {**CONTINUOUS_MEASURES[pathway.metric], **counts, "slab": study}
-        else:
-            effect_args = {"measure": pathway.metric, **counts, "slab": study}
-        if pathway.metric in ("OR", "RR"):
-            # studies with no events in either arm say nothing about a ratio (decision 0019)
-            effect_args["drop00"] = True
-        plan["effect"] = {"fn": "escalc", "args": effect_args}
+        # precomputed estimates go straight to the model, with their standard errors (decision 0023); arm-level data
+        # are first turned into estimates and sampling variances by escalc
+        uncertainty = {"sei": _col("sei")} if pathway.datatype == PRECOMPUTED else {"vi": _col("vi")}
+        if pathway.datatype == ARM:
+            effect_args: dict[str, Any]
+            if pathway.outcome == CONTINUOUS:
+                effect_args = {**CONTINUOUS_MEASURES[pathway.metric], **counts, "slab": study}
+            else:
+                effect_args = {"measure": pathway.metric, **counts, "slab": study}
+            if pathway.metric in ("OR", "RR"):
+                # studies with no events in either arm say nothing about a ratio (decision 0019)
+                effect_args["drop00"] = True
+            plan["effect"] = {"fn": "escalc", "args": effect_args}
         random = pathway.model == RANDOM
         plan["model"] = {
             "fn": "rma.uni",
             "args": {
                 "yi": _col("yi"),
-                "vi": _col("vi"),
+                **uncertainty,
                 "slab": study,
                 "method": (options.estimator or "REML") if random else "EE",
                 "test": (options.interval or "z") if random else "z",

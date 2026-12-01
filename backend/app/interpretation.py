@@ -22,6 +22,18 @@ response. Sources (Cochrane Handbook, current version, read 2026-11-20; metafor'
   yet a source in the map).
 - Ratio of means: one group's mean as a multiple of the other's, for outcomes that can only be positive (6.5.1.3);
   escalc() measure "ROM" works on its log, with a small-sample bias correction (decision 0022).
+- Rate ratio: one group's event rate (events over person-time) divided by the other's (6.7.1); its log is pooled
+  by inverse variance, and a rate assumes the risk of an event is the same for every participant and over time
+  (10.8).
+- Rate difference: the difference between the two rates, also pooled by inverse variance (6.7.1, 10.8); it is in
+  events per unit of person-time, and the unit matters for it though it cancels in the ratio (6.7.1).
+- Square-root rate difference: the difference between the square roots of the two rates (escalc(), measure
+  "IRSD").
+- Hazard ratio: how many times more or less likely a participant is to have the event at a given time in one group
+  than in the other, assumed constant over follow-up (proportional hazards) (6.8.1); log hazard ratios and their
+  standard errors are pooled by inverse variance (10.9).
+- Proportional odds ratio: the odds ratio of a proportional odds model of an ordered scale, assumed the same at every
+  cut-point of the scale (6.6.1); its log and standard error are pooled by inverse variance (10.7).
 - Common effect: assumes every study estimates one shared effect (10.3.1). Random effects: assumes the studies'
   effects differ but are related (10.3.2), and its summary is their average (10.10.4.1).
 
@@ -133,7 +145,7 @@ def sentence(
     labels: Labels | None = None,
 ) -> Interpretation:
     """The sentence for a pooled result. `estimate`, `lower` and `upper` are on the scale the metric is read on:
-    the ratio itself for OR, RR, PETO and ROM (not its log), the difference for the others."""
+    the ratio itself for OR, RR, PETO, ROM, IRR, HR and POR (not its log), the difference for the others."""
     words = labels or Labels(outcome=None, treatment=None, control=None)
     outcome = _clean(words.outcome, "")
     of = f" of {outcome}" if outcome else ""
@@ -210,6 +222,50 @@ def sentence(
             " A ratio of means suits outcomes that can only be positive."
         )
         sources = [SourceRef(key="CH-6", section="6.5.1.3"), SourceRef(key="MF-escalc", section='measure "ROM"')]
+    elif metric == "IRR":
+        body = (
+            f" the rate{of} in the {treatment} groups was {_num(estimate, 2)} times the rate in the {control} groups"
+            f" ({_interval(level, lower, upper, 2)})."
+            " A rate is events per unit of person-time, and assumes the risk of an event is the same for every"
+            " participant and over time."
+        )
+        sources = [SourceRef(key="CH-6", section="6.7.1"), SourceRef(key="CH-10", section="10.8")]
+    elif metric == "IRD":
+        places = _places(estimate, lower, upper)
+        body = (
+            f" the difference in the rate{of} between the {treatment} and {control} groups was"
+            f" {_num(estimate, places)} ({_interval(level, lower, upper, places)}) events per unit of person-time,"
+            " in the unit the studies' estimates were entered in."
+            f" Positive means a higher rate in the {treatment} groups. A rate assumes the risk of an event is the"
+            " same for every participant and over time."
+        )
+        sources = [SourceRef(key="CH-6", section="6.7.1"), SourceRef(key="CH-10", section="10.8")]
+    elif metric == "IRSD":
+        body = (
+            f" the square-root rate difference{of} between the {treatment} and {control} groups was"
+            f" {_num(estimate, 3)} ({_interval(level, lower, upper, 3)})."
+            " It is the difference between the square roots of the two groups' rates: positive means a higher rate"
+            f" in the {treatment} groups. It has no direct reading as a rate."
+        )
+        sources = [SourceRef(key="MF-escalc", section='measure "IRSD"'), SourceRef(key="CH-10", section="10.8")]
+    elif metric == "HR":
+        body = (
+            f" the hazard{of} in the {treatment} groups was {_num(estimate, 2)} times the hazard in the {control}"
+            f" groups ({_interval(level, lower, upper, 2)}): at any given time, how many times as likely a"
+            f" participant in the {treatment} groups was to have the event as one in the {control} groups."
+            " This assumes the ratio stays the same throughout follow-up (proportional hazards)."
+        )
+        sources = [SourceRef(key="CH-6", section="6.8.1"), SourceRef(key="CH-10", section="10.9")]
+    elif metric == "POR":
+        body = (
+            f" the proportional odds ratio{of} between the {treatment} and {control} groups was {_num(estimate, 2)}"
+            f" ({_interval(level, lower, upper, 2)})."
+            f" It is the odds of being above rather than below a cut-point of the ordered scale in the {treatment}"
+            f" groups, as a multiple of those odds in the {control} groups, assumed the same wherever the scale is"
+            " cut (proportional odds). Which end of the scale counts as above follows how the studies set up their"
+            " models."
+        )
+        sources = [SourceRef(key="CH-6", section="6.6.1"), SourceRef(key="CH-10", section="10.7")]
     else:
         raise ValueError(f"no sentence for metric {metric!r}")
     return Interpretation(text=opening + body + tail, sources=[*sources, *model_source])

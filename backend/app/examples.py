@@ -173,9 +173,11 @@ class Examples:
 
 
 def _fits(table: DataSpec | None, spec: DataSpec, studies: list[dict[str, Any]]) -> bool:
-    """Whether a pathway can run on the example: it reads the same columns, and the studies pass its checks too
-    (a ratio of means also needs every mean above 0, #198)."""
+    """Whether a pathway can run on the example: it reads the same columns, on the same metric for precomputed
+    estimates (#199), and the studies pass its checks too (a ratio of means also needs every mean above 0, #198)."""
     if table is None or [c.name for c in table.columns] != [c.name for c in spec.columns]:
+        return False
+    if table.metric != spec.metric:
         return False
     try:
         check_data(studies, table)
