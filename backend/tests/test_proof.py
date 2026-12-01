@@ -21,7 +21,7 @@ def test_every_test_runnable_names_is_listed_once_and_nothing_else() -> None:
     assert sorted(listed) == sorted(NAMED)
     assert len(listed) == len(set(listed))
     assert extra not in listed
-    assert content["total"] == len(bm.RUNNABLE) == 12
+    assert content["total"] == len(bm.RUNNABLE) == 24
 
 
 def test_a_check_that_did_not_run_is_missing_never_a_pass() -> None:
@@ -40,7 +40,7 @@ def all_values() -> dict[str, list[dict[str, Any]]]:
 
 def test_all_passed() -> None:
     content = proof.build(dict.fromkeys(NAMED, "passed"), all_values(), RUN)
-    assert content["passed"] == content["total"] == 12
+    assert content["passed"] == content["total"] == 24
     assert content["run"] == RUN and content["version"] == proof.VERSION
 
 
@@ -49,21 +49,39 @@ def test_one_check_not_passed_marks_its_pathway(outcome: str) -> None:
     found = dict.fromkeys(NAMED, "passed")
     found[NAMED[0]] = outcome
     content = proof.build(found, all_values(), RUN)
-    assert content["passed"] == 11
+    assert content["passed"] == 23
     bad = [p for p in content["pathways"] if p["status"] != "passed"]
     assert len(bad) == 1 and bad[0]["checks"][0]["outcome"] == outcome
 
 
 def test_each_pathway_has_its_kinds_of_check_and_the_tolerances() -> None:
     content = proof.build({}, {}, RUN)
-    published = 0
+    published = {"Binary": 0, "Continuous": 0}
     for p in content["pathways"]:
         kinds = [c["kind"] for c in p["checks"]]
-        assert kinds.count("r_code") == 1 and kinds.count("by_hand") == 2
-        published += "published" in kinds
+        outcome = p["pathway"]["outcome"]
+        # a binary pathway is checked by hand on the BCG trials and with a double-zero study; a continuous one on
+        # the stroke-unit trials (#198)
+        assert kinds.count("r_code") == 1 and kinds.count("by_hand") == {"Binary": 2, "Continuous": 1}[outcome]
+        published[outcome] += "published" in kinds
         assert all(c["tolerance"] == proof.TOLERANCE[c["kind"]] for c in p["checks"])
         assert set(p["pathway"]) == {"framework", "group", "datatype", "outcome", "model", "method", "metric"}
-    assert published == 5  # MH RD's first published check is Rothman's (#185)
+    # MH RD's first published check is Rothman's (#185); random effects MD, Hedges' g and ROM have Normand's (#198)
+    assert published == {"Binary": 5, "Continuous": 3}
+
+
+def test_each_pathway_carries_its_own_outcome() -> None:
+    content = proof.build({}, {}, RUN)
+    listed = [
+        (p["pathway"]["outcome"], p["pathway"]["model"], p["pathway"]["method"], p["pathway"]["metric"])
+        for p in content["pathways"]
+    ]
+    assert listed == list(bm.RUNNABLE)
+    assert {p["pathway"]["outcome"] for p in content["pathways"]} == {"Binary", "Continuous"}
+    rom = next(
+        p for p in content["pathways"] if p["pathway"]["metric"] == "ROM" and p["pathway"]["model"] == "Random effects"
+    )
+    assert {c["dataset"] for c in rom["checks"]} == {"normand1999", "curtis1998"}
 
 
 def test_the_values_a_test_recorded_go_with_it() -> None:
@@ -102,35 +120,42 @@ def test_every_named_test_has_a_kind() -> None:
 def test_a_pass_needs_its_values_and_every_value_passed() -> None:
     found = dict.fromkeys(NAMED, "passed")
     no_values = all_values() | {NAMED[0]: []}
-    assert proof.build(found, no_values, RUN)["passed"] == 11
+    assert proof.build(found, no_values, RUN)["passed"] == 23
     one_off = all_values() | {NAMED[0]: [*PASSED_VALUE, {"quantity": "se", "ours": 1, "compared": 2, "passed": False}]}
-    assert proof.build(found, one_off, RUN)["passed"] == 11
+    assert proof.build(found, one_off, RUN)["passed"] == 23
 
 
 def test_each_check_says_which_data_it_ran_on() -> None:
     content = proof.build({}, {}, RUN)
     for p in content["pathways"]:
+        # binary pathways on the BCG trials (and a double-zero copy), continuous ones on the stroke-unit trials
+        binary = p["pathway"]["outcome"] == "Binary"
         by_hand = [c["dataset"] for c in p["checks"] if c["kind"] == "by_hand"]
-        assert sorted(by_hand) == ["bcg", "double zero"]
-        assert all(c["dataset"] == "bcg" for c in p["checks"] if c["kind"] == "r_code")
+        assert sorted(by_hand) == (["bcg", "double zero"] if binary else ["normand1999"])
+        r_code = [c["dataset"] for c in p["checks"] if c["kind"] == "r_code"]
+        assert r_code == (["bcg"] if binary else ["normand1999"])
         assert all(c["dataset_label"] == proof.DATASETS[c["dataset"]] for c in p["checks"])
 
 
 def test_the_published_checks_on_other_examples_are_listed_under_their_pathways() -> None:
-    """#185: Yusuf table 6 for Peto, Rothman Table 15-1 for Mantel-Haenszel RD and RR."""
+    """#185: Yusuf table 6 for Peto, Rothman Table 15-1 for Mantel-Haenszel RD and RR; #198: Normand's reference page
+    for random effects MD, Hedges' g and ROM, and Curtis's for random effects ROM."""
     content = proof.build({}, {}, RUN)
     published = {
-        (p["pathway"]["method"], p["pathway"]["metric"]): sorted(
+        (p["pathway"]["model"], p["pathway"]["method"], p["pathway"]["metric"]): sorted(
             c["dataset"] for c in p["checks"] if c["kind"] == "published"
         )
         for p in content["pathways"]
     }
     assert {k: v for k, v in published.items() if v} == {
-        ("IV", "RR"): ["bcg"],
-        ("MH", "OR"): ["bcg"],
-        ("MH", "RR"): ["bcg", "rothman2008"],
-        ("MH", "RD"): ["rothman2008"],
-        ("PETO", "PETO"): ["bcg", "yusuf1985"],
+        ("Random effects", "IV", "RR"): ["bcg"],
+        ("Common effect", "MH", "OR"): ["bcg"],
+        ("Common effect", "MH", "RR"): ["bcg", "rothman2008"],
+        ("Common effect", "MH", "RD"): ["rothman2008"],
+        ("Common effect", "PETO", "PETO"): ["bcg", "yusuf1985"],
+        ("Random effects", "IV", "MD"): ["normand1999"],
+        ("Random effects", "IV", "SMD_G"): ["normand1999"],
+        ("Random effects", "IV", "ROM"): ["curtis1998", "normand1999"],
     }
 
 
@@ -142,8 +167,7 @@ def test_every_published_example_is_a_folder_in_backend_examples() -> None:
 V = "backend/tests/test_validation.py::"
 
 
-# The continuous pathways' checks (#198), as the map PR will name them in RUNNABLE: each already has its kind and its
-# data set here, so they show on Proof as soon as RUNNABLE names them
+# The continuous pathways' checks (#198), as RUNNABLE names them: each has its kind and its data set
 @pytest.mark.parametrize(
     ("test_id", "kind", "dataset"),
     [

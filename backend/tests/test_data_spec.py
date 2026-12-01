@@ -1,6 +1,6 @@
 """The column spec, GET /api/v1/meta-analysis/spec and GET /api/v1/meta-analysis/template (#158).
 
-The real map is used: its 12 runnable pathways are the ones the plan builder supports (#149).
+The real map is used: its 24 runnable pathways are the ones the plan builder supports (#149, #198).
 """
 
 import csv
@@ -16,7 +16,7 @@ from app.config import DEFAULT_SPEC_DIR, Settings
 from app.errors import ApiError
 from app.main import create_app
 
-from .support import CONTINUOUS_PATHWAYS, LOCK, SUPPORTED_PATHWAYS, pathway, ref
+from .support import LOCK, SUPPORTED_PATHWAYS, pathway, ref
 
 SPEC = data_spec.TWO_GROUP_BINARY
 
@@ -75,12 +75,8 @@ def test_the_rules_name_every_check() -> None:
     assert "`study` is a label, different on every row" in rules
 
 
-def test_the_runnable_pathways_are_supported() -> None:
-    # the continuous pathways (#198) are supported before the map marks them runnable
-    runnable = [ref(p) for p in LOCK if p["status"] == "runnable"]
-    left = [ref(p) for p in SUPPORTED_PATHWAYS if ref(p) not in runnable]
-    assert left in ([], [ref(p) for p in CONTINUOUS_PATHWAYS])
-    assert all(p in [ref(s) for s in SUPPORTED_PATHWAYS] for p in runnable)
+def test_the_runnable_pathways_are_the_supported_ones() -> None:
+    assert [ref(p) for p in LOCK if p["status"] == "runnable"] == [ref(p) for p in SUPPORTED_PATHWAYS]
 
 
 def expected_spec(p: dict[str, Any]) -> data_spec.DataSpec:
@@ -90,8 +86,8 @@ def expected_spec(p: dict[str, Any]) -> data_spec.DataSpec:
 
 
 @pytest.mark.parametrize("p", SUPPORTED_PATHWAYS, ids=pid)
-def test_every_runnable_pathway_has_its_spec_and_template(runnable_spec: Path, p: dict[str, Any]) -> None:
-    c = client(runnable_spec)
+def test_every_runnable_pathway_has_its_spec_and_template(p: dict[str, Any]) -> None:
+    c = client()
     spec = c.get("/api/v1/meta-analysis/spec", params=ref(p))
     assert spec.status_code == 200, spec.text
     assert spec.json() == expected_spec(p).model_dump(mode="json")

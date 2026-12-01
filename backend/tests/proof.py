@@ -134,8 +134,8 @@ def build(
     """The file's contents, from the outcomes, values and levels one run recorded."""
     found_levels = found_levels or {}
     pathways = []
-    for (model, method, metric), tests in bm.RUNNABLE.items():
-        framework, group, datatype, outcome = bm.RUNNABLE_PREFIX
+    framework, group, datatype = bm.RUNNABLE_PREFIX
+    for (outcome, model, method, metric), tests in bm.RUNNABLE.items():
         checks = []
         for test_id in tests:
             kind = kind_of(test_id)
