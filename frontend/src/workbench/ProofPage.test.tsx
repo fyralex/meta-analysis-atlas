@@ -116,7 +116,7 @@ describe("Proof", PAGE, () => {
     // Steurer's published values are on the data its other checks use, so they sit in the table, not below it; the
     // page prints the hazard ratio only, so both estimates are ratios, never a log ratio beside a ratio
     const row = within(within(table).getAllByRole("rowheader").find((h) => h.textContent === hr[0])?.closest("tr") as HTMLElement);
-    expect(row.getAllByRole("cell").map((c) => c.textContent)).toEqual(["0.8865", "0.8900", "Pass", "Pass", "Pass"]);
+    expect(row.getAllByRole("cell").map((c) => c.textContent)).toEqual(["0.8865", "0.89", "Pass", "Pass", "Pass"]);
     expect(rows(RUN).filter((r) => r.asRatio).map((r) => r.pathway.metric)).toEqual(["HR"]);
   });
 

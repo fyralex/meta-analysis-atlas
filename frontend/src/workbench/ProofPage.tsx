@@ -250,7 +250,7 @@ function AnalysisRow({ row, showData }: { row: Row; showData: boolean }) {
       </th>
       <td className="num">{value(row.ours)}</td>
       <td className={row.published === null ? "num muted" : "num"}>
-        {row.published === null ? "none printed" : num(row.published, ESTIMATE_PLACES)}
+        {row.published === null ? "none printed" : asPrinted(row.published)}
       </td>
       <td>
         <VerdictText verdict={row.publishedCheck} none="Not available" detail={publishedDetail(row)} />
