@@ -1,15 +1,15 @@
 {
  "version": 1,
  "run": {
-  "date": "2026-12-01T00:32:57+00:00",
+  "date": "2026-12-01T02:57:54+00:00",
   "python": "3.14.7",
   "r": "4.5.3",
   "metafor": "5.0.1",
-  "commit": "fed7f76650a57bdaa3b0b5b3acc836ff1ac99ccb",
+  "commit": "ab3cfb0c7970665d28056e98482831f3767e2953",
   "uncommitted_changes": false
  },
- "passed": 24,
- "total": 24,
+ "passed": 54,
+ "total": 54,
  "pathways": [
   {
    "pathway": {
@@ -6072,6 +6072,5935 @@
        "quantity": "k",
        "ours": 9.0,
        "compared": 9,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Precomputed estimate",
+    "outcome": "Binary",
+    "model": "Common effect",
+    "method": "IV",
+    "metric": "OR"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Common effect-IV-OR-bcg]",
+     "kind": "r_code",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.4361390761364099,
+       "compared": -0.43613907613641,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.04226545699299602,
+       "compared": 0.042265456992996,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.5189778496328087,
+       "compared": -0.518977849632809,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.3533003026400111,
+       "compared": -0.353300302640011,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -10.319043189540912,
+       "compared": -10.3190431895409,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 5.779623023478448e-25,
+       "compared": 5.77962302347845e-25,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.64547774458555,
+       "compared": 92.6454777445855,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 13.597076265066617,
+       "compared": 13.5970762650666,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 163.1649151807994,
+       "compared": 163.164915180799,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 1.1887725911109387e-28,
+       "compared": 1.18877259111094e-28,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 12.0,
+       "compared": 12,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_estimate",
+       "ours": 0.646527803093588,
+       "compared": 0.646527803093588,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_lower",
+       "ours": 0.5951285480474199,
+       "compared": 0.59512854804742,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_upper",
+       "ours": 0.7023662392678821,
+       "compared": 0.702366239267882,
+       "passed": true
+      },
+      {
+       "quantity": "pi_lower",
+       "ours": null,
+       "compared": null,
+       "passed": true
+      },
+      {
+       "quantity": "pi_upper",
+       "ours": null,
+       "compared": null,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.4361390761364099,
+       "compared": -0.43613907613641,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Common effect-IV-OR-bcg]",
+     "kind": "by_hand",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.4361390761364099,
+       "compared": -0.43613907613641,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.04226545699299602,
+       "compared": 0.042265456992996,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.5189778496328087,
+       "compared": -0.518977849632808,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.3533003026400111,
+       "compared": -0.353300302640011,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -10.319043189540912,
+       "compared": -10.3190431895409,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.64547774458555,
+       "compared": 92.6454777445856,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 163.1649151807994,
+       "compared": 163.1649151808,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Precomputed estimate",
+    "outcome": "Binary",
+    "model": "Common effect",
+    "method": "IV",
+    "metric": "RR"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Common effect-IV-RR-bcg]",
+     "kind": "r_code",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.43028516365409086,
+       "compared": -0.430285163654091,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.0404987517108638,
+       "compared": 0.0404987517108638,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.5096612584262138,
+       "compared": -0.509661258426214,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.35090906888196793,
+       "compared": -0.350909068881968,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -10.624652501046514,
+       "compared": -10.6246525010465,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 2.2886293069732015e-26,
+       "compared": 2.2886293069732e-26,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.11734685456206,
+       "compared": 92.1173468545621,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 12.686084006864455,
+       "compared": 12.6860840068645,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 152.23300808237346,
+       "compared": 152.233008082373,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 1.9967645908458142e-26,
+       "compared": 1.99676459084581e-26,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 12.0,
+       "compared": 12,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_estimate",
+       "ours": 0.6503236196194819,
+       "compared": 0.650323619619482,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_lower",
+       "ours": 0.6006990260857639,
+       "compared": 0.600699026085764,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_upper",
+       "ours": 0.7040477707959573,
+       "compared": 0.704047770795957,
+       "passed": true
+      },
+      {
+       "quantity": "pi_lower",
+       "ours": null,
+       "compared": null,
+       "passed": true
+      },
+      {
+       "quantity": "pi_upper",
+       "ours": null,
+       "compared": null,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.43028516365409086,
+       "compared": -0.430285163654091,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Common effect-IV-RR-bcg]",
+     "kind": "by_hand",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.43028516365409086,
+       "compared": -0.430285163654091,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.0404987517108638,
+       "compared": 0.0404987517108638,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.5096612584262138,
+       "compared": -0.509661258426214,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.35090906888196793,
+       "compared": -0.350909068881968,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -10.624652501046514,
+       "compared": -10.6246525010465,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.11734685456206,
+       "compared": 92.1173468545621,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 152.23300808237346,
+       "compared": 152.233008082373,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Precomputed estimate",
+    "outcome": "Binary",
+    "model": "Common effect",
+    "method": "IV",
+    "metric": "RD"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Common effect-IV-RD-bcg]",
+     "kind": "r_code",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.0009142634684562547,
+       "compared": -0.000914263468456255,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.0002260339296560829,
+       "compared": 0.000226033929656083,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.0013572818298662373,
+       "compared": -0.00135728182986624,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.0004712451070462722,
+       "compared": -0.000471245107046272,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -4.044806325525255,
+       "compared": -4.04480632552526,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 5.2366396820703975e-05,
+       "compared": 5.2366396820704e-05,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 95.65962351985836,
+       "compared": 95.6596235198584,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 23.03947605870734,
+       "compared": 23.0394760587073,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 276.4737127044881,
+       "compared": 276.473712704488,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 4.020805972208163e-52,
+       "compared": 4.02080597220816e-52,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 12.0,
+       "compared": 12,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.0009142634684562547,
+       "compared": -0.000914263468456255,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Common effect-IV-RD-bcg]",
+     "kind": "by_hand",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.0009142634684562547,
+       "compared": -0.00091426346845626,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.0002260339296560829,
+       "compared": 0.000226033929656083,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.0013572818298662373,
+       "compared": -0.00135728182986624,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.0004712451070462722,
+       "compared": -0.000471245107046277,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -4.044806325525255,
+       "compared": -4.04480632552528,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 95.65962351985836,
+       "compared": 95.6596235198583,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 276.4737127044881,
+       "compared": 276.473712704485,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Precomputed estimate",
+    "outcome": "Binary",
+    "model": "Common effect",
+    "method": "IV",
+    "metric": "AS"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Common effect-IV-AS-bcg]",
+     "kind": "r_code",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.011835827236152657,
+       "compared": -0.0118358272361527,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.0016924347562943358,
+       "compared": 0.00169243475629434,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.015152938404673378,
+       "compared": -0.0151529384046734,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.008518716067631936,
+       "compared": -0.00851871606763194,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -6.993372827007966,
+       "compared": -6.99337282700797,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 2.6835511912106863e-12,
+       "compared": 2.68355119121069e-12,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 95.56617562430287,
+       "compared": 95.5661756243029,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 22.553892875893876,
+       "compared": 22.5538928758939,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 270.6467145107265,
+       "compared": 270.646714510726,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 6.663768526787388e-51,
+       "compared": 6.66376852678739e-51,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 12.0,
+       "compared": 12,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.011835827236152657,
+       "compared": -0.0118358272361527,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Common effect-IV-AS-bcg]",
+     "kind": "by_hand",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.011835827236152657,
+       "compared": -0.0118358272361526,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.0016924347562943358,
+       "compared": 0.00169243475629433,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.015152938404673378,
+       "compared": -0.0151529384046733,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.008518716067631936,
+       "compared": -0.00851871606763191,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -6.993372827007966,
+       "compared": -6.99337282700796,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 95.56617562430287,
+       "compared": 95.5661756243029,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 270.6467145107265,
+       "compared": 270.646714510727,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Precomputed estimate",
+    "outcome": "Binary",
+    "model": "Random effects",
+    "method": "IV",
+    "metric": "OR"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Random effects-IV-OR-bcg]",
+     "kind": "r_code",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.745177771837063,
+       "compared": -0.745177771837063,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.18602791541497862,
+       "compared": 0.186027915414979,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -1.1097857861694846,
+       "compared": -1.10978578616948,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.3805697575046414,
+       "compared": -0.380569757504641,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -4.005730915033748,
+       "compared": -4.00573091503375,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 6.182600078619964e-05,
+       "compared": 6.18260007861996e-05,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.3377720450772506,
+       "compared": 0.337772045077251,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.07269155181162,
+       "compared": 92.0726915518116,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 12.614622056601444,
+       "compared": 12.6146220566014,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 163.1649151807994,
+       "compared": 163.164915180799,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 1.1887725911109387e-28,
+       "compared": 1.18877259111094e-28,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 12.0,
+       "compared": 12,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_estimate",
+       "ours": 0.4746499130523235,
+       "compared": 0.474649913052324,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_lower",
+       "ours": 0.32962956472449073,
+       "compared": 0.329629564724491,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_upper",
+       "ours": 0.6834718850200258,
+       "compared": 0.683471885020026,
+       "passed": true
+      },
+      {
+       "quantity": "pi_lower",
+       "ours": 0.14353117428950904,
+       "compared": 0.143531174289509,
+       "passed": true
+      },
+      {
+       "quantity": "pi_upper",
+       "ours": 1.5696418640465712,
+       "compared": 1.56964186404657,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.4361390761364099,
+       "compared": -0.43613907613641,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Random effects-IV-OR-bcg]",
+     "kind": "by_hand",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.745177771837063,
+       "compared": -0.745177771837063,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.18602791541497862,
+       "compared": 0.186027915414979,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -1.1097857861694846,
+       "compared": -1.10978578616949,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.3805697575046414,
+       "compared": -0.380569757504641,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -4.005730915033748,
+       "compared": -4.00573091503375,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.3377720450772506,
+       "compared": 0.337772045077251,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.07269155181162,
+       "compared": 92.0726915518116,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 163.1649151807994,
+       "compared": 163.1649151808,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Precomputed estimate",
+    "outcome": "Binary",
+    "model": "Random effects",
+    "method": "IV",
+    "metric": "RR"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Random effects-IV-RR-bcg]",
+     "kind": "r_code",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.7145323483651012,
+       "compared": -0.714532348365101,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.17978153178036144,
+       "compared": 0.179781531780361,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -1.0668976757400528,
+       "compared": -1.06689767574005,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.36216702099014964,
+       "compared": -0.36216702099015,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -3.9744479941245756,
+       "compared": -3.97444799412458,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 7.054267348520591e-05,
+       "compared": 7.05426734852059e-05,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.3132433259808948,
+       "compared": 0.313243325980895,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.22138607496557,
+       "compared": 92.2213860749656,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 12.855760803112144,
+       "compared": 12.8557608031121,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 152.23300808237346,
+       "compared": 152.233008082373,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 1.9967645908458142e-26,
+       "compared": 1.99676459084581e-26,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 12.0,
+       "compared": 12,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_estimate",
+       "ours": 0.4894209367882132,
+       "compared": 0.489420936788213,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_lower",
+       "ours": 0.34407429340021567,
+       "compared": 0.344074293400216,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_upper",
+       "ours": 0.69616608378248,
+       "compared": 0.69616608378248,
+       "passed": true
+      },
+      {
+       "quantity": "pi_lower",
+       "ours": 0.1546342934988257,
+       "compared": 0.154634293498826,
+       "passed": true
+      },
+      {
+       "quantity": "pi_upper",
+       "ours": 1.5490280192502783,
+       "compared": 1.54902801925028,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.43028516365409086,
+       "compared": -0.430285163654091,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Random effects-IV-RR-bcg]",
+     "kind": "by_hand",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.7145323483651012,
+       "compared": -0.714532348365101,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.17978153178036144,
+       "compared": 0.179781531780361,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -1.0668976757400528,
+       "compared": -1.06689767574005,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.36216702099014964,
+       "compared": -0.36216702099015,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -3.9744479941245756,
+       "compared": -3.97444799412458,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.3132433259808948,
+       "compared": 0.313243325980895,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.22138607496557,
+       "compared": 92.2213860749656,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 152.23300808237346,
+       "compared": 152.233008082373,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Precomputed estimate",
+    "outcome": "Binary",
+    "model": "Random effects",
+    "method": "IV",
+    "metric": "RD"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Random effects-IV-RD-bcg]",
+     "kind": "r_code",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.025173500036728847,
+       "compared": -0.0251735000367288,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.01082860832265812,
+       "compared": 0.0108286083226581,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.04639718235182945,
+       "compared": -0.0463971823518294,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.003949817721628248,
+       "compared": -0.00394981772162825,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -2.3247216342708623,
+       "compared": -2.32472163427086,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 0.02008684969023008,
+       "compared": 0.0200868496902301,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.001421540439373261,
+       "compared": 0.00142154043937326,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 99.9402376325235,
+       "compared": 99.9402376325235,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 1673.2938172056577,
+       "compared": 1673.29381720566,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 276.4737127044881,
+       "compared": 276.473712704488,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 4.020805972208163e-52,
+       "compared": 4.02080597220816e-52,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 12.0,
+       "compared": 12,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.0009142634684562547,
+       "compared": -0.000914263468456255,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Random effects-IV-RD-bcg]",
+     "kind": "by_hand",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.025173500036728847,
+       "compared": -0.0251735000367289,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.01082860832265812,
+       "compared": 0.0108286083226581,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.04639718235182945,
+       "compared": -0.0463971823518295,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.003949817721628248,
+       "compared": -0.00394981772162824,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -2.3247216342708623,
+       "compared": -2.32472163427086,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.001421540439373261,
+       "compared": 0.00142154043937327,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 99.9402376325235,
+       "compared": 99.9402376325235,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 276.4737127044881,
+       "compared": 276.473712704485,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Precomputed estimate",
+    "outcome": "Binary",
+    "model": "Random effects",
+    "method": "IV",
+    "metric": "AS"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Random effects-IV-AS-bcg]",
+     "kind": "r_code",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.05799384524162322,
+       "compared": -0.0579938452416232,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.018168352798820803,
+       "compared": 0.0181683527988208,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.09360316238572948,
+       "compared": -0.0936031623857295,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.022384528097516954,
+       "compared": -0.022384528097517,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -3.1920254898059466,
+       "compared": -3.19202548980595,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 0.0014127886444262221,
+       "compared": 0.00141278864442622,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0037751526518805954,
+       "compared": 0.0037751526518806,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 98.68530185362702,
+       "compared": 98.685301853627,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 76.06308739073074,
+       "compared": 76.0630873907307,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 270.6467145107265,
+       "compared": 270.646714510726,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 6.663768526787388e-51,
+       "compared": 6.66376852678739e-51,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 12.0,
+       "compared": 12,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.011835827236152657,
+       "compared": -0.0118358272361527,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Random effects-IV-AS-bcg]",
+     "kind": "by_hand",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.05799384524162322,
+       "compared": -0.0579938452416232,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.018168352798820803,
+       "compared": 0.0181683527988208,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.09360316238572948,
+       "compared": -0.0936031623857294,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.022384528097516954,
+       "compared": -0.0223845280975169,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -3.1920254898059466,
+       "compared": -3.19202548980594,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0037751526518805954,
+       "compared": 0.0037751526518806,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 98.68530185362702,
+       "compared": 98.685301853627,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 270.6467145107265,
+       "compared": 270.646714510727,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Precomputed estimate",
+    "outcome": "Continuous",
+    "model": "Common effect",
+    "method": "IV",
+    "metric": "MD"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Common effect-IV-MD-normand1999]",
+     "kind": "r_code",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -3.4636126277767203,
+       "compared": -3.46361262777672,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.7648275211610465,
+       "compared": 0.764827521161046,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -4.962647023637417,
+       "compared": -4.96264702363742,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -1.9645782319160234,
+       "compared": -1.96457823191602,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -4.528619240216125,
+       "compared": -4.52861924021613,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 5.937037398625193e-06,
+       "compared": 5.93703739862519e-06,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 96.65154015084394,
+       "compared": 96.6515401508439,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 29.86447635775123,
+       "compared": 29.8644763577512,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 238.91581086200983,
+       "compared": 238.91581086201,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 3.8418092853999065e-47,
+       "compared": 3.84180928539991e-47,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 8.0,
+       "compared": 8,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -3.4636126277767203,
+       "compared": -3.46361262777672,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Common effect-IV-MD-normand1999]",
+     "kind": "by_hand",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -3.4636126277767203,
+       "compared": -3.46361262777672,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.7648275211610465,
+       "compared": 0.764827521161047,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -4.962647023637417,
+       "compared": -4.96264702363742,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -1.9645782319160234,
+       "compared": -1.96457823191603,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -4.528619240216125,
+       "compared": -4.52861924021613,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 96.65154015084394,
+       "compared": 96.6515401508439,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 238.91581086200983,
+       "compared": 238.91581086201,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Precomputed estimate",
+    "outcome": "Continuous",
+    "model": "Common effect",
+    "method": "IV",
+    "metric": "SMD_G"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Common effect-IV-SMD_G-normand1999]",
+     "kind": "r_code",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.41061141942098145,
+       "compared": -0.410611419420981,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.061602751535678534,
+       "compared": 0.0616027515356785,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.5313505937794809,
+       "compared": -0.531350593779481,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.28987224506248205,
+       "compared": -0.289872245062482,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -6.665472063908821,
+       "compared": -6.66547206390882,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 2.6381599063612957e-11,
+       "compared": 2.6381599063613e-11,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 93.5342706555107,
+       "compared": 93.5342706555107,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 15.46615929496483,
+       "compared": 15.4661592949648,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 123.72927435971864,
+       "compared": 123.729274359719,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 5.62251323204194e-23,
+       "compared": 5.62251323204194e-23,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 8.0,
+       "compared": 8,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.41061141942098145,
+       "compared": -0.410611419420981,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Common effect-IV-SMD_G-normand1999]",
+     "kind": "by_hand",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.41061141942098145,
+       "compared": -0.410611419420981,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.061602751535678534,
+       "compared": 0.0616027515356786,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.5313505937794809,
+       "compared": -0.531350593779481,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.28987224506248205,
+       "compared": -0.289872245062482,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -6.665472063908821,
+       "compared": -6.66547206390881,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 93.5342706555107,
+       "compared": 93.5342706555107,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 123.72927435971864,
+       "compared": 123.729274359718,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Precomputed estimate",
+    "outcome": "Continuous",
+    "model": "Common effect",
+    "method": "IV",
+    "metric": "SMD_D"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Common effect-IV-SMD_D-normand1999]",
+     "kind": "r_code",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.4120383607190953,
+       "compared": -0.412038360719095,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.061627751677381444,
+       "compared": 0.0616277516773814,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.5328265344549408,
+       "compared": -0.532826534454941,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.2912501869832498,
+       "compared": -0.29125018698325,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -6.685922324022104,
+       "compared": -6.6859223240221,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 2.2947472612877865e-11,
+       "compared": 2.29474726128779e-11,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 93.60890769224855,
+       "compared": 93.6089076922486,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 15.646777606187097,
+       "compared": 15.6467776061871,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 125.17422084949678,
+       "compared": 125.174220849497,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 2.8251714639199356e-23,
+       "compared": 2.82517146391994e-23,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 8.0,
+       "compared": 8,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.4120383607190953,
+       "compared": -0.412038360719095,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Common effect-IV-SMD_D-normand1999]",
+     "kind": "by_hand",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.4120383607190953,
+       "compared": -0.412038360719096,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.061627751677381444,
+       "compared": 0.0616277516773815,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.5328265344549408,
+       "compared": -0.532826534454941,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.2912501869832498,
+       "compared": -0.29125018698325,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -6.685922324022104,
+       "compared": -6.6859223240221,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 93.60890769224855,
+       "compared": 93.6089076922486,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 125.17422084949678,
+       "compared": 125.174220849497,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Precomputed estimate",
+    "outcome": "Continuous",
+    "model": "Common effect",
+    "method": "IV",
+    "metric": "SMDH"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Common effect-IV-SMDH-normand1999]",
+     "kind": "r_code",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.394135254712156,
+       "compared": -0.394135254712156,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.06126060143056349,
+       "compared": 0.0612606014305635,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.5142038271873234,
+       "compared": -0.514203827187323,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.27406668223698866,
+       "compared": -0.274066682236989,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -6.433747718897161,
+       "compared": -6.43374771889716,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 1.244954313324585e-10,
+       "compared": 1.24495431332459e-10,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.82211915722523,
+       "compared": 92.8221191572252,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 13.93168850116254,
+       "compared": 13.9316885011625,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 111.45350800930032,
+       "compared": 111.4535080093,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 1.9133756340998183e-20,
+       "compared": 1.91337563409982e-20,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 8.0,
+       "compared": 8,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.394135254712156,
+       "compared": -0.394135254712156,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Common effect-IV-SMDH-normand1999]",
+     "kind": "by_hand",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.394135254712156,
+       "compared": -0.394135254712157,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.06126060143056349,
+       "compared": 0.0612606014305635,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.5142038271873234,
+       "compared": -0.514203827187324,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.27406668223698866,
+       "compared": -0.274066682236989,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -6.433747718897161,
+       "compared": -6.43374771889717,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.82211915722523,
+       "compared": 92.8221191572253,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 111.45350800930032,
+       "compared": 111.453508009301,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Precomputed estimate",
+    "outcome": "Continuous",
+    "model": "Common effect",
+    "method": "IV",
+    "metric": "SMD1"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Common effect-IV-SMD1-normand1999]",
+     "kind": "r_code",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.3124697682178659,
+       "compared": -0.312469768217866,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.06227060517692917,
+       "compared": 0.0622706051769292,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.43451791166016046,
+       "compared": -0.43451791166016,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.19042162477557129,
+       "compared": -0.190421624775571,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -5.0179336996974255,
+       "compared": -5.01793369969743,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 5.223019440806157e-07,
+       "compared": 5.22301944080616e-07,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 90.15362343905048,
+       "compared": 90.1536234390505,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 10.156020276189455,
+       "compared": 10.1560202761895,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 81.24816220951564,
+       "compared": 81.2481622095156,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 2.7405128387127734e-14,
+       "compared": 2.74051283871277e-14,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 8.0,
+       "compared": 8,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.3124697682178659,
+       "compared": -0.312469768217866,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Common effect-IV-SMD1-normand1999]",
+     "kind": "by_hand",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.3124697682178659,
+       "compared": -0.312469768217866,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.06227060517692917,
+       "compared": 0.0622706051769292,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.43451791166016046,
+       "compared": -0.434517911660161,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.19042162477557129,
+       "compared": -0.190421624775571,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -5.0179336996974255,
+       "compared": -5.01793369969743,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 90.15362343905048,
+       "compared": 90.1536234390505,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 81.24816220951564,
+       "compared": 81.2481622095158,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Precomputed estimate",
+    "outcome": "Continuous",
+    "model": "Common effect",
+    "method": "IV",
+    "metric": "ROM"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Common effect-IV-ROM-normand1999]",
+     "kind": "r_code",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.3024021163482643,
+       "compared": -0.302402116348264,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.02504032773508065,
+       "compared": 0.0250403277350807,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.3514802568701018,
+       "compared": -0.351480256870102,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.2533239758264268,
+       "compared": -0.253323975826427,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -12.076603770828813,
+       "compared": -12.0766037708288,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 1.4039988771163873e-33,
+       "compared": 1.40399887711639e-33,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 94.63590634427415,
+       "compared": 94.6359063442741,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 18.642478379037236,
+       "compared": 18.6424783790372,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 149.1398270322979,
+       "compared": 149.139827032298,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 2.963627828341318e-28,
+       "compared": 2.96362782834132e-28,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 8.0,
+       "compared": 8,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_estimate",
+       "ours": 0.739040824733314,
+       "compared": 0.739040824733314,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_lower",
+       "ours": 0.7036457419941478,
+       "compared": 0.703645741994148,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_upper",
+       "ours": 0.7762163657447948,
+       "compared": 0.776216365744795,
+       "passed": true
+      },
+      {
+       "quantity": "pi_lower",
+       "ours": null,
+       "compared": null,
+       "passed": true
+      },
+      {
+       "quantity": "pi_upper",
+       "ours": null,
+       "compared": null,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.3024021163482643,
+       "compared": -0.302402116348264,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Common effect-IV-ROM-normand1999]",
+     "kind": "by_hand",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.3024021163482643,
+       "compared": -0.302402116348264,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.02504032773508065,
+       "compared": 0.0250403277350807,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.3514802568701018,
+       "compared": -0.351480256870102,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.2533239758264268,
+       "compared": -0.253323975826427,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -12.076603770828813,
+       "compared": -12.0766037708288,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 94.63590634427415,
+       "compared": 94.6359063442741,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 149.1398270322979,
+       "compared": 149.139827032298,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Precomputed estimate",
+    "outcome": "Continuous",
+    "model": "Random effects",
+    "method": "IV",
+    "metric": "MD"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Random effects-IV-MD-normand1999]",
+     "kind": "r_code",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -15.106027474390485,
+       "compared": -15.1060274743905,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 8.946552845689622,
+       "compared": 8.94655284568962,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -32.64094883772648,
+       "compared": -32.6409488377265,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": 2.4288938889455043,
+       "compared": 2.4288938889455,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -1.6884746264778896,
+       "compared": -1.68847462647789,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 0.09132015568599172,
+       "compared": 0.0913201556859917,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 684.6461528818476,
+       "compared": 684.646152881848,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 98.97127434880657,
+       "compared": 98.9712743488066,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 97.20764703785709,
+       "compared": 97.2076470378571,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 238.91581086200983,
+       "compared": 238.91581086201,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 3.8418092853999065e-47,
+       "compared": 3.84180928539991e-47,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 8.0,
+       "compared": 8,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -3.4636126277767203,
+       "compared": -3.46361262777672,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Random effects-IV-MD-normand1999]",
+     "kind": "by_hand",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -15.106027474390485,
+       "compared": -15.1060274743905,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 8.946552845689622,
+       "compared": 8.94655284568962,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -32.64094883772648,
+       "compared": -32.6409488377265,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": 2.4288938889455043,
+       "compared": 2.42889388894549,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -1.6884746264778896,
+       "compared": -1.68847462647789,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 684.6461528818476,
+       "compared": 684.646152881847,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 98.97127434880657,
+       "compared": 98.9712743488066,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 238.91581086200983,
+       "compared": 238.91581086201,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_mean_difference_reproduces_the_michael_reference_page",
+     "kind": "published",
+     "dataset": "michael2013",
+     "dataset_label": "brain-image experiments, mean differences (Michael et al. 2013)",
+     "outcome": "passed",
+     "tolerance": "within half a unit in the last printed place",
+     "level": 95.0,
+     "values": [
+      {
+       "quantity": "summary.estimate",
+       "ours": 0.06735118954302052,
+       "compared": 0.07,
+       "passed": true
+      },
+      {
+       "quantity": "summary.se",
+       "ours": 0.034710772743973606,
+       "compared": 0.03,
+       "passed": true
+      },
+      {
+       "quantity": "summary.zval",
+       "ours": 1.9403540808440762,
+       "compared": 1.94,
+       "passed": true
+      },
+      {
+       "quantity": "summary.pval",
+       "ours": 0.05233667309334597,
+       "compared": 0.05,
+       "passed": true
+      },
+      {
+       "quantity": "summary.ci_lower",
+       "ours": -0.0006806749107222815,
+       "compared": -0.0,
+       "passed": true
+      },
+      {
+       "quantity": "summary.ci_upper",
+       "ours": 0.13538305399676331,
+       "compared": 0.14,
+       "passed": true
+      },
+      {
+       "quantity": "summary.tau2",
+       "ours": 0.0038112078235766054,
+       "compared": 0.0,
+       "passed": true
+      },
+      {
+       "quantity": "summary.i2",
+       "ours": 28.924386249499907,
+       "compared": 28.92,
+       "passed": true
+      },
+      {
+       "quantity": "summary.h2",
+       "ours": 1.4069523247598603,
+       "compared": 1.41,
+       "passed": true
+      },
+      {
+       "quantity": "summary.q",
+       "ours": 15.73214090707554,
+       "compared": 15.73,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Precomputed estimate",
+    "outcome": "Continuous",
+    "model": "Random effects",
+    "method": "IV",
+    "metric": "SMD_G"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Random effects-IV-SMD_G-normand1999]",
+     "kind": "r_code",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.5371082585667868,
+       "compared": -0.537108258566787,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.30866149159817063,
+       "compared": 0.308661491598171,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -1.1420736655136137,
+       "compared": -1.14207366551361,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": 0.06785714838004009,
+       "compared": 0.0678571483800401,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -1.7401207250887596,
+       "compared": -1.74012072508876,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 0.0818378218071589,
+       "compared": 0.0818378218071589,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.7908429210483976,
+       "compared": 0.790842921048398,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 95.49493711311946,
+       "compared": 95.4949371131195,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 22.197248409387576,
+       "compared": 22.1972484093876,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 123.72927435971864,
+       "compared": 123.729274359719,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 5.62251323204194e-23,
+       "compared": 5.62251323204194e-23,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 8.0,
+       "compared": 8,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.41061141942098145,
+       "compared": -0.410611419420981,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Random effects-IV-SMD_G-normand1999]",
+     "kind": "by_hand",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.5371082585667868,
+       "compared": -0.537108258566786,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.30866149159817063,
+       "compared": 0.308661491598171,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -1.1420736655136137,
+       "compared": -1.14207366551361,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": 0.06785714838004009,
+       "compared": 0.0678571483800405,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -1.7401207250887596,
+       "compared": -1.74012072508876,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.7908429210483976,
+       "compared": 0.790842921048397,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 95.49493711311946,
+       "compared": 95.4949371131194,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 123.72927435971864,
+       "compared": 123.729274359718,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_hedges_g_reproduces_the_bangertdrowns_reference_page",
+     "kind": "published",
+     "dataset": "bangertdrowns2004",
+     "dataset_label": "writing-to-learn studies, Hedges' g (Bangert-Drowns et al. 2004)",
+     "outcome": "passed",
+     "tolerance": "within half a unit in the last printed place",
+     "level": 95.0,
+     "values": [
+      {
+       "quantity": "summary.estimate",
+       "ours": 0.2219296033896229,
+       "compared": 0.2219,
+       "passed": true
+      },
+      {
+       "quantity": "summary.se",
+       "ours": 0.046034529336008344,
+       "compared": 0.046,
+       "passed": true
+      },
+      {
+       "quantity": "summary.zval",
+       "ours": 4.820937817561847,
+       "compared": 4.8209,
+       "passed": true
+      },
+      {
+       "quantity": "summary.ci_lower",
+       "ours": 0.13170358384579398,
+       "compared": 0.1317,
+       "passed": true
+      },
+      {
+       "quantity": "summary.ci_upper",
+       "ours": 0.3121556229334518,
+       "compared": 0.3122,
+       "passed": true
+      },
+      {
+       "quantity": "summary.tau2",
+       "ours": 0.04994108386844045,
+       "compared": 0.0499,
+       "passed": true
+      },
+      {
+       "quantity": "summary.i2",
+       "ours": 58.37398253370392,
+       "compared": 58.37,
+       "passed": true
+      },
+      {
+       "quantity": "summary.h2",
+       "ours": 2.4023436803909575,
+       "compared": 2.4,
+       "passed": true
+      },
+      {
+       "quantity": "summary.q",
+       "ours": 107.10607147065448,
+       "compared": 107.1061,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Precomputed estimate",
+    "outcome": "Continuous",
+    "model": "Random effects",
+    "method": "IV",
+    "metric": "SMD_D"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Random effects-IV-SMD_D-normand1999]",
+     "kind": "r_code",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.5442862887917354,
+       "compared": -0.544286288791735,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.3119107763688197,
+       "compared": 0.31191077636882,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -1.1556201768645489,
+       "compared": -1.15562017686455,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": 0.06704759928107817,
+       "compared": 0.0670475992810782,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -1.7450063608836093,
+       "compared": -1.74500636088361,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 0.08098376173739866,
+       "compared": 0.0809837617373987,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.8086521919553362,
+       "compared": 0.808652191955336,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 95.58535514345306,
+       "compared": 95.5853551434531,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 22.651878746644613,
+       "compared": 22.6518787466446,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 125.17422084949678,
+       "compared": 125.174220849497,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 2.8251714639199356e-23,
+       "compared": 2.82517146391994e-23,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 8.0,
+       "compared": 8,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.4120383607190953,
+       "compared": -0.412038360719095,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Random effects-IV-SMD_D-normand1999]",
+     "kind": "by_hand",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.5442862887917354,
+       "compared": -0.544286288791736,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.3119107763688197,
+       "compared": 0.31191077636882,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -1.1556201768645489,
+       "compared": -1.15562017686455,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": 0.06704759928107817,
+       "compared": 0.0670475992810785,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -1.7450063608836093,
+       "compared": -1.74500636088361,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.8086521919553362,
+       "compared": 0.808652191955337,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 95.58535514345306,
+       "compared": 95.585355143453,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 125.17422084949678,
+       "compared": 125.174220849497,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Precomputed estimate",
+    "outcome": "Continuous",
+    "model": "Random effects",
+    "method": "IV",
+    "metric": "SMDH"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Random effects-IV-SMDH-normand1999]",
+     "kind": "r_code",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.5324244023203354,
+       "compared": -0.532424402320335,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.30544641596714905,
+       "compared": 0.305446415967149,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -1.1310883768227877,
+       "compared": -1.13108837682279,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": 0.06623957218211685,
+       "compared": 0.0662395721821168,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -1.743102470639557,
+       "compared": -1.74310247063956,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 0.08131571713718991,
+       "compared": 0.0813157171371899,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.7686040830941709,
+       "compared": 0.768604083094171,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 95.37032002081847,
+       "compared": 95.3703200208185,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 21.599765091685367,
+       "compared": 21.5997650916854,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 111.45350800930032,
+       "compared": 111.4535080093,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 1.9133756340998183e-20,
+       "compared": 1.91337563409982e-20,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 8.0,
+       "compared": 8,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.394135254712156,
+       "compared": -0.394135254712156,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Random effects-IV-SMDH-normand1999]",
+     "kind": "by_hand",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.5324244023203354,
+       "compared": -0.532424402320336,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.30544641596714905,
+       "compared": 0.305446415967149,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -1.1310883768227877,
+       "compared": -1.13108837682279,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": 0.06623957218211685,
+       "compared": 0.0662395721821165,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -1.743102470639557,
+       "compared": -1.74310247063956,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.7686040830941709,
+       "compared": 0.768604083094172,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 95.37032002081847,
+       "compared": 95.3703200208185,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 111.45350800930032,
+       "compared": 111.453508009301,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Precomputed estimate",
+    "outcome": "Continuous",
+    "model": "Random effects",
+    "method": "IV",
+    "metric": "SMD1"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Random effects-IV-SMD1-normand1999]",
+     "kind": "r_code",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.41089803950775794,
+       "compared": -0.410898039507758,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.25467438659312547,
+       "compared": 0.254674386593125,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.9100506650151141,
+       "compared": -0.910050665015114,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": 0.08825458599959829,
+       "compared": 0.0882545859995983,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -1.6134250680034796,
+       "compared": -1.61342506800348,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 0.1066521905878722,
+       "compared": 0.106652190587872,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.5170063662923493,
+       "compared": 0.517006366292349,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 93.10626347892754,
+       "compared": 93.1062634789275,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 14.505921381579455,
+       "compared": 14.5059213815795,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 81.24816220951564,
+       "compared": 81.2481622095156,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 2.7405128387127734e-14,
+       "compared": 2.74051283871277e-14,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 8.0,
+       "compared": 8,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.3124697682178659,
+       "compared": -0.312469768217866,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Random effects-IV-SMD1-normand1999]",
+     "kind": "by_hand",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.41089803950775794,
+       "compared": -0.410898039507758,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.25467438659312547,
+       "compared": 0.254674386593126,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.9100506650151141,
+       "compared": -0.910050665015115,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": 0.08825458599959829,
+       "compared": 0.0882545859995982,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -1.6134250680034796,
+       "compared": -1.61342506800348,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.5170063662923493,
+       "compared": 0.51700636629235,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 93.10626347892754,
+       "compared": 93.1062634789276,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 81.24816220951564,
+       "compared": 81.2481622095158,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Precomputed estimate",
+    "outcome": "Continuous",
+    "model": "Random effects",
+    "method": "IV",
+    "metric": "ROM"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Random effects-IV-ROM-normand1999]",
+     "kind": "r_code",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.2177062469277536,
+       "compared": -0.217706246927754,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.11785894277213001,
+       "compared": 0.11785894277213,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.4487055300170957,
+       "compared": -0.448705530017096,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": 0.013293036161588528,
+       "compared": 0.0132930361615885,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -1.847176309299411,
+       "compared": -1.84717630929941,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 0.06472159172372166,
+       "compared": 0.0647215917237217,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.10819617768610285,
+       "compared": 0.108196177686103,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 94.36324059910586,
+       "compared": 94.3632405991059,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 17.740689798492674,
+       "compared": 17.7406897984927,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 149.1398270322979,
+       "compared": 149.139827032298,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 2.963627828341318e-28,
+       "compared": 2.96362782834132e-28,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 8.0,
+       "compared": 8,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_estimate",
+       "ours": 0.8043616906832591,
+       "compared": 0.804361690683259,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_lower",
+       "ours": 0.6384540765765032,
+       "compared": 0.638454076576503,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_upper",
+       "ours": 1.0133817813618489,
+       "compared": 1.01338178136185,
+       "passed": true
+      },
+      {
+       "quantity": "pi_lower",
+       "ours": 0.40553989374766825,
+       "compared": 0.405539893747668,
+       "passed": true
+      },
+      {
+       "quantity": "pi_upper",
+       "ours": 1.5953984784574626,
+       "compared": 1.59539847845746,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.3024021163482643,
+       "compared": -0.302402116348264,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Random effects-IV-ROM-normand1999]",
+     "kind": "by_hand",
+     "dataset": "normand1999",
+     "dataset_label": "stroke-unit trials and length of stay (Normand 1999)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.2177062469277536,
+       "compared": -0.217706246927753,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.11785894277213001,
+       "compared": 0.11785894277213,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.4487055300170957,
+       "compared": -0.448705530017095,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": 0.013293036161588528,
+       "compared": 0.0132930361615885,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -1.847176309299411,
+       "compared": -1.84717630929941,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.10819617768610285,
+       "compared": 0.108196177686103,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 94.36324059910586,
+       "compared": 94.3632405991059,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 149.1398270322979,
+       "compared": 149.139827032298,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 9.0,
+       "compared": 9,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Precomputed estimate",
+    "outcome": "Count / person-time",
+    "model": "Common effect",
+    "method": "IV",
+    "metric": "IRR"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Common effect-IV-IRR-hart1999]",
+     "kind": "r_code",
+     "dataset": "hart1999",
+     "dataset_label": "warfarin trials, strokes per person-year (Hart et al. 1999), as escalc() estimates",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -1.016815714812684,
+       "compared": -1.01681571481268,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.16345925007892087,
+       "compared": 0.163459250078921,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -1.3371899579072948,
+       "compared": -1.33718995790729,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.6964414717180731,
+       "compared": -0.696441471718073,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -6.220606752580525,
+       "compared": -6.22060675258053,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 4.952359783120748e-10,
+       "compared": 4.95235978312075e-10,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 0.5924911008825532,
+       "compared": 0.592491100882553,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 2.962455504412766,
+       "compared": 2.96245550441277,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 0.7057742305146756,
+       "compared": 0.705774230514676,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 5.0,
+       "compared": 5,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 6.0,
+       "compared": 6,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_estimate",
+       "ours": 0.36174500739893317,
+       "compared": 0.361745007398933,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_lower",
+       "ours": 0.2625825007106238,
+       "compared": 0.262582500710624,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_upper",
+       "ours": 0.4983555645327122,
+       "compared": 0.498355564532712,
+       "passed": true
+      },
+      {
+       "quantity": "pi_lower",
+       "ours": null,
+       "compared": null,
+       "passed": true
+      },
+      {
+       "quantity": "pi_upper",
+       "ours": null,
+       "compared": null,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -1.016815714812684,
+       "compared": -1.01681571481268,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Common effect-IV-IRR-hart1999]",
+     "kind": "by_hand",
+     "dataset": "hart1999",
+     "dataset_label": "warfarin trials, strokes per person-year (Hart et al. 1999), as escalc() estimates",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -1.016815714812684,
+       "compared": -1.01681571481268,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.16345925007892087,
+       "compared": 0.163459250078921,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -1.3371899579072948,
+       "compared": -1.33718995790729,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.6964414717180731,
+       "compared": -0.696441471718072,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -6.220606752580525,
+       "compared": -6.22060675258052,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 2.962455504412766,
+       "compared": 2.96245550441276,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 6.0,
+       "compared": 6,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Precomputed estimate",
+    "outcome": "Count / person-time",
+    "model": "Common effect",
+    "method": "IV",
+    "metric": "IRD"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Common effect-IV-IRD-hart1999]",
+     "kind": "r_code",
+     "dataset": "hart1999",
+     "dataset_label": "warfarin trials, strokes per person-year (Hart et al. 1999), as escalc() estimates",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.03107857833702871,
+       "compared": -0.0310785783370287,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.005372107919504732,
+       "compared": 0.00537210791950473,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.04160771638032038,
+       "compared": -0.0416077163803204,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.020549440293737037,
+       "compared": -0.020549440293737,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -5.785173865214145,
+       "compared": -5.78517386521415,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 7.243736892850065e-09,
+       "compared": 7.24373689285006e-09,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 50.7902770225985,
+       "compared": 50.7902770225985,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 2.0321187348671486,
+       "compared": 2.03211873486715,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 10.160593674335743,
+       "compared": 10.1605936743357,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 0.07081069469445661,
+       "compared": 0.0708106946944566,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 5.0,
+       "compared": 5,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 6.0,
+       "compared": 6,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.03107857833702871,
+       "compared": -0.0310785783370287,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Common effect-IV-IRD-hart1999]",
+     "kind": "by_hand",
+     "dataset": "hart1999",
+     "dataset_label": "warfarin trials, strokes per person-year (Hart et al. 1999), as escalc() estimates",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.03107857833702871,
+       "compared": -0.0310785783370288,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.005372107919504732,
+       "compared": 0.00537210791950473,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.04160771638032038,
+       "compared": -0.0416077163803204,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.020549440293737037,
+       "compared": -0.0205494402937371,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -5.785173865214145,
+       "compared": -5.78517386521416,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 50.7902770225985,
+       "compared": 50.7902770225986,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 10.160593674335743,
+       "compared": 10.1605936743358,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 6.0,
+       "compared": 6,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Precomputed estimate",
+    "outcome": "Count / person-time",
+    "model": "Common effect",
+    "method": "IV",
+    "metric": "IRSD"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Common effect-IV-IRSD-hart1999]",
+     "kind": "r_code",
+     "dataset": "hart1999",
+     "dataset_label": "warfarin trials, strokes per person-year (Hart et al. 1999), as escalc() estimates",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.09736882024621446,
+       "compared": -0.0973688202462145,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.014763990047886422,
+       "compared": 0.0147639900478864,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.12630570900817964,
+       "compared": -0.12630570900818,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.06843193148424928,
+       "compared": -0.0684319314842493,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -6.595020718003908,
+       "compared": -6.59502071800391,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 4.2519648107225874e-11,
+       "compared": 4.25196481072259e-11,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 5.210881247124452,
+       "compared": 5.21088124712445,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 1.0549734116709084,
+       "compared": 1.05497341167091,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 5.274867058354542,
+       "compared": 5.27486705835454,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 0.3832640342868208,
+       "compared": 0.383264034286821,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 5.0,
+       "compared": 5,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 6.0,
+       "compared": 6,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.09736882024621446,
+       "compared": -0.0973688202462145,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Common effect-IV-IRSD-hart1999]",
+     "kind": "by_hand",
+     "dataset": "hart1999",
+     "dataset_label": "warfarin trials, strokes per person-year (Hart et al. 1999), as escalc() estimates",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.09736882024621446,
+       "compared": -0.0973688202462144,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.014763990047886422,
+       "compared": 0.0147639900478864,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.12630570900817964,
+       "compared": -0.12630570900818,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.06843193148424928,
+       "compared": -0.0684319314842492,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -6.595020718003908,
+       "compared": -6.59502071800391,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 5.210881247124452,
+       "compared": 5.21088124712436,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 5.274867058354542,
+       "compared": 5.27486705835454,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 6.0,
+       "compared": 6,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Precomputed estimate",
+    "outcome": "Count / person-time",
+    "model": "Random effects",
+    "method": "IV",
+    "metric": "IRR"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Random effects-IV-IRR-hart1999]",
+     "kind": "r_code",
+     "dataset": "hart1999",
+     "dataset_label": "warfarin trials, strokes per person-year (Hart et al. 1999), as escalc() estimates",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -1.016815714812684,
+       "compared": -1.01681571481268,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.16345925007892087,
+       "compared": 0.163459250078921,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -1.3371899579072948,
+       "compared": -1.33718995790729,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.6964414717180731,
+       "compared": -0.696441471718073,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -6.220606752580525,
+       "compared": -6.22060675258053,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 4.952359783120748e-10,
+       "compared": 4.95235978312075e-10,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 1.0,
+       "compared": 1,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 2.962455504412766,
+       "compared": 2.96245550441277,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 0.7057742305146756,
+       "compared": 0.705774230514676,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 5.0,
+       "compared": 5,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 6.0,
+       "compared": 6,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_estimate",
+       "ours": 0.36174500739893317,
+       "compared": 0.361745007398933,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_lower",
+       "ours": 0.2625825007106238,
+       "compared": 0.262582500710624,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_upper",
+       "ours": 0.4983555645327122,
+       "compared": 0.498355564532712,
+       "passed": true
+      },
+      {
+       "quantity": "pi_lower",
+       "ours": 0.2625825007106238,
+       "compared": 0.262582500710624,
+       "passed": true
+      },
+      {
+       "quantity": "pi_upper",
+       "ours": 0.4983555645327122,
+       "compared": 0.498355564532712,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -1.016815714812684,
+       "compared": -1.01681571481268,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Random effects-IV-IRR-hart1999]",
+     "kind": "by_hand",
+     "dataset": "hart1999",
+     "dataset_label": "warfarin trials, strokes per person-year (Hart et al. 1999), as escalc() estimates",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -1.016815714812684,
+       "compared": -1.01681571481268,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.16345925007892087,
+       "compared": 0.163459250078921,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -1.3371899579072948,
+       "compared": -1.33718995790729,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.6964414717180731,
+       "compared": -0.696441471718072,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -6.220606752580525,
+       "compared": -6.22060675258052,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 2.962455504412766,
+       "compared": 2.96245550441276,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 6.0,
+       "compared": 6,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_rate_ratio_reproduces_the_hart_reference_page",
+     "kind": "published",
+     "dataset": "hart1999_irr",
+     "dataset_label": "warfarin trials, log rate ratios (Hart et al. 1999)",
+     "outcome": "passed",
+     "tolerance": "within half a unit in the last printed place",
+     "level": 95.0,
+     "values": [
+      {
+       "quantity": "summary.estimate",
+       "ours": -1.016815714833545,
+       "compared": -1.0168,
+       "passed": true
+      },
+      {
+       "quantity": "summary.se",
+       "ours": 0.16345925007569537,
+       "compared": 0.1635,
+       "passed": true
+      },
+      {
+       "quantity": "summary.zval",
+       "ours": -6.220606752830898,
+       "compared": -6.2206,
+       "passed": true
+      },
+      {
+       "quantity": "summary.ci_lower",
+       "ours": -1.337189957921834,
+       "compared": -1.3372,
+       "passed": true
+      },
+      {
+       "quantity": "summary.ci_upper",
+       "ours": -0.6964414717452561,
+       "compared": -0.6964,
+       "passed": true
+      },
+      {
+       "quantity": "summary.tau2",
+       "ours": 0.0,
+       "compared": 0.0,
+       "passed": true
+      },
+      {
+       "quantity": "summary.i2",
+       "ours": 0.0,
+       "compared": 0.0,
+       "passed": true
+      },
+      {
+       "quantity": "summary.h2",
+       "ours": 1.0,
+       "compared": 1.0,
+       "passed": true
+      },
+      {
+       "quantity": "summary.q",
+       "ours": 2.962455504477584,
+       "compared": 2.9625,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.estimate",
+       "ours": 0.36174500739138676,
+       "compared": 0.3617,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.ci_lower",
+       "ours": 0.26258250070680605,
+       "compared": 0.2626,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.ci_upper",
+       "ours": 0.4983555645191654,
+       "compared": 0.4984,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.pi_lower",
+       "ours": 0.26258250070680605,
+       "compared": 0.2626,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.pi_upper",
+       "ours": 0.4983555645191654,
+       "compared": 0.4984,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Precomputed estimate",
+    "outcome": "Count / person-time",
+    "model": "Random effects",
+    "method": "IV",
+    "metric": "IRD"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Random effects-IV-IRD-hart1999]",
+     "kind": "r_code",
+     "dataset": "hart1999",
+     "dataset_label": "warfarin trials, strokes per person-year (Hart et al. 1999), as escalc() estimates",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.03385691856229973,
+       "compared": -0.0338569185622997,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.00814925149265616,
+       "compared": 0.00814925149265616,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.04982915798886507,
+       "compared": -0.0498291579888651,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.01788467913573438,
+       "compared": -0.0178846791357344,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -4.154604701156969,
+       "compared": -4.15460470115697,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 3.25850384810063e-05,
+       "compared": 3.25850384810063e-05,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.00019235656012094022,
+       "compared": 0.00019235656012094,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 50.749286173416856,
+       "compared": 50.7492861734169,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 2.0304274238970494,
+       "compared": 2.03042742389705,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 10.160593674335743,
+       "compared": 10.1605936743357,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 0.07081069469445661,
+       "compared": 0.0708106946944566,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 5.0,
+       "compared": 5,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 6.0,
+       "compared": 6,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.03107857833702871,
+       "compared": -0.0310785783370287,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Random effects-IV-IRD-hart1999]",
+     "kind": "by_hand",
+     "dataset": "hart1999",
+     "dataset_label": "warfarin trials, strokes per person-year (Hart et al. 1999), as escalc() estimates",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.03385691856229973,
+       "compared": -0.0338569185622998,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.00814925149265616,
+       "compared": 0.00814925149265617,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.04982915798886507,
+       "compared": -0.0498291579888651,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.01788467913573438,
+       "compared": -0.0178846791357344,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -4.154604701156969,
+       "compared": -4.15460470115697,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.00019235656012094022,
+       "compared": 0.000192356560120942,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 50.749286173416856,
+       "compared": 50.7492861734171,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 10.160593674335743,
+       "compared": 10.1605936743358,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 6.0,
+       "compared": 6,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_rate_difference_reproduces_the_hart_reference_page",
+     "kind": "published",
+     "dataset": "hart1999_ird",
+     "dataset_label": "warfarin trials, rate differences (Hart et al. 1999)",
+     "outcome": "passed",
+     "tolerance": "within half a unit in the last printed place",
+     "level": 95.0,
+     "values": [
+      {
+       "quantity": "summary.estimate",
+       "ours": -0.03385691860606736,
+       "compared": -0.0339,
+       "passed": true
+      },
+      {
+       "quantity": "summary.se",
+       "ours": 0.008149251529951697,
+       "compared": 0.0081,
+       "passed": true
+      },
+      {
+       "quantity": "summary.zval",
+       "ours": -4.1546046875139275,
+       "compared": -4.1546,
+       "passed": true
+      },
+      {
+       "quantity": "summary.ci_lower",
+       "ours": -0.04982915810573062,
+       "compared": -0.0498,
+       "passed": true
+      },
+      {
+       "quantity": "summary.ci_upper",
+       "ours": -0.017884679106404105,
+       "compared": -0.0179,
+       "passed": true
+      },
+      {
+       "quantity": "summary.tau2",
+       "ours": 0.00019235656354372362,
+       "compared": 0.0002,
+       "passed": true
+      },
+      {
+       "quantity": "summary.i2",
+       "ours": 50.7492866343433,
+       "compared": 50.75,
+       "passed": true
+      },
+      {
+       "quantity": "summary.h2",
+       "ours": 2.030427442899367,
+       "compared": 2.03,
+       "passed": true
+      },
+      {
+       "quantity": "summary.q",
+       "ours": 10.160593722132667,
+       "compared": 10.1606,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Precomputed estimate",
+    "outcome": "Count / person-time",
+    "model": "Random effects",
+    "method": "IV",
+    "metric": "IRSD"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Random effects-IV-IRSD-hart1999]",
+     "kind": "r_code",
+     "dataset": "hart1999",
+     "dataset_label": "warfarin trials, strokes per person-year (Hart et al. 1999), as escalc() estimates",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.09725712286759093,
+       "compared": -0.0972571228675909,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.014997654912704661,
+       "compared": 0.0149976549127047,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.12665198634905228,
+       "compared": -0.126651986349052,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.0678622593861296,
+       "compared": -0.0678622593861296,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -6.484822022755268,
+       "compared": -6.48482202275527,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 8.883658947843859e-11,
+       "compared": 8.88365894784386e-11,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 3.9154304820598916e-05,
+       "compared": 3.91543048205989e-05,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 2.868803710038224,
+       "compared": 2.86880371003822,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 1.0295353482672458,
+       "compared": 1.02953534826725,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 5.274867058354542,
+       "compared": 5.27486705835454,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 0.3832640342868208,
+       "compared": 0.383264034286821,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 5.0,
+       "compared": 5,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 6.0,
+       "compared": 6,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.09736882024621446,
+       "compared": -0.0973688202462145,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Random effects-IV-IRSD-hart1999]",
+     "kind": "by_hand",
+     "dataset": "hart1999",
+     "dataset_label": "warfarin trials, strokes per person-year (Hart et al. 1999), as escalc() estimates",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.09725712286759093,
+       "compared": -0.097257122867591,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.014997654912704661,
+       "compared": 0.0149976549127046,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.12665198634905228,
+       "compared": -0.126651986349052,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.0678622593861296,
+       "compared": -0.0678622593861297,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -6.484822022755268,
+       "compared": -6.48482202275528,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 3.9154304820598916e-05,
+       "compared": 3.91543048205961e-05,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 2.868803710038224,
+       "compared": 2.86880371003803,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 5.274867058354542,
+       "compared": 5.27486705835454,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 6.0,
+       "compared": 6,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Precomputed estimate",
+    "outcome": "Ordinal",
+    "model": "Common effect",
+    "method": "IV",
+    "metric": "POR"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Common effect-IV-POR-bcg]",
+     "kind": "r_code",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.4361390761364099,
+       "compared": -0.43613907613641,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.04226545699299602,
+       "compared": 0.042265456992996,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.5189778496328087,
+       "compared": -0.518977849632809,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.3533003026400111,
+       "compared": -0.353300302640011,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -10.319043189540912,
+       "compared": -10.3190431895409,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 5.779623023478448e-25,
+       "compared": 5.77962302347845e-25,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.64547774458555,
+       "compared": 92.6454777445855,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 13.597076265066617,
+       "compared": 13.5970762650666,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 163.1649151807994,
+       "compared": 163.164915180799,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 1.1887725911109387e-28,
+       "compared": 1.18877259111094e-28,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 12.0,
+       "compared": 12,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_estimate",
+       "ours": 0.646527803093588,
+       "compared": 0.646527803093588,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_lower",
+       "ours": 0.5951285480474199,
+       "compared": 0.59512854804742,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_upper",
+       "ours": 0.7023662392678821,
+       "compared": 0.702366239267882,
+       "passed": true
+      },
+      {
+       "quantity": "pi_lower",
+       "ours": null,
+       "compared": null,
+       "passed": true
+      },
+      {
+       "quantity": "pi_upper",
+       "ours": null,
+       "compared": null,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.4361390761364099,
+       "compared": -0.43613907613641,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Common effect-IV-POR-bcg]",
+     "kind": "by_hand",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.4361390761364099,
+       "compared": -0.43613907613641,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.04226545699299602,
+       "compared": 0.042265456992996,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.5189778496328087,
+       "compared": -0.518977849632808,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.3533003026400111,
+       "compared": -0.353300302640011,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -10.319043189540912,
+       "compared": -10.3190431895409,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.64547774458555,
+       "compared": 92.6454777445856,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 163.1649151807994,
+       "compared": 163.1649151808,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Precomputed estimate",
+    "outcome": "Ordinal",
+    "model": "Random effects",
+    "method": "IV",
+    "metric": "POR"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Random effects-IV-POR-bcg]",
+     "kind": "r_code",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.745177771837063,
+       "compared": -0.745177771837063,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.18602791541497862,
+       "compared": 0.186027915414979,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -1.1097857861694846,
+       "compared": -1.10978578616948,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.3805697575046414,
+       "compared": -0.380569757504641,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -4.005730915033748,
+       "compared": -4.00573091503375,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 6.182600078619964e-05,
+       "compared": 6.18260007861996e-05,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.3377720450772506,
+       "compared": 0.337772045077251,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.07269155181162,
+       "compared": 92.0726915518116,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 12.614622056601444,
+       "compared": 12.6146220566014,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 163.1649151807994,
+       "compared": 163.164915180799,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 1.1887725911109387e-28,
+       "compared": 1.18877259111094e-28,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 12.0,
+       "compared": 12,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_estimate",
+       "ours": 0.4746499130523235,
+       "compared": 0.474649913052324,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_lower",
+       "ours": 0.32962956472449073,
+       "compared": 0.329629564724491,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_upper",
+       "ours": 0.6834718850200258,
+       "compared": 0.683471885020026,
+       "passed": true
+      },
+      {
+       "quantity": "pi_lower",
+       "ours": 0.14353117428950904,
+       "compared": 0.143531174289509,
+       "passed": true
+      },
+      {
+       "quantity": "pi_upper",
+       "ours": 1.5696418640465712,
+       "compared": 1.56964186404657,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.4361390761364099,
+       "compared": -0.43613907613641,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Random effects-IV-POR-bcg]",
+     "kind": "by_hand",
+     "dataset": "bcg",
+     "dataset_label": "BCG vaccine trials",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.745177771837063,
+       "compared": -0.745177771837063,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.18602791541497862,
+       "compared": 0.186027915414979,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -1.1097857861694846,
+       "compared": -1.10978578616949,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": -0.3805697575046414,
+       "compared": -0.380569757504641,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -4.005730915033748,
+       "compared": -4.00573091503375,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.3377720450772506,
+       "compared": 0.337772045077251,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 92.07269155181162,
+       "compared": 92.0726915518116,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 163.1649151807994,
+       "compared": 163.1649151808,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 13.0,
+       "compared": 13,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Precomputed estimate",
+    "outcome": "Time-to-event",
+    "model": "Common effect",
+    "method": "IV",
+    "metric": "HR"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Common effect-IV-HR-steurer2006]",
+     "kind": "r_code",
+     "dataset": "steurer2006",
+     "dataset_label": "purine analogue trials, log hazard ratios (Steurer et al. 2006)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.12042567200045391,
+       "compared": -0.120425672000454,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.06617520785946165,
+       "compared": 0.0661752078594617,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.25012669607445065,
+       "compared": -0.250126696074451,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": 0.009275352073542839,
+       "compared": 0.00927535207354284,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -1.8198004342684597,
+       "compared": -1.81980043426846,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 0.06878940158766456,
+       "compared": 0.0687894015876646,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 17.23409753890801,
+       "compared": 17.234097538908,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 1.2082270237675437,
+       "compared": 1.20822702376754,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 3.624681071302631,
+       "compared": 3.62468107130263,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 0.3049477766456372,
+       "compared": 0.304947776645637,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 3.0,
+       "compared": 3,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 4.0,
+       "compared": 4,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_estimate",
+       "ours": 0.8865429798627233,
+       "compared": 0.886542979862723,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_lower",
+       "ours": 0.778702118319761,
+       "compared": 0.778702118319761,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_upper",
+       "ours": 1.0093185014569799,
+       "compared": 1.00931850145698,
+       "passed": true
+      },
+      {
+       "quantity": "pi_lower",
+       "ours": null,
+       "compared": null,
+       "passed": true
+      },
+      {
+       "quantity": "pi_upper",
+       "ours": null,
+       "compared": null,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.12042567200045391,
+       "compared": -0.120425672000454,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Common effect-IV-HR-steurer2006]",
+     "kind": "by_hand",
+     "dataset": "steurer2006",
+     "dataset_label": "purine analogue trials, log hazard ratios (Steurer et al. 2006)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.12042567200045391,
+       "compared": -0.120425672000454,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.06617520785946165,
+       "compared": 0.0661752078594617,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.25012669607445065,
+       "compared": -0.250126696074451,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": 0.009275352073542839,
+       "compared": 0.00927535207354284,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -1.8198004342684597,
+       "compared": -1.81980043426846,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 0.0,
+       "compared": 0,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 17.23409753890801,
+       "compared": 17.234097538908,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 3.624681071302631,
+       "compared": 3.62468107130263,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 4.0,
+       "compared": 4,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_hazard_ratio_reproduces_the_steurer_reference_page",
+     "kind": "published",
+     "dataset": "steurer2006",
+     "dataset_label": "purine analogue trials, log hazard ratios (Steurer et al. 2006)",
+     "outcome": "passed",
+     "tolerance": "within half a unit in the last printed place",
+     "level": 95.0,
+     "values": [
+      {
+       "quantity": "ratio_scale.estimate",
+       "ours": 0.8865429798627233,
+       "compared": 0.89,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.ci_lower",
+       "ours": 0.778702118319761,
+       "compared": 0.78,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_scale.ci_upper",
+       "ours": 1.0093185014569799,
+       "compared": 1.01,
+       "passed": true
+      },
+      {
+       "quantity": "summary.zval",
+       "ours": -1.8198004342684597,
+       "compared": -1.82,
+       "passed": true
+      },
+      {
+       "quantity": "summary.pval",
+       "ours": 0.06878940158766456,
+       "compared": 0.0688,
+       "passed": true
+      },
+      {
+       "quantity": "summary.q",
+       "ours": 3.624681071302631,
+       "compared": 3.62,
+       "passed": true
+      },
+      {
+       "quantity": "summary.i2",
+       "ours": 17.23409753890801,
+       "compared": 17.0,
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pathway": {
+    "framework": "1. Interventional (effect of an intervention)",
+    "group": "Two groups (pairwise)",
+    "datatype": "Precomputed estimate",
+    "outcome": "Time-to-event",
+    "model": "Random effects",
+    "method": "IV",
+    "metric": "HR"
+   },
+   "status": "passed",
+   "checks": [
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_directly[precomputed-Random effects-IV-HR-steurer2006]",
+     "kind": "r_code",
+     "dataset": "steurer2006",
+     "dataset_label": "purine analogue trials, log hazard ratios (Steurer et al. 2006)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.1204301844992376,
+       "compared": -0.120430184499238,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.0661805216252046,
+       "compared": 0.0661805216252046,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.25014162336271284,
+       "compared": -0.250141623362713,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": 0.009281254364237615,
+       "compared": 0.00928125436423761,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -1.81972250356776,
+       "compared": -1.81972250356776,
+       "passed": true
+      },
+      {
+       "quantity": "pval",
+       "ours": 0.06880127453792383,
+       "compared": 0.0688012745379238,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 1.2837408951887913e-06,
+       "compared": 1.28374089518879e-06,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 0.0044177765786794585,
+       "compared": 0.00441777657867946,
+       "passed": true
+      },
+      {
+       "quantity": "h2",
+       "ours": 1.000044179717548,
+       "compared": 1.00004417971755,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 3.624681071302631,
+       "compared": 3.62468107130263,
+       "passed": true
+      },
+      {
+       "quantity": "q_pval",
+       "ours": 0.3049477766456372,
+       "compared": 0.304947776645637,
+       "passed": true
+      },
+      {
+       "quantity": "q_df",
+       "ours": 3.0,
+       "compared": 3,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 4.0,
+       "compared": 4,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_estimate",
+       "ours": 0.8865389793476312,
+       "compared": 0.886538979347631,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_lower",
+       "ours": 0.7786904944955267,
+       "compared": 0.778690494495527,
+       "passed": true
+      },
+      {
+       "quantity": "ratio_ci_upper",
+       "ours": 1.0093244587657602,
+       "compared": 1.00932445876576,
+       "passed": true
+      },
+      {
+       "quantity": "pi_lower",
+       "ours": 0.7786756933880522,
+       "compared": 0.778675693388052,
+       "passed": true
+      },
+      {
+       "quantity": "pi_upper",
+       "ours": 1.009343644056784,
+       "compared": 1.00934364405678,
+       "passed": true
+      },
+      {
+       "quantity": "funnel_centre",
+       "ours": -0.12042567200045391,
+       "compared": -0.120425672000454,
+       "passed": true
+      }
+     ]
+    },
+    {
+     "test": "backend/tests/test_validation.py::test_every_precomputed_pathway_equals_metafor_called_by_hand[precomputed-Random effects-IV-HR-steurer2006]",
+     "kind": "by_hand",
+     "dataset": "steurer2006",
+     "dataset_label": "purine analogue trials, log hazard ratios (Steurer et al. 2006)",
+     "outcome": "passed",
+     "tolerance": "relative difference under 1e-10 (absolute 1e-12 near zero)",
+     "level": null,
+     "values": [
+      {
+       "quantity": "estimate",
+       "ours": -0.1204301844992376,
+       "compared": -0.120430184499238,
+       "passed": true
+      },
+      {
+       "quantity": "se",
+       "ours": 0.0661805216252046,
+       "compared": 0.0661805216252046,
+       "passed": true
+      },
+      {
+       "quantity": "ci_lower",
+       "ours": -0.25014162336271284,
+       "compared": -0.250141623362713,
+       "passed": true
+      },
+      {
+       "quantity": "ci_upper",
+       "ours": 0.009281254364237615,
+       "compared": 0.00928125436423761,
+       "passed": true
+      },
+      {
+       "quantity": "zval",
+       "ours": -1.81972250356776,
+       "compared": -1.81972250356776,
+       "passed": true
+      },
+      {
+       "quantity": "tau2",
+       "ours": 1.2837408951887913e-06,
+       "compared": 1.28374089518879e-06,
+       "passed": true
+      },
+      {
+       "quantity": "i2",
+       "ours": 0.0044177765786794585,
+       "compared": 0.00441777657867946,
+       "passed": true
+      },
+      {
+       "quantity": "q",
+       "ours": 3.624681071302631,
+       "compared": 3.62468107130263,
+       "passed": true
+      },
+      {
+       "quantity": "k",
+       "ours": 4.0,
+       "compared": 4,
        "passed": true
       }
      ]

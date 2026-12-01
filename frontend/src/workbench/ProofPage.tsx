@@ -246,6 +246,7 @@ function AnalysisRow({ row, showData }: { row: Row; showData: boolean }) {
         {pathwayShort(row.pathway)}
         <span className="th-label">{methodLine(row.pathway)}</span>
         {showData && <span className="th-label">On the {row.data}</span>}
+        {row.asRatio && <span className="th-label">Estimates as ratios: the source prints only the ratio</span>}
       </th>
       <td className="num">{value(row.ours)}</td>
       <td className={row.published === null ? "num muted" : "num"}>
@@ -314,6 +315,7 @@ function Elsewhere({ rows: found }: { rows: ElsewhereRow[] }) {
                 <th scope="row" className="pf-name">
                   {pathwayShort(r.pathway)}
                   <span className="th-label">{methodLine(r.pathway)}</span>
+                  {r.asRatio && <span className="th-label">Estimates as ratios: the source prints only the ratio</span>}
                 </th>
                 <td>{r.check.dataset_label}</td>
                 <td className="num">{levelText(r.check.level)}</td>
