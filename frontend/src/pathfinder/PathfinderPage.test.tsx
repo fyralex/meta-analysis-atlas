@@ -111,8 +111,10 @@ describe("Pathfinder", PAGE, () => {
   it("links each runnable analysis to the Workbench, and only runnable ones", () => {
     renderAt(`${BINARY}&rare=no&vary=unsure`);
     const links = screen.getAllByRole("link", { name: /^Run it with .* in the Workbench$/ });
-    // a binary outcome's answers lead to the runnable binary analyses only (#198 added continuous ones)
-    expect(links).toHaveLength(map.pathways.filter((p) => p.status === "runnable" && p.outcome === "Binary").length);
+    // answers for arm-level binary data lead to the runnable arm-level binary analyses only (#198 added continuous
+    // ones, #199 precomputed ones)
+    const arm = (p: (typeof map.pathways)[number]) => p.datatype === "Arm-level summary data" && p.outcome === "Binary";
+    expect(links).toHaveLength(map.pathways.filter((p) => p.status === "runnable" && arm(p)).length);
     const methods = screen.getByRole("region", { name: "By method" });
     const mh = within(methods).getByText("Mantel-Haenszel").closest("details") as HTMLElement;
     const rr = within(mh).getAllByRole("link", { name: /in the Workbench$/ });

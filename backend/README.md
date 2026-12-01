@@ -24,15 +24,14 @@ A filter value the map doesn't have is `422 unknown_value`; a malformed request 
 
 `POST /api/v1/meta-analysis/run` takes a pathway (the seven tiers, written as in the
 map), an `analysis_type` (`standard`, `cumulative` or `leave-one-out`), `options` and
-the study table in `data`. For now it covers the 24 interventional, two-group,
-arm-level pathways the map marks runnable: for a binary outcome (decision 0019), inverse
+the study table in `data`. For now it covers the 54 interventional, two-group pathways
+the map marks runnable. From arm-level data: for a binary outcome (decision 0019), inverse
 variance with OR, RR, RD and AS, Mantel-Haenszel with OR, RR and RD, and Peto; for a
 continuous outcome (decision 0022), inverse variance with MD, Hedges' g (`SMD_G`), Cohen's d
-(`SMD_D`), SMDH, SMD1 and ROM, each with common or random effects. The plan builder also has
-plans for the 30 two-group pathways with each study's estimate already computed (`Precomputed
-estimate`, decision 0023: OR, RR, RD, AS, MD, the four SMDs, ROM, IRR, IRD, IRSD, HR and POR,
-common or random effects, all pooled by `rma.uni(yi, sei = sei)`); `/run` refuses them with
-`409 pathway_not_runnable` until the map marks them runnable (#199).
+(`SMD_D`), SMDH, SMD1 and ROM, each with common or random effects. With each study's estimate
+already computed (`Precomputed estimate`, decision 0023, #199): OR, RR, RD, AS, MD, the four
+SMDs, ROM, IRR, IRD, IRSD, HR and POR, common or random effects, all pooled by
+`rma.uni(yi, sei = sei)`.
 
 ```json
 {
@@ -127,8 +126,7 @@ doesn't fit, or that names an estimator for a pathway without random effects.
 Published values may be for a pathway the plan builder supports that the map doesn't make
 runnable yet, so the validation tests can check them first (as they did for #198). An example
 that runs with no runnable pathway is loaded and checked, but not listed or served (404) until
-the map makes one of its pathways runnable. Five examples are listed today; the five with
-estimates already computed (#199) wait for the map PR that makes their pathways runnable.
+the map makes one of its pathways runnable. All ten examples are listed today.
 
 The examples are the BCG vaccine trials (`metadat::dat.bcg`), the beta-blocker trials of
 Yusuf et al. 1985, table 6 (`dat.yusuf1985`), Rothman et al.'s Table 15-1 (from the metafor
@@ -156,9 +154,9 @@ release, from which Pages builds the Proof page (#167). For each runnable pathwa
 test `RUNNABLE` in `spec/build_map.py` names for it:
 
 ```json
-{"version": 1, "passed": 24, "total": 24,
+{"version": 1, "passed": 54, "total": 54,
  "run": {"date": "...", "r": "4.5.3", "metafor": "5.0.1", "python": "...", "commit": "...", "uncommitted_changes": false},
- "pathways": [{"pathway": {"framework": "...", "model": "Common effect", "method": "IV", "metric": "OR", ...},
+ "pathways": [{"pathway": {"framework": "...", "datatype": "Arm-level summary data", "model": "Common effect", "method": "IV", "metric": "OR", ...},
    "status": "passed",
    "checks": [{"test": "backend/tests/test_validation.py::...", "kind": "r_code", "dataset": "bcg",
      "dataset_label": "BCG vaccine trials", "outcome": "passed",

@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { api, ApiError } from "../api/client";
 import type { Example, PathwayRef } from "../types/api";
-import { openHref, pathwayTitle, publishedFor, RUNNABLE, TIERS } from "./pathway";
+import { openHref, pathwayTitle, PRECOMPUTED, publishedFor, RUNNABLE, TIERS } from "./pathway";
 import { NeedsServer } from "./WorkbenchPage";
 
 type State =
@@ -88,15 +88,35 @@ function firstChoice(example: Example): number {
   return Math.max(example.runs_with.findIndex((p) => publishedFor(example, p) !== undefined), 0);
 }
 
+/**
+ * The runnable analyses an example is counted against, and how to name them. An example's table fits one datatype
+ * and one outcome (#198), and a table of precomputed estimates holds one metric too (#199), so the BCG trials read
+ * "All 12" of the arm-level binary analyses rather than "12 of 20", and a table of hazard ratios "Both".
+ */
+function countedAgainst(example: Example): { alike: readonly PathwayRef[]; forAlike: string } {
+  const first = example.runs_with[0];
+  if (!first) return { alike: [], forAlike: "runnable analyses" };
+  const precomputed = first.datatype === PRECOMPUTED;
+  const alike = RUNNABLE.filter(
+    (r) =>
+      r.framework === first.framework &&
+      r.group === first.group &&
+      r.datatype === first.datatype &&
+      r.outcome === first.outcome &&
+      (!precomputed || r.metric === first.metric),
+  );
+  const forAlike = precomputed
+    ? "runnable analyses for precomputed estimates of this metric"
+    : `runnable analyses for a ${first.outcome.toLowerCase()} outcome from ${first.datatype.toLowerCase()}`;
+  return { alike, forAlike };
+}
+
 function ExampleCard({ example }: { example: Example }) {
   const [chosen, setChosen] = useState(() => firstChoice(example));
   const pathway = example.runs_with[chosen];
   const heading = `cb-${example.id}`;
-  // an example's table fits one outcome, so it is counted against the runnable analyses for that outcome (#198)
-  const outcome = example.runs_with[0]?.outcome ?? "";
-  const ofOutcome = RUNNABLE.filter((r) => r.outcome === outcome);
-  const all = ofOutcome.length > 0 && ofOutcome.every((r) => example.runs_with.some((p) => same(p, r)));
-  const forOutcome = `runnable analyses for a ${outcome.toLowerCase()} outcome`;
+  const { alike, forAlike } = countedAgainst(example);
+  const all = alike.length > 0 && alike.every((r) => example.runs_with.some((p) => same(p, r)));
   const columns = example.studies.length > 0 ? Object.keys(example.studies[0] ?? {}) : [];
   return (
     <article aria-labelledby={heading} className="panel cb-example">
@@ -130,8 +150,8 @@ function ExampleCard({ example }: { example: Example }) {
         <dt>Runs with</dt>
         <dd>
           {all
-            ? `All ${String(ofOutcome.length)} ${forOutcome}`
-            : `${String(example.runs_with.length)} of the ${String(ofOutcome.length)} ${forOutcome}`}
+            ? `${alike.length === 2 ? "Both" : `All ${String(alike.length)}`} ${forAlike}`
+            : `${String(example.runs_with.length)} of the ${String(alike.length)} ${forAlike}`}
         </dd>
       </dl>
 

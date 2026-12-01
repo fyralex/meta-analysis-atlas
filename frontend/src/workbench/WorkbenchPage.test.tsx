@@ -127,8 +127,12 @@ describe("the Workbench", PAGE, () => {
     const list = screen.getAllByRole("list").find((l) => l.classList.contains("runnable-list"));
     expect(list).toBeDefined();
     const links = within(list as HTMLElement).getAllByRole("link");
-    expect(links).toHaveLength(24);
-    expect(links.map((a) => a.textContent)).toContain("Risk ratio, pooled with random effects (inverse variance)");
+    expect(links).toHaveLength(54);
+    const names = links.map((a) => a.textContent);
+    expect(names).toContain("Risk ratio, pooled with random effects (inverse variance)");
+    // the precomputed pathways repeat the arm-level ones' last three tiers, so their names say which they are (#199)
+    expect(names).toContain("Risk ratio from precomputed estimates, pooled with random effects (inverse variance)");
+    expect(new Set(names).size).toBe(names.length);
   });
 
   it("says why a pathway that isn't runnable can't be run, and links to it in the Atlas", () => {

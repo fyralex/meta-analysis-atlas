@@ -10,6 +10,8 @@ import type { Pathway } from "../types/map";
 export { TIERS };
 
 export const RANDOM = "Random effects";
+/** The datatype of a table of precomputed estimates, each study's estimate and its standard error (#199). */
+export const PRECOMPUTED = "Precomputed estimate";
 
 /** The seven tiers from the address, or undefined when any is missing. */
 export function readPathway(params: URLSearchParams): PathwayRef | undefined {
@@ -57,12 +59,17 @@ export function atlasHref(p: PathwayRef): string {
   return `/atlas?${pathwayQuery(refOf(p))}`;
 }
 
-/** A metric's name without the "(log)" the map adds for the scale the model works on. */
+/**
+ * A metric's name without the "(log)" the map adds for the scale the model works on. For a table of precomputed
+ * estimates it says so, since those pathways repeat the arm-level ones' metric, model and method (#199).
+ */
 function metricName(p: PathwayRef): string {
-  return nodeLabel(map, "metric", p.metric).replace(/ \(log\)$/, "");
+  const name = nodeLabel(map, "metric", p.metric).replace(/ \(log\)$/, "");
+  return p.datatype === PRECOMPUTED ? `${name} from precomputed estimates` : name;
 }
 
-/** The pathway in a line: "Risk ratio, pooled with random effects (inverse variance)". */
+/** The pathway in a line: "Risk ratio, pooled with random effects (inverse variance)", or "Risk ratio from
+ * precomputed estimates, pooled with random effects (inverse variance)". */
 export function pathwayTitle(p: PathwayRef): string {
   const model = p.model === RANDOM ? "pooled with random effects" : `pooled with a ${p.model.toLowerCase()} model`;
   // "inverse variance" is a phrase, Mantel-Haenszel and Peto are names

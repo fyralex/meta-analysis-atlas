@@ -1,8 +1,6 @@
 """The column spec, GET /api/v1/meta-analysis/spec and GET /api/v1/meta-analysis/template (#158).
 
-The real map is used: its 24 runnable pathways are among the ones the plan builder supports (#149, #198). The
-builder runs ahead of the map for the precomputed pathways (#199), which a copy of the map marks runnable here until
-the map change that makes them runnable.
+The real map is used: its 54 runnable pathways are exactly the ones the plan builder supports (#149, #198, #199).
 """
 
 import csv
@@ -18,7 +16,7 @@ from app.config import DEFAULT_SPEC_DIR, Settings
 from app.errors import ApiError
 from app.main import create_app
 
-from .support import LOCK, PRECOMPUTED_PATHWAYS, SUPPORTED_PATHWAYS, pathway, pid, ref
+from .support import LOCK, SUPPORTED_PATHWAYS, pathway, pid, ref
 
 SPEC = data_spec.TWO_GROUP_BINARY
 
@@ -74,11 +72,9 @@ def test_the_rules_name_every_check() -> None:
 
 
 def test_the_runnable_pathways_are_supported() -> None:
-    # the precomputed pathways (#199) are supported before the map marks them runnable
     runnable = [ref(p) for p in LOCK if p["status"] == "runnable"]
-    left = [ref(p) for p in SUPPORTED_PATHWAYS if ref(p) not in runnable]
-    assert left in ([], [ref(p) for p in PRECOMPUTED_PATHWAYS])
-    assert all(p in [ref(s) for s in SUPPORTED_PATHWAYS] for p in runnable)
+    assert runnable == [ref(p) for p in SUPPORTED_PATHWAYS]
+    assert len(runnable) == 54
 
 
 def expected_spec(p: dict[str, Any]) -> data_spec.DataSpec:

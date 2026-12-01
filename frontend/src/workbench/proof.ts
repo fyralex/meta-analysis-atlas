@@ -119,22 +119,48 @@ export const pathwayPassed = (p: ProofPathway): boolean =>
 
 export const ofKind = (p: ProofPathway, kind: Kind): ProofCheck[] => p.checks.filter((c) => c.kind === kind);
 
-/** The pooled estimate on the scale metafor reports, from a check that compared it. */
+const ON_MODEL_SCALE = (q: string) => q === "estimate" || q === "summary.estimate";
+
+/** The pooled estimate on the scale metafor reports (log scale for ratios), from a check that compared it. */
 function estimateIn(checks: readonly ProofCheck[], side: "ours" | "compared"): number | null {
   for (const c of checks) {
-    const v = c.values.find((x) => x.quantity === "estimate" || x.quantity.endsWith(".estimate"));
+    const v = c.values.find((x) => ON_MODEL_SCALE(x.quantity));
     if (v && v[side] !== null) return v[side];
   }
   return null;
 }
 
+/** The pooled ratio, from a check whose source prints only the ratio, not its log (Steurer's hazard ratio, #199). */
+function ratioIn(checks: readonly ProofCheck[], side: "ours" | "compared"): number | null {
+  for (const c of checks) {
+    const v = c.values.find((x) => x.quantity === "ratio_scale.estimate");
+    if (v && v[side] !== null) return v[side];
+  }
+  return null;
+}
+
+/**
+ * Our estimate and the published one, on one scale: metafor's (log scale for ratios), or the ratio itself when the
+ * published values give only that, so a log ratio is never set beside a ratio.
+ */
+function pair(ours: readonly ProofCheck[], published: readonly ProofCheck[]) {
+  const compared = estimateIn(published, "compared");
+  const ratio = ratioIn(published, "compared");
+  if (compared === null && ratio !== null) return { ours: ratioIn(published, "ours"), published: ratio, asRatio: true };
+  return { ours: estimateIn(ours, "ours") ?? estimateIn(published, "ours"), published: compared, asRatio: false };
+}
+
 export interface Row {
   pathway: PathwayRef;
+  /** The label of the data set its first check runs on: the one its estimate is shown for. */
+  data: string;
   passed: boolean;
   /** Our estimate on the first data set (the main example), as the checks recorded it. */
   ours: number | null;
   /** The published estimate on the first data set, when a reference page prints one for it. */
   published: number | null;
+  /** Whether `ours` and `published` are ratios, because the published values give only the ratio. */
+  asRatio: boolean;
   /** Every published-value check, on any data set. */
   publishedCheck: Verdict;
   /** The data sets with a published-value check. */
@@ -156,9 +182,9 @@ export function rows(proof: Proof): Row[] {
     const publishedOnMain = published.filter((c) => c.dataset === main);
     return {
       pathway: p.pathway,
+      data: p.checks[0]?.dataset_label ?? "",
       passed: pathwayPassed(p),
-      ours: estimateIn(onMain, "ours") ?? estimateIn(publishedOnMain, "ours"),
-      published: estimateIn(publishedOnMain, "compared"),
+      ...pair(onMain, publishedOnMain),
       publishedCheck: verdict(published),
       publishedSets: new Set(published.map((c) => c.dataset)).size,
       publishedElsewhere: published.some((c) => c.dataset !== main),
@@ -174,6 +200,7 @@ export interface ElsewhereRow {
   check: ProofCheck;
   ours: number | null;
   published: number | null;
+  asRatio: boolean;
   verdict: Verdict;
 }
 
@@ -186,8 +213,7 @@ export function publishedElsewhere(proof: Proof): ElsewhereRow[] {
       .map((check) => ({
         pathway: p.pathway,
         check,
-        ours: estimateIn([check], "ours"),
-        published: estimateIn([check], "compared"),
+        ...pair([check], [check]),
         verdict: verdict([check]),
       }));
   });

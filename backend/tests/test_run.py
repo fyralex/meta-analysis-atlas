@@ -21,7 +21,6 @@ from app.r_service import RService
 from .support import (
     BINARY_DATA,
     LOCK,
-    PRECOMPUTED_PATHWAYS,
     SUPPORTED_PATHWAYS,
     is_supported,
     make_spec,
@@ -336,15 +335,11 @@ def test_an_r_service_that_does_not_answer_is_a_502(runnable_spec: Path) -> None
 
 
 def test_the_maps_runnable_pathways_are_the_ones_the_builder_has_plans_for() -> None:
-    """The real map, not the temporary copy: what it calls runnable, /run can run (part C of #148, and #198).
-
-    The builder may run ahead of the map: the precomputed pathways (#199) have plans before the map change that marks
-    them runnable, which comes once their validation tests are in.
-    """
+    """The real map, not the temporary copy: what it calls runnable, /run can run, and nothing else (part C of #148,
+    #198 and #199)."""
     runnable = [ref(p) for p in LOCK if p["status"] == "runnable"]
     supported = [ref(p) for p in SUPPORTED_PATHWAYS]
-    assert runnable == [p for p in supported if p in runnable]
-    assert [p for p in supported if p not in runnable] in ([], [ref(p) for p in PRECOMPUTED_PATHWAYS])
-    assert len(runnable) == 24
+    assert runnable == supported
+    assert len(runnable) == 54
     response = client(DEFAULT_SPEC_DIR).post("/api/v1/meta-analysis/run", json=body(runnable[0]))
     assert response.status_code == 200, response.text

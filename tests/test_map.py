@@ -386,7 +386,7 @@ def test_exactly_the_pathways_in_the_runnable_table_are_runnable() -> None:
     """A pathway is runnable only with a passing validation test (CLAUDE.md, rule 6): the table names the tests."""
     runnable = {bm.pathway_key(p) for p in bm.pathways() if p["status"] == "runnable"}
     assert runnable == _runnable_keys()
-    assert len(runnable) == 24
+    assert len(runnable) == 54
 
 
 def test_every_runnable_pathway_is_confirmed_and_names_a_validation_test() -> None:
@@ -394,7 +394,7 @@ def test_every_runnable_pathway_is_confirmed_and_names_a_validation_test() -> No
         if p["status"] == "runnable":
             assert p["verified"], p
             assert p["milestone"] == "v0.2", p
-            assert bm.RUNNABLE[(p["outcome"], p["model"], p["method"], p["metric"])], p
+            assert bm.RUNNABLE[(p["datatype"], p["outcome"], p["model"], p["method"], p["metric"])], p
 
 
 def test_every_validation_test_named_in_the_runnable_table_exists() -> None:
