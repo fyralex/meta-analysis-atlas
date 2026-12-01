@@ -31,12 +31,12 @@ for (const width of [360, 768, 1280]) {
       await page.emulateMedia({ colorScheme: theme });
       await page.setViewportSize({ width, height: 900 });
       await page.goto("#/workbench/proof");
-      await expect(page.getByRole("heading", { name: "All 12 runnable analyses pass" })).toBeVisible();
+      await expect(page.getByRole("heading", { name: "All 54 runnable analyses pass" })).toBeVisible();
       await expect(page.getByRole("table", { name: /Each runnable analysis/ })).toBeVisible();
       await expect(page.getByRole("table", { name: "Published values on other data" })).toBeVisible();
       await noSidewaysScroll(page);
       await page.getByText("What these checks don't cover").click();
-      await expect(page.getByText(/Published values exist for 5 of the 12 analyses/)).toBeVisible();
+      await expect(page.getByText(/Published values exist for 13 of the 54 analyses/)).toBeVisible();
       await noSidewaysScroll(page);
       expect(errors).toEqual([]);
     });
