@@ -21,10 +21,12 @@ from app.r_service import RService
 from .support import (
     BINARY_DATA,
     LOCK,
+    PRECOMPUTED_PATHWAYS,
     SUPPORTED_PATHWAYS,
     is_supported,
     make_spec,
     pathway,
+    pid,
     ref,
     sample_data,
 )
@@ -69,20 +71,25 @@ def body(path: dict[str, str], **extra: Any) -> dict[str, Any]:
 
 
 def test_the_builder_covers_exactly_the_pathways_the_map_lists() -> None:
-    # the map's two-group binary IV, MH and Peto pathways (#148) and its two-group continuous IV pathways (#198),
-    # counted from the lock on its own
-    def shared(p: dict[str, Any], outcome: str) -> bool:
-        tiers = (p["framework"], p["group"], p["datatype"], p["outcome"])
-        return tiers == (plans.FRAMEWORK, plans.GROUP, plans.DATATYPE, outcome)
+    # the map's two-group binary IV, MH and Peto pathways (#148), its two-group continuous IV pathways (#198) and its
+    # two-group precomputed IV pathways (#199), counted from the lock on its own
+    def shared(p: dict[str, Any], datatype: str, outcome: str | None = None) -> bool:
+        tiers = (p["framework"], p["group"], p["datatype"])
+        return tiers == (plans.FRAMEWORK, plans.GROUP, datatype) and outcome in (None, p["outcome"])
 
-    binary = [p for p in LOCK if shared(p, plans.BINARY) and p["method"] in ("IV", "MH", "PETO")]
-    continuous = [p for p in LOCK if shared(p, plans.CONTINUOUS) and p["method"] == "IV"]
+    binary = [p for p in LOCK if shared(p, plans.ARM, plans.BINARY) and p["method"] in ("IV", "MH", "PETO")]
+    continuous = [p for p in LOCK if shared(p, plans.ARM, plans.CONTINUOUS) and p["method"] == "IV"]
+    precomputed = [p for p in LOCK if shared(p, plans.PRECOMPUTED) and p["method"] == "IV"]
     assert len(binary) == len(continuous) == 12
-    assert [ref(p) for p in SUPPORTED_PATHWAYS] == [ref(p) for p in LOCK if p in binary or p in continuous]
+    assert len(precomputed) == 30
+    wanted = binary + continuous + precomputed
+    assert [ref(p) for p in SUPPORTED_PATHWAYS] == [ref(p) for p in LOCK if p in wanted]
     assert {p["metric"] for p in continuous} == set(plans.CONTINUOUS_MEASURES)
+    # every metric the map gives precomputed estimates, and no other, has a column spec and a sentence
+    assert {p["metric"] for p in precomputed} == {m for ms in plans.PRECOMPUTED_METRICS.values() for m in ms}
 
 
-@pytest.mark.parametrize("p", SUPPORTED_PATHWAYS, ids=lambda p: f"{p['model']}-{p['method']}-{p['metric']}")
+@pytest.mark.parametrize("p", SUPPORTED_PATHWAYS, ids=pid)
 def test_every_supported_pathway_gets_a_plan_the_service_would_run(runnable_spec: Path, p: dict[str, Any]) -> None:
     recorder = Recorder()
     request = {"pathway": ref(p), "data": sample_data(p)}
@@ -90,6 +97,20 @@ def test_every_supported_pathway_gets_a_plan_the_service_would_run(runnable_spec
     assert response.status_code == 200, response.text
     plan = recorder.sent[0]["plan"]
     model = plan["model"]
+    if p["datatype"] == plans.PRECOMPUTED:
+        # each study's estimate and standard error go straight to rma.uni, whatever the metric (decision 0023)
+        assert "effect" not in plan
+        assert model["fn"] == "rma.uni"
+        assert model["args"]["yi"] == {"column": "yi"} and model["args"]["sei"] == {"column": "sei"}
+        assert "vi" not in model["args"]
+        assert model["args"]["method"] == ("EE" if p["model"] == plans.COMMON else "REML")
+        assert model["args"]["test"] == "z" and model["args"]["level"] == 95.0
+        assert recorder.sent[0]["data"] == {
+            "study": ["A", "B", "C"],
+            "yi": [-0.592, -0.0791, 0.163],
+            "sei": [0.345, 0.0787, 0.312],
+        }
+        return
     if p["outcome"] == plans.CONTINUOUS:
         # the map's exact call for the metric, with metafor's default variances (decision 0022)
         effect = plan["effect"]
@@ -315,9 +336,15 @@ def test_an_r_service_that_does_not_answer_is_a_502(runnable_spec: Path) -> None
 
 
 def test_the_maps_runnable_pathways_are_the_ones_the_builder_has_plans_for() -> None:
-    """The real map, not the temporary copy: what it calls runnable, /run can run (part C of #148, and #198)."""
+    """The real map, not the temporary copy: what it calls runnable, /run can run (part C of #148, and #198).
+
+    The builder may run ahead of the map: the precomputed pathways (#199) have plans before the map change that marks
+    them runnable, which comes once their validation tests are in.
+    """
     runnable = [ref(p) for p in LOCK if p["status"] == "runnable"]
-    assert runnable == [ref(p) for p in SUPPORTED_PATHWAYS]
+    supported = [ref(p) for p in SUPPORTED_PATHWAYS]
+    assert runnable == [p for p in supported if p in runnable]
+    assert [p for p in supported if p not in runnable] in ([], [ref(p) for p in PRECOMPUTED_PATHWAYS])
     assert len(runnable) == 24
     response = client(DEFAULT_SPEC_DIR).post("/api/v1/meta-analysis/run", json=body(runnable[0]))
     assert response.status_code == 200, response.text

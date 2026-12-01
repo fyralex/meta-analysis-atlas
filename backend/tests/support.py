@@ -16,14 +16,15 @@ def is_supported(p: dict[str, Any]) -> bool:
     return (
         p["framework"] == plans.FRAMEWORK
         and p["group"] == plans.GROUP
-        and p["datatype"] == plans.DATATYPE
-        and p["metric"] in plans.SUPPORTED.get((p["outcome"], p["model"], p["method"]), ())
+        and p["metric"] in plans.SUPPORTED.get((p["datatype"], p["outcome"], p["model"], p["method"]), ())
     )
 
 
 SUPPORTED_PATHWAYS = [p for p in LOCK if is_supported(p)]
-BINARY_PATHWAYS = [p for p in SUPPORTED_PATHWAYS if p["outcome"] == plans.BINARY]
-CONTINUOUS_PATHWAYS = [p for p in SUPPORTED_PATHWAYS if p["outcome"] == plans.CONTINUOUS]
+ARM_PATHWAYS = [p for p in SUPPORTED_PATHWAYS if p["datatype"] == plans.ARM]
+BINARY_PATHWAYS = [p for p in ARM_PATHWAYS if p["outcome"] == plans.BINARY]
+CONTINUOUS_PATHWAYS = [p for p in ARM_PATHWAYS if p["outcome"] == plans.CONTINUOUS]
+PRECOMPUTED_PATHWAYS = [p for p in SUPPORTED_PATHWAYS if p["datatype"] == plans.PRECOMPUTED]
 
 # Small study tables for tests that don't reach R: counts for a binary outcome, means for a continuous one
 BINARY_DATA: list[dict[str, Any]] = [
@@ -36,18 +37,35 @@ CONTINUOUS_DATA: list[dict[str, Any]] = [
     {"study": "B", "m1i": 27.5, "sd1i": 7, "n1i": 31, "m2i": 29, "sd2i": 4.2, "n2i": 32},
     {"study": "C", "m1i": 64, "sd1i": 17, "n1i": 75, "m2i": 119, "sd2i": 29, "n2i": 71},
 ]
+PRECOMPUTED_DATA: list[dict[str, Any]] = [
+    {"study": "A", "yi": -0.592, "sei": 0.345},
+    {"study": "B", "yi": -0.0791, "sei": 0.0787},
+    {"study": "C", "yi": 0.163, "sei": 0.312},
+]
 
 
 def sample_data(p: dict[str, Any]) -> list[dict[str, Any]]:
+    if p["datatype"] == plans.PRECOMPUTED:
+        return PRECOMPUTED_DATA
     return BINARY_DATA if p["outcome"] == plans.BINARY else CONTINUOUS_DATA
+
+
+def pid(p: dict[str, Any]) -> str:
+    """A test id for a supported pathway; precomputed ones say so, since their last three tiers repeat arm-level ones."""
+    prefix = "precomputed-" if p["datatype"] == plans.PRECOMPUTED else ""
+    return f"{prefix}{p['model']}-{p['method']}-{p['metric']}"
 
 
 def ref(p: dict[str, Any]) -> dict[str, str]:
     return {t: p[t] for t in TIERS}
 
 
-def pathway(model: str, method: str, metric: str) -> dict[str, str]:
-    found = [p for p in SUPPORTED_PATHWAYS if (p["model"], p["method"], p["metric"]) == (model, method, metric)]
+def pathway(model: str, method: str, metric: str, datatype: str = plans.ARM) -> dict[str, str]:
+    found = [
+        p
+        for p in SUPPORTED_PATHWAYS
+        if (p["datatype"], p["model"], p["method"], p["metric"]) == (datatype, model, method, metric)
+    ]
     assert len(found) == 1
     return ref(found[0])
 

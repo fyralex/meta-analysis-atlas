@@ -14,7 +14,7 @@ from app.interpretation import Labels, sentence
 from app.main import create_app, get_r_service
 from app.r_service import RService
 
-from .support import SUPPORTED_PATHWAYS, pathway
+from .support import SUPPORTED_PATHWAYS, pathway, pid
 
 SOURCES: dict[str, Any] = json.loads((DEFAULT_SPEC_DIR / "map.json").read_text(encoding="utf-8"))["sources"]
 LABELS = Labels(outcome="tuberculosis", treatment="vaccinated", control="unvaccinated")
@@ -23,10 +23,8 @@ VALUES = {"OR": (0.48, 0.33, 0.68), "RR": (0.49, 0.34, 0.70), "PETO": (0.62, 0.5
 VALUES |= {"RD": (-0.0252, -0.0464, -0.0039), "AS": (-0.058, -0.0936, -0.0224)}
 VALUES |= {"MD": (-15.106, -34.8, 4.59), "ROM": (1.23, 1.22, 1.25)}
 VALUES |= {m: (-0.54, -1.14, 0.07) for m in ("SMD_G", "SMD_D", "SMDH", "SMD1")}
-
-
-def pid(p: dict[str, Any]) -> str:
-    return f"{p['model']}-{p['method']}-{p['metric']}"
+VALUES |= {"IRR": (0.46, 0.28, 0.76), "IRD": (-0.0123, -0.0201, -0.0045), "IRSD": (-0.051, -0.083, -0.019)}
+VALUES |= {"HR": (0.81, 0.70, 0.94), "POR": (0.72, 0.58, 0.89)}
 
 
 def make(p: dict[str, Any], labels: Labels | None = None, k: int = 13) -> str:

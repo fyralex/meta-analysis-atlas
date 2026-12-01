@@ -22,6 +22,11 @@ reference pages use):
 The two-group continuous pathways (#198; decision 0022) are checked the same way by 1 and 3, on metadat's
 dat.normand1999, and by 2 against the values metadat's reference pages print for dat.normand1999 and dat.curtis1998,
 in their own section below.
+
+The two-group pathways with precomputed estimates (#199; decision 0023) are checked by 1 and 3 in their own section,
+on published data: escalc()'s estimates and standard errors from dat.bcg, dat.normand1999 and dat.hart1999, and the
+log hazard ratios dat.steurer2006 prints. A third check ties them to the arm-level pathways already validated:
+pooling escalc()'s estimates with their standard errors gives the arm-level result.
 """
 
 import json
@@ -40,7 +45,7 @@ from app.main import create_app
 from app.map_data import MapData
 
 from . import proof
-from .support import BINARY_PATHWAYS, CONTINUOUS_PATHWAYS, pathway, ref
+from .support import BINARY_PATHWAYS, CONTINUOUS_PATHWAYS, PRECOMPUTED_PATHWAYS, pathway, pid, ref
 
 pytestmark = pytest.mark.integration
 
@@ -149,10 +154,6 @@ def assert_matches_r(out: dict[str, Any], tmp_path: Path) -> None:
             assert [s["estimate"] for s in out["steps"]] == pytest.approx(want, rel=REL, abs=ABS)
         else:
             close(out["summary"][key], want, key)
-
-
-def pid(p: dict[str, Any]) -> str:
-    return f"{p['model']}-{p['method']}-{p['metric']}"
 
 
 @pytest.mark.parametrize("p", BINARY_PATHWAYS, ids=pid)
@@ -643,6 +644,189 @@ def test_every_published_value_in_the_continuous_examples_is_checked() -> None:
     ]
     assert [(e.pathway.model, e.pathway.metric) for e in CURTIS.published] == [(plans.RANDOM, "ROM")]
     assert all(e.level == 95 for e in [*NORMAND.published, *CURTIS.published])
+
+
+# ---- precomputed estimates (#199; decision 0023) ---------------------------------------------------------------------
+#
+# Each metric's estimates come from published data, built in R and sent to /run as JSON at full precision (15
+# significant digits): escalc() on dat.bcg (author and year as labels) for the binary metrics and for the
+# proportional odds ratio, which has no open published example (#209) and is a log odds ratio on a two-category
+# scale; on dat.normand1999 (its source) for the continuous ones; on dat.hart1999 (its study) for the rates; and
+# dat.steurer2006's printed log hazard ratios and standard errors (author and year). The published values for these
+# pathways come with their Casebook examples (#199, next PR).
+
+METRIC_DATA = {
+    **dict.fromkeys(("OR", "RR", "RD", "AS", "POR"), "bcg"),
+    **dict.fromkeys(("MD", "SMD_G", "SMD_D", "SMDH", "SMD1", "ROM"), "normand1999"),
+    **dict.fromkeys(("IRR", "IRD", "IRSD"), "hart1999"),
+    "HR": "steurer2006",
+}
+# each metric's estimates as R computes them from the data set's own columns; `s` is the data set
+ESTIMATES_R = {
+    "OR": 'escalc("OR", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = s)',
+    "RR": 'escalc("RR", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = s)',
+    "RD": 'escalc("RD", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = s)',
+    "AS": 'escalc("AS", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = s)',
+    "POR": 'escalc("OR", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = s)',
+    **{
+        metric: f"escalc({measure}, m1i = m1i, sd1i = sd1i, n1i = n1i, m2i = m2i, sd2i = sd2i, n2i = n2i, data = s)"
+        for metric, measure in MEASURES.items()
+    },
+    "IRR": 'escalc("IRR", x1i = x1i, t1i = t1i, x2i = x2i, t2i = t2i, data = s)',
+    "IRD": 'escalc("IRD", x1i = x1i, t1i = t1i, x2i = x2i, t2i = t2i, data = s)',
+    "IRSD": 'escalc("IRSD", x1i = x1i, t1i = t1i, x2i = x2i, t2i = t2i, data = s)',
+}
+DATA_R = {
+    "bcg": ("metadat::dat.bcg", "paste(s$author, s$year)"),
+    "normand1999": ("metadat::dat.normand1999", "s$source"),
+    "hart1999": ("metadat::dat.hart1999", "s$study"),
+    "steurer2006": ("metadat::dat.steurer2006", "paste(s$author, s$year)"),
+}
+STUDY_COUNTS = {"bcg": 13, "normand1999": 9, "hart1999": 6, "steurer2006": 4}
+
+
+@pytest.fixture(scope="module")
+def estimates(tmp_path_factory: pytest.TempPathFactory) -> dict[str, list[dict[str, Any]]]:
+    """Each metric's study rows, {metric: [{study, yi, sei}]}, from one Rscript run."""
+    parts = []
+    for metric, dataset in METRIC_DATA.items():
+        data, labels = DATA_R[dataset]
+        if metric == "HR":
+            frame = f"data.frame(study = {labels}, yi = s$lnHR, sei = s$selnHR)"
+        else:
+            frame = f"local({{ e <- {ESTIMATES_R[metric]}; data.frame(study = {labels}, yi = as.numeric(e$yi),"
+            frame += " sei = sqrt(as.numeric(e$vi))) })"
+        parts.append(f"  {metric} = local({{ s <- {data}; {frame} }})")
+    code = (
+        "suppressPackageStartupMessages(library(metafor))\nout <- list(\n"
+        + ",\n".join(parts)
+        + "\n)\ncat(jsonlite::toJSON(out, dataframe = 'rows', digits = NA))\n"
+    )
+    found: dict[str, list[dict[str, Any]]] = rscript(code, tmp_path_factory.mktemp("estimates"))
+    for metric, rows in found.items():
+        assert len(rows) == STUDY_COUNTS[METRIC_DATA[metric]], metric
+    return found
+
+
+def precomputed_id(p: dict[str, Any]) -> str:
+    """The pathway's id with its data set last, as Proof reads the data set from a check's id."""
+    return f"{pid(p)}-{METRIC_DATA[p['metric']]}"
+
+
+@pytest.mark.parametrize("p", PRECOMPUTED_PATHWAYS, ids=precomputed_id)
+def test_every_precomputed_pathway_equals_metafor_called_directly(
+    client: TestClient, estimates: dict[str, list[dict[str, Any]]], p: dict[str, Any], tmp_path: Path
+) -> None:
+    rows = estimates[p["metric"]]
+    out = run(client, ref(p), rows)
+    assert out["summary"]["k"] == len(rows)
+    assert out["left_out"] == []
+    assert (out["ratio_scale"] is not None) == (p["metric"] in plans.RATIOS)
+    assert_matches_r(out, tmp_path)
+
+
+# Each pathway as a metafor user would write it on the data set's own columns: escalc() then rma() with the sampling
+# variances, or for the hazard ratios rma() with the printed log HRs and their standard errors. Neither the plan
+# builder, nor the R code renderer, nor the JSON route of the estimates is used.
+BY_HAND_PRECOMPUTED: dict[str, str] = {}
+for _p in PRECOMPUTED_PATHWAYS:
+    _model = 'method = "EE"' if _p["model"] == plans.COMMON else 'method = "REML", test = "z"'
+    if _p["metric"] == "HR":
+        _call = f"rma(lnHR, sei = selnHR, data = s, {_model})"
+    else:
+        _call = f"rma(yi, vi, data = {ESTIMATES_R[_p['metric']]}, {_model})"
+    BY_HAND_PRECOMPUTED[pid(_p)] = f"local({{ s <- {DATA_R[METRIC_DATA[_p['metric']]][0]}; {_call} }})"
+
+
+@pytest.fixture(scope="module")
+def by_hand_precomputed(tmp_path_factory: pytest.TempPathFactory) -> dict[str, dict[str, float | None]]:
+    """Every call in BY_HAND_PRECOMPUTED, in one Rscript run: {pathway id: summary}."""
+    calls = ",\n".join(f"  {json.dumps(name)} = function() {call}" for name, call in BY_HAND_PRECOMPUTED.items())
+    code = f"""
+suppressPackageStartupMessages(library(metafor))
+fits <- list(
+{calls}
+)
+n <- function(x) if (is.null(x)) NA else unname(x[[1]])
+out <- lapply(fits, function(f) {{
+  fit <- f()
+  list(estimate = n(fit$b), se = n(fit$se), ci_lower = n(fit$ci.lb), ci_upper = n(fit$ci.ub), zval = n(fit$zval),
+       tau2 = n(fit$tau2), i2 = n(fit$I2), q = n(fit$QE), k = n(fit$k))
+}})
+cat(jsonlite::toJSON(out, digits = NA, auto_unbox = TRUE, na = "null"))
+"""
+    result: dict[str, dict[str, float | None]] = rscript(code, tmp_path_factory.mktemp("by_hand_precomputed"))
+    return result
+
+
+def test_the_hand_written_precomputed_calls_cover_exactly_the_precomputed_pathways() -> None:
+    assert len(PRECOMPUTED_PATHWAYS) == 30
+    assert set(BY_HAND_PRECOMPUTED) == {pid(p) for p in PRECOMPUTED_PATHWAYS}
+
+
+@pytest.mark.parametrize("p", PRECOMPUTED_PATHWAYS, ids=precomputed_id)
+def test_every_precomputed_pathway_equals_metafor_called_by_hand(
+    client: TestClient,
+    estimates: dict[str, list[dict[str, Any]]],
+    by_hand_precomputed: dict[str, dict[str, float | None]],
+    p: dict[str, Any],
+) -> None:
+    summary = run(client, ref(p), estimates[p["metric"]])["summary"]
+    want = by_hand_precomputed[pid(p)]
+    for key in HAND_KEYS:
+        close(summary[key], want[key], key)
+
+
+ARM_TOO = [p for p in PRECOMPUTED_PATHWAYS if p["outcome"] in (plans.BINARY, plans.CONTINUOUS)]
+
+
+@pytest.mark.parametrize("p", ARM_TOO, ids=pid)
+def test_pooling_escalcs_estimates_gives_the_arm_level_result(
+    client: TestClient,
+    estimates: dict[str, list[dict[str, Any]]],
+    bcg: list[dict[str, Any]],
+    normand: list[dict[str, Any]],
+    p: dict[str, Any],
+) -> None:
+    """The same estimates, entered with their standard errors, give what the validated arm-level pathway gives on the
+    raw data (#148, #198): no study of dat.bcg has no events in both arms, so drop00 leaves the same studies."""
+    arm = run(client, pathway(p["model"], "IV", p["metric"]), bcg if p["outcome"] == plans.BINARY else normand)
+    out = run(client, ref(p), estimates[p["metric"]])
+    for key in plans.SUMMARY_KEYS:
+        close(out["summary"][key], arm["summary"][key], key)
+    assert (out["ratio_scale"] is None) == (arm["ratio_scale"] is None)
+    for key in arm["ratio_scale"] or {}:
+        close(out["ratio_scale"][key], arm["ratio_scale"][key], f"ratio {key}")
+    assert [s["study"] for s in out["studies"]] == [s["study"] for s in arm["studies"]]
+    assert [s["yi"] for s in out["studies"]] == pytest.approx([s["yi"] for s in arm["studies"]], rel=REL, abs=ABS)
+    assert [s["vi"] for s in out["studies"]] == pytest.approx([s["vi"] for s in arm["studies"]], rel=REL, abs=ABS)
+
+
+@pytest.mark.parametrize("analysis", ["cumulative", "leave-one-out"])
+@pytest.mark.parametrize(("model", "metric"), [(plans.RANDOM, "HR"), (plans.COMMON, "IRR"), (plans.RANDOM, "RD")])
+def test_precomputed_cumulative_and_leave_one_out_equal_metafor(
+    client: TestClient,
+    estimates: dict[str, list[dict[str, Any]]],
+    tmp_path: Path,
+    model: str,
+    metric: str,
+    analysis: str,
+) -> None:
+    rows = estimates[metric]
+    out = run(client, pathway(model, "IV", metric, plans.PRECOMPUTED), rows, analysis_type=analysis)
+    assert len(out["steps"]) == len(rows)
+    assert_matches_r(out, tmp_path)
+
+
+@pytest.mark.parametrize("estimator", ["DL", "PM", "SJ"])
+@pytest.mark.parametrize("interval", ["z", "knha"])
+def test_precomputed_estimators_and_intervals_equal_metafor(
+    client: TestClient, estimates: dict[str, list[dict[str, Any]]], tmp_path: Path, estimator: str, interval: str
+) -> None:
+    options = {"estimator": estimator, "interval": interval, "level": 90}
+    out = run(client, pathway(plans.RANDOM, "IV", "IRD", plans.PRECOMPUTED), estimates["IRD"], options=options)
+    assert out["options"] == options
+    assert_matches_r(out, tmp_path)
 
 
 # ---- failures --------------------------------------------------------------------------------------------------------

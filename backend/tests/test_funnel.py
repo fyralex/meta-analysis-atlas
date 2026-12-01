@@ -15,7 +15,7 @@ from app.funnel import funnel
 from app.main import create_app, get_r_service
 from app.r_service import RService
 
-from .support import SUPPORTED_PATHWAYS, pathway, ref, sample_data
+from .support import SUPPORTED_PATHWAYS, pathway, pid, ref, sample_data
 
 SOURCES: dict[str, Any] = json.loads((DEFAULT_SPEC_DIR / "map.json").read_text(encoding="utf-8"))["sources"]
 DATA = [
@@ -24,10 +24,6 @@ DATA = [
     {"study": "C", "ai": 0, "n1i": 50, "ci": 0, "n2i": 50},
 ]
 MAIN, COMMON_EFFECT = -0.5, -0.3
-
-
-def pid(p: dict[str, Any]) -> str:
-    return f"{p['model']}-{p['method']}-{p['metric']}"
 
 
 class TwoAnswers:
@@ -73,11 +69,12 @@ def test_the_centre_is_the_common_effect_estimate(runnable_spec: Path, p: dict[s
         # a second fit, the same data and effect step, with a common effect and nothing else
         assert len(answers.plans) == 2
         main, ce = answers.plans
-        assert ce["effect"] == main["effect"]
+        assert ce.get("effect") == main.get("effect")
         assert ce["model"]["args"] == {**main["model"]["args"], "method": "EE", "test": "z"}
         assert "post" not in ce and ce["outputs"] == ["estimate"]
         assert shape["centre"] == COMMON_EFFECT
-        assert 'ce <- rma.uni(yi = yi, vi = vi, slab = study, method = "EE", test = "z"' in out["r_code"]
+        uncertainty = "sei = sei" if p["datatype"] == plans.PRECOMPUTED else "vi = vi"
+        assert f'ce <- rma.uni(yi = yi, {uncertainty}, slab = study, method = "EE", test = "z"' in out["r_code"]
         assert "funnel(ce, level = 95)" in out["r_code"]
     else:
         assert len(answers.plans) == 1
@@ -85,7 +82,7 @@ def test_the_centre_is_the_common_effect_estimate(runnable_spec: Path, p: dict[s
         assert "funnel(fit, level = 95)" in out["r_code"] and "ce <-" not in out["r_code"]
     assert shape["centre_model"] == "Common effect"
     assert shape["level"] == 95 and shape["z"] == pytest.approx(1.959963984540054)
-    assert shape["log_scale"] == (p["metric"] in ("OR", "RR", "PETO", "ROM"))
+    assert shape["log_scale"] == (p["metric"] in ("OR", "RR", "PETO", "ROM", "IRR", "HR", "POR"))
     # Cochrane Handbook Table 13.3.b: odds ratios and SMDs are correlated with their standard errors
     assert ("For odds ratios" in shape["caption"]) == (p["metric"] in ("OR", "PETO"))
     assert ("For standardized mean differences" in shape["caption"]) == p["metric"].startswith("SMD")

@@ -4,7 +4,8 @@
 // an escalc() table gives (checked in numbers.test.ts against metafor 5.0.1), back-transformed for ratios.
 import type { Labels, RunResponse, SourceRef } from "../types/api";
 
-const RATIOS = ["OR", "RR", "PETO"];
+// the metrics metafor pools on the log scale; /run gives them back-transformed too (its ratio_scale)
+const RATIOS = ["OR", "RR", "PETO", "ROM", "IRR", "HR", "POR"];
 const MINUS = "−";
 
 export const isRatio = (metric: string): boolean => RATIOS.includes(metric);
@@ -18,6 +19,17 @@ const NAMES: Record<string, string> = {
   PETO: "Peto odds ratio",
   RD: "risk difference",
   AS: "arcsine difference",
+  MD: "mean difference",
+  SMD_G: "Hedges' g",
+  SMD_D: "Cohen's d",
+  SMDH: "standardized mean difference (unequal variances)",
+  SMD1: "standardized mean difference (control group's SD)",
+  ROM: "ratio of means",
+  IRR: "rate ratio",
+  IRD: "rate difference",
+  IRSD: "square-root rate difference",
+  HR: "hazard ratio",
+  POR: "proportional odds ratio",
 };
 
 /** The measure in words: "risk ratio". */
